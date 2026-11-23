@@ -5,7 +5,7 @@
 ## 실행
 
 1. Docker Desktop을 실행합니다.
-2. 프로젝트 루트에서 `docker compose up --d`를 실행합니다. (컨테이너를 Detach, 백그라운드로 실행)
+2. 프로젝트 루트에서 `docker compose up -d`를 실행합니다. (컨테이너를 Detach, 백그라운드로 실행)
 3. 브라우저에서 프론트엔드 `http://localhost:8080`, 백엔드 상태 확인 `http://localhost:5000/api/health`를 엽니다.
 => 현재 백엔드 포트는 막아둔 상태
 
