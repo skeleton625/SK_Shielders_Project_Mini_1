@@ -13,6 +13,8 @@ services:
   backend:
     build:
       context: ./backend
+#    ports:
+#      - "5000:5000"
     volumes:
       - ./backend:/app
     env_file:
@@ -31,6 +33,8 @@ services:
       MYSQL_USER: ${MYSQL_USER:-app_user}
       MYSQL_PASSWORD: ${MYSQL_PASSWORD:-local_password}
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-local_root_password}
+#    ports:
+#      - "3306:3306"
     volumes:
       - mysql_data:/var/lib/mysql
     healthcheck:
