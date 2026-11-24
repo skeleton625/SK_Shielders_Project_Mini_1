@@ -1,10 +1,10 @@
 import os
 
 from flask import Flask, jsonify
-from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import text
 
-db = SQLAlchemy()
+from extensions import db
+from lessons.sqli.routes import bp as sqli_blueprint
 
 
 def create_app():
@@ -19,6 +19,7 @@ def create_app():
     )
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
     db.init_app(app)
+    app.register_blueprint(sqli_blueprint)
 
     @app.get("/api/health")
     def health():
