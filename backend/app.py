@@ -3,6 +3,8 @@ import os
 from flask import Flask, jsonify
 from sqlalchemy import text
 
+from common.models import Book, User  # Register shared models with SQLAlchemy.
+from common.seed import initialize_common_tables
 from extensions import db
 from lessons.sqli.routes import bp as sqli_blueprint
 
@@ -21,9 +23,17 @@ def create_app():
     db.init_app(app)
     app.register_blueprint(sqli_blueprint)
 
+    with app.app_context():
+        try:
+            initialize_common_tables()
+        except Exception:
+            db.session.rollback()
+            app.logger.exception("Shared database initialization failed")
+
     @app.get("/api/health")
     def health():
         try:
+            initialize_common_tables()
             db.session.execute(text("SELECT 1"))
             return jsonify(status="ok", database="connected")
         except Exception:
