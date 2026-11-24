@@ -39,7 +39,7 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
     </aside>
 
     <main class="main-area">
-      <header class="topbar"><div class="breadcrumb">Vuln Lab <span>/</span> {{ isSqliGet ? 'SQL Injection' : '홈' }}</div><div class="top-tag"><span class="online-dot"></span> 로컬 학습 환경</div></header>
+      <header class="topbar"><div class="breadcrumb">Vuln Lab <span>/</span> {{ isSqliGet ? 'SQL Injection' : '대시보드' }}</div><div class="top-tag"><span class="online-dot"></span> 로컬 학습 환경</div></header>
 
       <section v-if="!isSqliGet" class="content home-content">
         <div class="hero">
@@ -52,9 +52,11 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
           <div class="hero-index">01 <span>/ 01</span></div>
         </div>
         <div class="section-heading"><div><div class="eyebrow muted">LEARNING PATH</div><h2>취약점 둘러보기</h2></div><span class="section-count">현재 1개 실습 제공</span></div>
-        <button class="lesson-card" @click="navigate('/lessons/sqli/get')">
-          <span class="card-icon">⌘</span><span class="card-body"><span class="card-meta"><span class="badge">입력값 처리</span><span class="difficulty"><i></i> 초급</span></span><strong>GET 방식 SQL Injection</strong><small>검색 입력값이 SQL 쿼리에 전달되는 과정을 확인하고, 취약점이 데이터 조회에 미치는 영향을 실습합니다.</small><span class="card-path">GET <span>/api/labs/sqli/get</span></span></span><span class="card-arrow">↗</span>
-        </button>
+        <div class="lesson-grid">
+          <button class="lesson-card" @click="navigate('/lessons/sqli/get')">
+            <span class="card-icon">⌘</span><span class="card-body"><span class="card-meta"><span class="badge">입력값 처리</span><span class="difficulty"><i></i> 초급</span></span><strong>GET 방식 SQL Injection</strong><small>검색 입력값이 SQL 쿼리에 전달되는 과정을 확인하고, 취약점이 데이터 조회에 미치는 영향을 실습합니다.</small><span class="card-path">GET <span>/api/labs/sqli/get</span></span></span><span class="card-arrow">↗</span>
+          </button>
+        </div>
         <div class="purpose"><span class="purpose-icon">✳</span><div><strong>학습 목적</strong><p>허가된 로컬 실습 환경에서만 동작합니다. 공격 기법을 이해하고 입력값 검증과 파라미터 바인딩의 중요성을 익혀보세요.</p></div></div>
       </section>
 
