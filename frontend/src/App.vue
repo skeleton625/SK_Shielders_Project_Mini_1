@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import SqliGet from './views/lessons/sqli/SqliGet.vue'
+import IdorGet from './views/lessons/idor/IdorGet.vue' 
 import ParamTampering from './views/lessons/param_tampering/ParamTampering.vue'
 import XssSearch from './views/lessons/xss/XssSearch.vue'
 import SsrfPreview from './views/lessons/ssrf/SsrfPreview.vue'
@@ -29,6 +30,7 @@ const BRUTE_FORCE_TABS = ['intro', 'cause', 'practice']
 
 const path = ref(window.location.pathname)
 const isSqliGet = computed(() => path.value === '/lessons/sqli/get')
+const isIdorGet = computed(() => path.value === '/lessons/idor/get')
 const isParamTampering = computed(() => path.value === PARAM_TAMPERING_PATH)
 const isXss = computed(() => path.value === XSS_PATH)
 const isSsrf = computed(() => path.value === SSRF_PATH)
@@ -45,12 +47,14 @@ const bruteForceTab = computed(() => {
   return BRUTE_FORCE_TABS.find(id => path.value === BRUTE_FORCE_PATH + '/' + id)
 })
 const isBruteForce = computed(() => !!bruteForceTab.value)
-const isHome = computed(() => !isSqliGet.value && !isParamTampering.value && !isXss.value && !isSsrf.value
+const isHome = computed(() => !isSqliGet.value && !isIdorGet.value
+  && !isParamTampering.value && !isXss.value && !isSsrf.value
   && !isHttpInjectionGet.value && !isMaliciousFileUpload.value
   && !isTraversal.value && !volumePage.value && !isRelease.value
   && !isBruteForce.value)
 const pageTitle = computed(() => {
   if (isSqliGet.value) return 'SQL Injection'
+  if (isIdorGet.value) return 'IDOR'
   if (isParamTampering.value) return 'Parameter Tampering'
   if (isXss.value) return 'Reflected XSS'
   if (isSsrf.value) return 'SSRF'
@@ -137,7 +141,17 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
           <span class="nav-icon code-icon">***</span>
           <span class="nav-copy"><b>Brute Force</b><small>무차별 대입</small></span>
           <span class="chevron">›</span>
-        </button>
+        </button><button class="vulnerability-tab"
+  :class="{ active: isIdorGet }"
+  role="tab"
+  @click="navigate('/lessons/idor/get')">
+  <span class="nav-icon code-icon">ID</span>
+  <span class="nav-copy">
+    <b>IDOR</b>
+    <small>GET 방식 · 초급</small>
+  </span>
+  <span class="chevron">›</span>
+</button>
       </div>
       <div class="sidebar-note"><span class="note-icon">i</span><p>모든 실습은 격리된 로컬 데이터로 진행됩니다.</p></div>
       <div class="sidebar-footer"><span class="online-dot"></span> 실습 환경 준비됨</div>
@@ -182,10 +196,18 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
           <button class="lesson-card" @click="navigate(BRUTE_FORCE_PATH + '/intro')">
             <span class="card-icon">⋯</span><span class="card-body"><span class="card-meta"><span class="badge">인증</span></span><strong>Brute Force</strong><small>로그인 시도 횟수를 서버가 제한하지 않을 때의 위험을 가상 계정으로 관찰합니다.</small><span class="card-path">POST <span>/api/labs/brute_force/login</span></span></span><span class="card-arrow">↗</span>
           </button>
+          <button class="lesson-card" @click="navigate('/lessons/idor/get')">
+  <span class="card-icon">ID</span>
+  <span class="card-body">
+    <b>IDOR</b>
+    <small>GET 방식 · 초급</small>
+  </span>
+</button>
         </div>
       </section>
 
       <SqliGet v-else-if="isSqliGet" />
+      <IdorGet v-else-if="isIdorGet" />
       <ParamTampering v-else-if="isParamTampering" />
       <XssSearch v-else-if="isXss" />
       <SsrfPreview v-else-if="isSsrf" />
