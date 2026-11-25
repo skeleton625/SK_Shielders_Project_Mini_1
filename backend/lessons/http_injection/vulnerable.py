@@ -1,45 +1,15 @@
-from urllib.parse import quote
-import re
+"""의도적으로 취약한 '현재 URL 표시' 페이지 (HTML Injection - Reflected (URL) 실습 전용).
+
+이 파일에는 '취약한 동작'만 둔다. 패킷 파싱, 힌트, 성공 판정은 다른 파일에서 처리한다.
+취약점: 요청의 Host 헤더와 요청 URI(경로+쿼리스트링)를 이스케이프하지 않고 HTML에 그대로 넣는다.
+"""
+from lessons.http_injection.page import page_html
 
 
-HTML_TAG_PATTERN = re.compile(r"</?[a-zA-Z][^>]*>")
-
-
-def inspect_get(first_name, last_name):
-    """Reflect GET fields into simulated HTML without serving executable markup."""
-    encoded_first = quote(first_name, safe="")
-    encoded_last = quote(last_name, safe="")
-    rendered_html = (
-        "<!doctype html><html lang=\"ko\"><head>"
-        "<meta http-equiv=\"Content-Security-Policy\" "
-        "content=\"default-src 'none'; style-src 'unsafe-inline'; img-src data:; "
-        "form-action 'none'; base-uri 'none'\"></head><body>"
-        f"<main><h1>Welcome {first_name} {last_name}</h1></main>"
-        "</body></html>"
-    )
-    injected_tags = HTML_TAG_PATTERN.findall(first_name) + HTML_TAG_PATTERN.findall(last_name)
-    request_packet = {
-        "method": "GET",
-        "target": (
-            "/api/lessons/http_injection/get?"
-            f"firstname={encoded_first}&lastname={encoded_last}"
-        ),
-        "version": "HTTP/1.1",
-        "query_parameters": {"firstname": first_name, "lastname": last_name},
-        "headers": {
-            "Host": "vuln-lab.local",
-            "Accept": "text/html",
-        },
-    }
-    response_packet = {
-        "status": 200,
-        "version": "HTTP/1.1",
-        "headers": [{"name": "Content-Type", "value": "text/html; charset=utf-8"}],
-        "body": rendered_html,
-    }
-    return {
-        "request_packet": request_packet,
-        "response_packet": response_packet,
-        "rendered_html": rendered_html,
-        "injected_tags": injected_tags,
-    }
+def render_current_url(host, request_uri):
+    # [snippet-start]
+    # 취약: 요청에서 받은 Host와 URI를 그대로 이어 붙여 HTML에 출력한다.
+    url = "http://" + host + request_uri
+    message = f"<p>Your current URL: <i>{url}</i></p>"
+    # [snippet-end]
+    return page_html(message)
