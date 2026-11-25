@@ -1,9 +1,9 @@
 .http-name-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.http-name-fields label{display:flex;flex-direction:column;gap:7px;color:#5b6961;font-size:13px;font-weight:600}
-.http-name-fields input{min-width:0;padding:10px 11px;border:1px solid #dfe5e1;border-radius:6px;color:#29372f;font:14px 'DM Sans','Noto Sans KR',sans-serif;outline:none}
+.http-name-fields label{display:flex;flex-direction:column;gap:7px;color:#5b6961;font-size:14px;font-weight:600}
+.http-name-fields input{min-width:0;padding:12px 13px;border:1px solid #dfe5e1;border-radius:6px;color:#29372f;font:15px 'DM Sans','Noto Sans KR',sans-serif;outline:none}
 .http-name-fields input:focus{border-color:#75a990;box-shadow:0 0 0 3px #74a88e20}
 .http-form-actions{display:flex;justify-content:flex-end;margin-top:10px}
-.http-form-actions .run-button{min-height:38px;padding:0 14px}
+.http-form-actions .run-button{min-height:42px;padding:0 16px}
 .packet-toggle{display:inline-flex;align-items:center;justify-content:center;margin-top:14px;padding:9px 12px;border:1px solid #dfe7e2;border-radius:6px;background:#f7f9f8;color:#486256;font:600 12px 'DM Sans','Noto Sans KR',sans-serif;cursor:pointer}
 .packet-toggle:hover{border-color:#a9c5b5;background:#f0f6f2}
 .packet-toggle:focus-visible{outline:2px solid #75a990;outline-offset:2px}
@@ -12,5 +12,3 @@
 .http-response-json,.request-preview pre{max-height:380px;overflow:auto;margin:0;padding:12px;border:1px solid #e9eeeb;background:#f7f9f8;color:#52675b;font:11px/1.7 'DM Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 .http-render-frame{display:block;width:100%;min-height:145px;border:1px solid #e8eeea;border-radius:6px;background:#fff}
 @media(max-width:720px){.http-name-fields{grid-template-columns:1fr}.http-form-actions .run-button{width:100%}.http-response-json,.request-preview pre{font-size:10px}}
-.http-injection-page .reading-kicker{display:inline-block;max-width:100%;white-space:nowrap;font-size:10px;letter-spacing:.06em}
-@media(max-width:430px){.http-injection-page .reading-kicker{font-size:9px;letter-spacing:.04em}}

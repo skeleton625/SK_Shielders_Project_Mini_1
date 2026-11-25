@@ -125,14 +125,6 @@ async function sendRequest() {
         </article>
       </div>
 
-      <div class="reading-callout">
-        <span>실습 범위</span>
-        <p>
-          업로드 파일은 프로젝트 파일과 DB에 접근할 수 없는 일회용 컨테이너에서 실행됩니다.
-          외부 네트워크는 차단되며, CPU·메모리·프로세스·시간과 임시 저장 공간이 제한됩니다.
-          실제 악성 파일은 업로드하지 마세요.
-        </p>
-      </div>
     </section>
 
     <section v-else-if="activeSection === 'cause'" class="reading-section">
@@ -169,13 +161,6 @@ async function sendRequest() {
         </div>
       </article>
 
-      <div class="reading-callout defense-callout">
-        <span>안전한 처리</span>
-        <p>
-          허용 목록, 실제 파일 서명 검사, 크기 제한을 적용하고 업로드 파일은 웹 루트 밖에 저장해
-          실행 권한을 제거합니다.
-        </p>
-      </div>
     </section>
 
     <div v-else class="lab-grid">

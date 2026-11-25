@@ -70,10 +70,6 @@ button{cursor:pointer}
 .card-path{font:9px 'DM Mono',monospace;color:#a2aaa5;margin-top:11px}
 .card-path span{color:#6c8277}
 .card-arrow{align-self:flex-start;color:#91a198;font-size:18px}
-.purpose{display:flex;gap:12px;margin-top:15px;padding:15px 16px;background:#f3f5f4;border-radius:8px;color:#7e8982}
-.purpose-icon{color:#61937c;font-size:15px}
-.purpose strong{font-size:10px;color:#506359}
-.purpose p{font-size:10px;line-height:1.7;margin:5px 0 0}
 @media(max-width:1200px){:root{--sidebar-w:288px}}
 
 .sidebar-vulnerability-tabs{display:flex;flex-direction:column;gap:6px;flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none}
@@ -151,11 +147,6 @@ button{cursor:pointer}
 .art-chip{font-size:11px;padding:9px 12px}
 .hero-index{font-size:12px;right:24px;bottom:18px}
 
-/* "학습 목적" callout */
-.purpose{gap:14px;margin-top:18px;padding:20px 22px;border-radius:10px}
-.purpose-icon{font-size:19px;line-height:1.2}
-.purpose strong{font-size:15px}
-.purpose p{font-size:14px;line-height:1.8;margin-top:6px}
 
 @media(max-width:1200px){.hero-art{right:-40px;opacity:.8}}
 

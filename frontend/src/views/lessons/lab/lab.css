@@ -7,7 +7,7 @@
 .lab-field textarea{resize:vertical}
 /* 병합: 다른 실습의 lab-common.css(.lab-actions)와 겹치지 않도록 이 화면 안으로 범위를 한정합니다. */
 .lab-lesson .lab-actions{display:flex;gap:8px;margin-top:4px;justify-content:normal}
-.lab-lesson .lab-actions .run-button{height:44px;padding:0 20px}
+.lab-lesson .lab-actions .run-button{height:42px;padding:0 16px}
 
 .reference-panel,.compare-panel{padding:24px}
 .reference-title{font-size:var(--lesson-title-size,23px);letter-spacing:-.04em;margin:8px 0 14px;color:#303d36}

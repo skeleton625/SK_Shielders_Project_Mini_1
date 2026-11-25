@@ -1,5 +1,4 @@
 /* SQL Injection lesson styles, kept with the lesson page. */
-.defense-callout{border-left-color:#4d9b70;background:#eff7f1}
 .lab-content{padding-top:41px}
 .lab-heading{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:26px}
 .slash{color:#b2bbb5}
@@ -82,15 +81,12 @@
 .reading-hero{padding:25px 27px;background:linear-gradient(135deg,#fff 70%,#f2f7f3)}
 .reading-kicker{font:9px 'DM Mono',monospace;color:#579174;letter-spacing:.12em}
 .reading-hero h2{margin:11px 0 13px;font-size:19px;line-height:1.55;letter-spacing:-.04em;color:#293a31}
-.reading-hero p{max-width:760px;font-size:11px;line-height:1.95;color:#748078;margin:8px 0}
+.reading-hero p{font-size:11px;line-height:1.95;color:#748078;margin:8px 0}
 .reading-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .reading-card{padding:19px}
 .reading-card-icon{width:29px;height:29px;display:grid;place-items:center;background:#edf5f2;border-radius:7px;color:#43836a;font-size:16px}
 .reading-card h3,.cause-row h3{font-size:11px;color:#34443a;margin:12px 0 7px}
 .reading-card p,.cause-row p{font-size:10px;line-height:1.8;color:#839087;margin:0}
-.reading-callout{padding:15px 18px;border-left:3px solid #69a184;background:#f0f5f2;border-radius:0 7px 7px 0}
-.reading-callout span{font-size:10px;font-weight:700;color:#46785f}
-.reading-callout p{font-size:10px;line-height:1.75;color:#728078;margin:5px 0 0}
 .cause-panel{padding:6px 20px}
 .cause-row{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid #edf0ee}
 .cause-row:last-child{border-bottom:0}
@@ -111,6 +107,8 @@
 .lab-content{--lesson-title-size:23px}
 .lab-content .eyebrow{font-size:11px}
 .lab-heading p{font-size:14px}
+/* Fixed line height so Latin-only titles (e.g. "Brute Force") are as tall as Korean ones. */
+.lab-heading h1{line-height:1.48}
 .lab-grid{grid-template-columns:minmax(0,1fr) 260px;gap:18px}
 
 /* Tab menu: no scroll, larger labels */
@@ -128,9 +126,6 @@
 .reading-card-icon{width:34px;height:34px;font-size:18px}
 .reading-card h3,.cause-row h3{font-size:17px}
 .reading-card p,.cause-row p{font-size:14px;line-height:1.9}
-.reading-callout{padding:18px 21px}
-.reading-callout span{font-size:14px}
-.reading-callout p{font-size:14px;line-height:1.85}
 .cause-panel{padding:8px 23px}
 .cause-row{gap:17px;padding:19px 0}
 .cause-number{flex-basis:31px;height:31px;font-size:12px}

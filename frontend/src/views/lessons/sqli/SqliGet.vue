@@ -45,13 +45,11 @@ async function runLab() {
     <section v-if="activeSection === 'intro'" class="reading-section">
       <article class="panel reading-hero"><div class="reading-kicker">01 · OVERVIEW</div><h2>SQL Injection이란?</h2><p>SQL Injection(SQL 삽입)은 애플리케이션이 사용자 입력을 SQL 문장에 안전하지 않게 포함할 때 발생하는 취약점입니다. 공격자는 입력값을 통해 데이터베이스가 해석하는 조건이나 명령의 의미를 바꿀 수 있습니다.</p><p>이 페이지에서는 GET 요청으로 전달되는 도서 검색어를 대상으로, 입력값이 조회 결과에 어떤 영향을 미치는지 공용 도서 테이블로 살펴봅니다.</p></article>
       <div class="reading-cards"><article class="panel reading-card"><span class="reading-card-icon">⌕</span><h3>무엇이 노출될 수 있나요?</h3><p>조회 조건이 바뀌면 원래 검색어와 일치하지 않는 데이터까지 응답에 포함될 수 있습니다. 실제 영향은 애플리케이션의 권한과 쿼리 범위에 따라 달라집니다.</p></article><article class="panel reading-card"><span class="reading-card-icon">↗</span><h3>왜 알아야 하나요?</h3><p>입력값이 쿼리 구조에 영향을 주는 방식을 이해하면, 취약한 코드의 위험을 파악하고 안전한 데이터베이스 접근 방법을 선택할 수 있습니다.</p></article></div>
-      <div class="reading-callout"><span>학습 범위</span><p>이 실습은 공용 데이터베이스의 도서 테이블을 대상으로 합니다. 사용자 테이블도 교육용 예시 데이터이며, 실습 환경 밖에서 사용하지 마세요.</p></div>
     </section>
 
     <section v-else-if="activeSection === 'cause'" class="reading-section">
       <article class="panel reading-hero"><div class="reading-kicker">02 · ROOT CAUSE</div><h2>사용자 입력을 SQL 코드와 데이터로 구분하지 못하는 것이 원인입니다.</h2><p>서버가 검색어를 SQL 문자열에 직접 이어 붙이면 입력값 안의 따옴표나 조건식이 단순한 데이터가 아니라 SQL 문법으로 해석될 수 있습니다. 이 실습의 취약한 쿼리도 상품명 입력값을 SQL 문장에 직접 결합합니다.</p></article>
       <article class="panel cause-panel"><div class="cause-row"><span class="cause-number">A</span><div><h3>문자열 직접 결합</h3><p>입력값이 쿼리의 일부가 되어 조회 조건을 바꿀 수 있습니다.</p><code>WHERE name = '입력값'</code></div></div><div class="cause-row"><span class="cause-number">B</span><div><h3>입력값 필터링에 의존</h3><p>특정 문자만 차단하는 검증은 우회될 수 있으며, 입력을 SQL 코드로 해석하는 근본 원인을 해결하지 못합니다.</p></div></div></article>
-      <div class="reading-callout defense-callout"><span>안전한 처리</span><p>파라미터 바인딩을 사용하면 입력값을 SQL 문법과 분리된 데이터로 전달할 수 있습니다. DB 계정 권한도 필요한 범위로 제한해야 합니다.</p></div>
     </section>
 
     <div v-else class="lab-grid">

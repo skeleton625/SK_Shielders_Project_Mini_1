@@ -1,5 +1,7 @@
 <script setup>
 import { ref } from 'vue'
+import '../sqli/sqli.css'
+import '../lab-common.css'
 
 const params = new URLSearchParams(location.search)
 const initial = params.get('path') ?? params.get('file') ?? params.get('dir')
@@ -37,7 +39,7 @@ if (initial !== null) run()
     </nav>
     <section v-if="section === '취약점 소개'" class="reading-section">
       <article class="panel reading-hero">
-        <div class="reading-kicker">01 / OVERVIEW</div>
+        <div class="reading-kicker">01 · OVERVIEW</div>
         <h2>Directory Traversal이란?</h2>
         <p>경로 탐색은 서버가 사용자 입력으로 결정된 최종 경로를 허용된 디렉터리 안으로 제한하지 않아, 공개 범위 밖의 파일이나 폴더까지 조회할 수 있게 되는 취약점입니다.</p>
         <p>이 자료실에서 일반 방문자에게 공개된 문서는 <code>public/notice.txt</code>입니다. 같은 입력창에서 경로를 바꾸면 응답에 어떤 폴더 이름과 문서 내용이 나타나는지 확인해 보세요.</p>
@@ -54,15 +56,11 @@ if (initial !== null) run()
           <p>공개 화면에 내부 문서의 링크가 없어도 서버는 방문자가 직접 입력한 경로를 받습니다. 파일과 폴더 목록 모두에 열람 권한을 적용해야 내부 자료의 내용과 이름을 함께 보호할 수 있습니다.</p>
         </article>
       </div>
-      <div class="reading-callout">
-        <span>학습 범위</span>
-        <p>가상 자료실의 <code>public/</code>과 <code>internal/</code>을 대상으로, 입력한 경로에 따라 폴더 목록과 예시 문서 본문이 어떻게 달라지는지 살펴봅니다.</p>
-      </div>
     </section>
 
     <section v-else-if="section === '발생 원인'" class="reading-section">
       <article class="panel reading-hero">
-        <div class="reading-kicker">02 / ROOT CAUSE</div>
+        <div class="reading-kicker">02 · ROOT CAUSE</div>
         <h2>공개 폴더에서 시작한 조회가 내부 문서까지 도달하는 이유</h2>
         <p>서버는 방문자가 입력한 경로를 <code>public/</code>에서 출발해 해석합니다. 접근 허용 여부는 경로 해석이 끝난 뒤 도착한 대상을 기준으로 판단해야 합니다.</p>
       </article>
@@ -83,10 +81,6 @@ if (initial !== null) run()
           </div>
         </div>
       </article>
-      <div class="reading-callout defense-callout">
-        <span>안전한 처리</span>
-        <p>서버가 경로를 해석한 직후 최종 대상이 방문자에게 허용된 디렉터리 안에 있는지 확인합니다. 범위를 벗어나면 요청을 거부하고, 허용된 경우에만 폴더 목록이나 문서 본문을 반환합니다.</p>
-      </div>
     </section>
     <div v-else class="lab-grid"><div class="lab-main">
       <article class="panel objective-panel">
@@ -96,16 +90,22 @@ if (initial !== null) run()
       <article class="panel exercise-panel"><div class="exercise-title"><div><div class="eyebrow muted">PRACTICE</div><h2>자료실 탐색</h2></div><span class="method-pill">GET</span></div>
         <p class="exercise-description">공개 문서 <code>notice.txt</code>를 먼저 열어보세요. 모든 입력은 public/ 기준입니다. <code>../</code>로 상위 목록을 확인하고, 표시된 이름을 이용해 폴더나 문서를 열어보세요.</p>
         <form @submit.prevent="run"><label for="resource">자료실 경로</label>
-          <div class="input-row"><input id="resource" v-model="input" autocomplete="off"><button class="primary-button" :disabled="busy">{{ busy ? '조회 중…' : '조회하기' }}</button></div>
+          <div class="input-row"><input id="resource" v-model="input" autocomplete="off"><button class="run-button" :class="{ busy }" :disabled="busy" :aria-busy="busy"><span class="run-label run-idle" :aria-hidden="busy">조회하기 <span class="run-arrow">→</span></span><span class="run-label run-busy" :aria-hidden="!busy">조회 중…</span></button></div>
         </form>
-        <div class="request-preview"><div class="preview-label">요청 미리보기</div><code>GET /api/labs/traversal?path={{ encodeURIComponent(input) }}</code></div>
+        <div class="request-preview"><div class="preview-label">요청 미리보기</div><code><span>GET</span> /api/labs/traversal?path={{ encodeURIComponent(input) }}</code></div>
       </article>
       <div v-if="error" class="alert error-alert" role="alert">{{ error }}</div>
-      <article v-if="result" class="panel response-panel" aria-live="polite"><div class="response-heading"><h2>{{ result.directory ? '폴더 목록' : '문서 본문' }}</h2><span class="response-status">200 OK</span></div>
+      <article v-if="result" class="panel response-panel" aria-live="polite"><div class="response-heading"><div><div class="eyebrow muted">SERVER RESPONSE</div><h2>{{ result.directory ? '폴더 목록' : '문서 본문' }}</h2></div><span class="response-status"><i></i> 200 OK</span></div>
         <div class="result-summary">{{ result.target }} <strong v-if="result.outside" class="detected">공개 범위 밖 자료 노출</strong></div>
-        <p v-if="!result.directory">{{ result.content }}</p><p v-else-if="!result.content.length">빈 폴더입니다.</p><ul v-else><li v-for="entry in result.content" :key="entry">{{ entry }}</li></ul>
+        <div v-if="!result.directory" class="response-explain lab-doc">{{ result.content }}</div>
+        <div v-else-if="!result.content.length" class="response-explain">빈 폴더입니다.</div>
+        <div v-else class="product-list"><div v-for="entry in result.content" :key="entry" class="product-row"><span class="product-avatar">{{ entry.endsWith('/') ? '▸' : '≡' }}</span><span class="product-name"><b>{{ entry }}</b></span></div></div>
       </article></div>
-      <aside class="lab-aside"><article class="panel info-panel"><h3>실습 정보</h3><div class="info-item"><small>공개 범위</small><b>public/</b></div><div class="info-item"><small>데이터</small><b>가상 자료실의 예시 응답</b></div></article></aside>
+      <aside class="lab-aside">
+        <article class="panel info-panel"><div class="aside-title"><span class="aside-symbol">⌁</span><h3>취약점 정보</h3></div><div class="info-item"><small>분류</small><b>경로 처리</b></div><div class="info-item"><small>요청 방식</small><b><span class="method-dot">GET</span> HTTP GET</b></div><div class="info-item"><small>대상 기능</small><b>자료실 · public/</b></div></article>
+        <article class="panel tip-panel"><div class="tip-heading"><span>✦</span> 학습 힌트</div><p>모든 입력은 public/에서 출발합니다. 응답에 표시된 대상 경로가 공개 범위 안에 있는지 확인하세요.</p><div class="tip-divider"></div><small>가상 자료실의 예시 응답을 사용합니다.</small></article>
+        <div class="safety-note"><span>ⓘ</span><p>이 실습은 로컬 교육 환경에서만 사용하세요.</p></div>
+      </aside>
     </div>
   </div>
 </template>

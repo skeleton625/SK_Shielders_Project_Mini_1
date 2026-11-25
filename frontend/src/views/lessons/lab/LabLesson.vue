@@ -1,7 +1,9 @@
 <script setup>
-import { onMounted, ref } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 import LabPractice from './LabPractice.vue'
+import { loadJson, peekJson } from '../lessonCache.js'
 import '../sqli/sqli.css'
+import '../lab-common.css'
 import './lab.css'
 
 const props = defineProps({
@@ -16,33 +18,46 @@ const sections = [
   { id: 'practice', number: '03', label: '실습' },
 ]
 
-const lesson = ref(null)
-const loading = ref(true)
+const contentUrl = `/api/labs/${props.slug}/content`
+
+function lessonFrom(result) {
+  const body = result?.body
+  if (!result?.ok || !body?.ok) throw new Error(body?.error?.message || '내용을 불러오지 못했습니다.')
+  return body.data
+}
+
+// Render straight from the prefetched content when it is already here, so the page
+// appears on the first frame like the other lessons instead of flashing a loading state.
+const cached = peekJson(contentUrl)
+const lesson = ref(cached?.ok && cached.body?.ok ? cached.body.data : null)
+const loading = ref(!lesson.value)
+const showLoading = ref(false) // the loading text only appears if the request is actually slow
 const error = ref('')
+let loadingTimer = null
 
 async function load() {
   loading.value = true
   error.value = ''
+  clearTimeout(loadingTimer)
+  loadingTimer = setTimeout(() => { showLoading.value = true }, 300)
   try {
-    const response = await fetch(`/api/labs/${props.slug}/content`)
-    const body = await response.json().catch(() => null)
-    if (!response.ok || !body || !body.ok) {
-      throw new Error(body?.error?.message || '내용을 불러오지 못했습니다.')
-    }
-    lesson.value = body.data
+    lesson.value = lessonFrom(await loadJson(contentUrl))
   } catch (err) {
     error.value = `${err.message} 백엔드와 데이터베이스 연결을 확인해 주세요.`
   } finally {
+    clearTimeout(loadingTimer)
+    showLoading.value = false
     loading.value = false
   }
 }
 
-onMounted(load)
+onMounted(() => { if (!lesson.value) load() })
+onUnmounted(() => clearTimeout(loadingTimer))
 </script>
 
 <template>
-  <div class="content lab-content lab-lesson">
-    <div v-if="loading" class="alert">불러오는 중…</div>
+  <div class="content lab-content lab-page lab-lesson">
+    <div v-if="loading"><div v-if="showLoading" class="alert">불러오는 중…</div></div>
     <div v-else-if="error" class="alert error-alert">
       {{ error }} <button type="button" class="text-button" @click="load">다시 시도</button>
     </div>
@@ -62,7 +77,7 @@ onMounted(load)
           :key="item.id"
           class="lesson-tab"
           :class="{ selected: tab === item.id }"
-          @click="navigate(`/lessons/${slug}/${item.id}`)"
+          @click="navigate(`/lessons/${slug}/${item.id}`, { scroll: false })"
         >
           <span>{{ item.number }}</span>{{ item.label }}
         </button>
@@ -81,7 +96,6 @@ onMounted(load)
             <p>{{ card.text }}</p>
           </article>
         </div>
-        <div class="reading-callout"><span>{{ lesson.intro.callout.label }}</span><p>{{ lesson.intro.callout.text }}</p></div>
       </section>
 
       <section v-else-if="tab === 'cause'" class="reading-section">
@@ -100,7 +114,6 @@ onMounted(load)
             </div>
           </div>
         </article>
-        <div class="reading-callout defense-callout"><span>{{ lesson.cause.defense.label }}</span><p>{{ lesson.cause.defense.text }}</p></div>
       </section>
 
       <LabPractice v-else :slug="slug" :practice="lesson.practice" />

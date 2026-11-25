@@ -233,7 +233,6 @@ onUnmounted(() => window.removeEventListener('message', onFrameMessage))
         <div class="cause-row"><span class="cause-number">C</span><div><h3>블랙리스트 필터에 의존</h3><p>&lt;script&gt; 문자열만 막는 필터는 &lt;img onerror&gt;, &lt;svg onload&gt;, 대소문자 섞기, 인코딩 등으로 쉽게 우회됩니다.<br />위험한 것을 하나씩 막는 방식으로는 모든 경우를 막을 수 없습니다.</p><code>&lt;ScRiPt&gt;  &lt;svg/onload=…&gt;  &lt;img src=x onerror=…&gt;</code></div></div>
       </article>
 
-      <div class="reading-callout defense-callout"><span>안전한 처리</span><p>출력하는 위치에 맞게 인코딩합니다. HTML 본문에서는 &lt; &gt; " ' &amp; 를 &amp;lt; 같은 HTML 엔티티로 바꿉니다.<br />문자열을 직접 이어 붙이지 말고 Jinja2, Vue <span v-pre>{{ }}</span> 처럼 자동 이스케이프되는 템플릿을 쓰고, 사용자 입력을 innerHTML, v-html, |safe 로 출력하지 않습니다.<br />HTML을 꼭 허용해야 한다면 허용목록 기반 정제기(sanitizer)를 쓰고, CSP로 인라인 스크립트를 막고 세션 쿠키에 HttpOnly를 설정해 피해를 줄입니다.</p></div>
     </section>
 
     <div v-else class="lab-grid">

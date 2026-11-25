@@ -143,13 +143,6 @@ async function sendRequest() {
         </article>
       </div>
 
-      <div class="reading-callout">
-        <span>실습 범위</span>
-        <p>
-          반사된 응답은 스크립트 실행을 차단한 sandbox iframe에서만 표시합니다. 이 실습은
-          로컬 교육 환경에서만 사용하세요.
-        </p>
-      </div>
     </section>
 
     <section v-else-if="activeSection === 'cause'" class="reading-section">
@@ -204,13 +197,6 @@ async function sendRequest() {
         </div>
       </article>
 
-      <div class="reading-callout defense-callout">
-        <span>안전한 처리</span>
-        <p>
-          HTML 출력 인코딩을 적용하고 프레임워크의 기본 이스케이프 기능을 유지합니다. 이
-          모듈의 시큐어 비교 코드는 입력값을 HTML 엔티티로 변환합니다.
-        </p>
-      </div>
     </section>
 
     <div v-else class="lab-grid">

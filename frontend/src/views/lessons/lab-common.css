@@ -1,10 +1,19 @@
 /* Pieces shared by lesson pages: verdict box, code review, hints, secure-compare button.
    Base page layout (panels, tabs, grid) comes from sqli.css. */
 
-/* Intro/cause text uses the full card width, same as the practice cards (sqli.css caps it at 760px). */
-.lab-page .reading-hero p{max-width:none}
 /* Long content must never widen the main column past the content area. */
 .lab-main,.lab-main>.panel{min-width:0}
+
+/* Stacked form fields inside one exercise card. */
+.lab-field-stack{display:flex;flex-direction:column;gap:14px}
+/* A link styled like the run button (e.g. "open in new tab"). */
+.lab-link-button{min-height:42px;text-decoration:none}
+/* Plain-text document bodies keep their line breaks. */
+.lab-doc{white-space:pre-wrap;overflow-wrap:anywhere}
+/* Collapsible raw JSON response. */
+.lab-raw{margin-top:14px}
+.lab-raw summary{cursor:pointer;font-size:13px;color:#5b6961}
+.lab-raw .lab-code{margin-top:8px}
 
 .lab-actions{display:flex;justify-content:flex-end;margin-top:12px}
 .lab-secure-run{min-height:42px;background:#2f5f8a}

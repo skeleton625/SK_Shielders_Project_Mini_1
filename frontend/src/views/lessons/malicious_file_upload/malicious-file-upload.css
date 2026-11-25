@@ -3,7 +3,7 @@
 .upload-input::file-selector-button{margin-right:10px;padding:7px 10px;border:1px solid #dfe5e1;border-radius:5px;background:#f7f9f8;color:#506158;font:12px 'DM Sans','Noto Sans KR',sans-serif;cursor:pointer}
 .selected-file{margin:8px 0 0;color:#758179;font-size:12px;overflow-wrap:anywhere}
 .upload-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px}
-.upload-actions .run-button{min-height:38px;padding:0 14px}
+.upload-actions .run-button{min-height:42px;padding:0 16px}
 .upload-evaluation{margin:13px 0;padding:10px 12px;border-radius:6px;background:#f5f7f6;color:#738078;font-size:13px;line-height:1.7}
 .upload-evaluation.detected{background:#fff5e8;color:#99651e}
 .upload-example{margin-top:17px;border:1px solid #edf0ee;border-radius:6px;background:#f8faf9;overflow:hidden}

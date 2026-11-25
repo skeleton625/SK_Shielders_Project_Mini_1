@@ -9,6 +9,11 @@ import Traversal from './views/lessons/traversal/Traversal.vue'
 import DockerVolume from './views/lessons/docker_volume/DockerVolume.vue'
 import StaticRelease from './views/lessons/static_release/StaticRelease.vue'
 import LabLesson from './views/lessons/lab/LabLesson.vue'
+import { loadJson } from './views/lessons/lessonCache.js'
+
+// These two lessons render their page from API data; fetching it up front lets the
+// page appear immediately (no blank/loading flash) when it is opened.
+for (const url of ['/api/labs/brute_force/content', '/api/lessons/docker_volume']) loadJson(url).catch(() => {})
 
 const PARAM_TAMPERING_PATH = '/lessons/param_tampering/order'
 const XSS_PATH = '/lessons/xss/search'
@@ -54,10 +59,12 @@ const pageTitle = computed(() => {
   return '대시보드'
 })
 
-function navigate(nextPath) {
-  window.history.pushState({}, '', nextPath)
+// Switching tabs inside a lesson passes { scroll: false } so it behaves like the
+// lessons whose tabs are local state (no jump back to the top).
+function navigate(nextPath, { scroll = true } = {}) {
+  if (nextPath !== path.value) window.history.pushState({}, '', nextPath)
   path.value = nextPath
-  window.scrollTo({ top: 0, behavior: 'smooth' })
+  if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 function syncPath() { path.value = window.location.pathname }
 
@@ -164,7 +171,6 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
             <span class="card-icon">⋯</span><span class="card-body"><span class="card-meta"><span class="badge">인증</span></span><strong>Brute Force</strong><small>로그인 시도 횟수를 서버가 제한하지 않을 때의 위험을 가상 계정으로 관찰합니다.</small><span class="card-path">POST <span>/api/labs/brute_force/login</span></span></span><span class="card-arrow">↗</span>
           </button>
         </div>
-        <div class="purpose"><span class="purpose-icon">✳</span><div><strong>학습 목적</strong><p>허가된 로컬 실습 환경에서만 동작합니다. 공격 기법을 이해하고 입력값 검증과 파라미터 바인딩의 중요성을 익혀보세요.</p></div></div>
       </section>
 
       <SqliGet v-else-if="isSqliGet" />
