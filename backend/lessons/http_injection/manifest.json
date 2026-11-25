@@ -1,0 +1,19 @@
+{
+  "slug": "http_injection",
+  "title": "HTTP Injection GET",
+  "category": "HTML Injection",
+  "order": 20,
+  "description": "GET 이름 파라미터가 HTML 응답에 반사되는 과정을 확인하는 격리형 시뮬레이션",
+  "pages": [
+    {"id": "intro", "title": "취약점 소개", "type": "article", "contentKey": "intro"},
+    {"id": "cause", "title": "발생 원인", "type": "article", "contentKey": "cause"},
+    {
+      "id": "get",
+      "title": "실습",
+      "type": "custom",
+      "method": "GET",
+      "path": "/api/lessons/http_injection/get",
+      "view": "HttpInjectionGet"
+    }
+  ]
+}

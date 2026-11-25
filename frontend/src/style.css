@@ -1,12 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
 :root{--sidebar-w:348px;--content-pad:25px;font-family:'DM Sans','Noto Sans KR',sans-serif;color:#192333;background:#f7f8fa;font-synthesis:none;text-rendering:optimizeLegibility;font-optical-sizing:auto;font-weight:400}
 *{box-sizing:border-box}
+/* Always reserve the scrollbar's space so short and long tabs keep the same content width. */
+html{scrollbar-gutter:stable}
 /* Below 768px the layout stops shrinking and the page scrolls horizontally. */
 body{margin:0;min-width:768px;min-height:100vh}
 button,input{font:inherit}
 button{cursor:pointer}
 .app-shell{min-height:100vh;display:flex;align-items:flex-start}
-.sidebar{position:sticky;top:0;flex:0 0 var(--sidebar-w);height:100vh;overflow-y:auto;width:var(--sidebar-w);background:#fff;border-right:1px solid #e9edf2;padding:26px 16px;display:flex;flex-direction:column;z-index:4}
+.sidebar{position:sticky;top:0;flex:0 0 var(--sidebar-w);height:100vh;overflow:hidden;width:var(--sidebar-w);background:#fff;border-right:1px solid #e9edf2;padding:26px 16px;display:flex;flex-direction:column;z-index:4}
 .brand{display:flex;align-items:center;gap:11px;border:0;background:none;color:#1c2b3a;font-size:17px;letter-spacing:.11em;font-weight:800;padding:0 8px 44px;text-align:left}
 .brand-mark{width:31px;height:31px;border-radius:9px;background:#176b55;color:white;display:grid;place-items:center;font-size:17px;letter-spacing:0}
 .brand-light{font-weight:500;color:#718079}
@@ -63,20 +65,19 @@ button{cursor:pointer}
 .card-body{display:flex;flex-direction:column;align-items:flex-start;flex:1}
 .card-meta{display:flex;gap:11px;align-items:center;margin-bottom:7px}
 .badge{padding:3px 7px;background:#f0f5f2;border-radius:4px;color:#56836f;font-size:9px}
-.difficulty{font-size:9px;color:#949f99;display:flex;align-items:center;gap:5px}
-.difficulty i{width:5px;height:5px;background:#65aa82;border-radius:50%}
 .card-body strong{font-size:13px;color:#26342d}
 .card-body>small{font-size:10px;color:#909a94;margin-top:6px;line-height:1.7}
 .card-path{font:9px 'DM Mono',monospace;color:#a2aaa5;margin-top:11px}
 .card-path span{color:#6c8277}
 .card-arrow{align-self:flex-start;color:#91a198;font-size:18px}
-.purpose{display:flex;gap:12px;margin-top:15px;padding:15px 16px;background:#f3f5f4;border-radius:8px;color:#7e8982}
-.purpose-icon{color:#61937c;font-size:15px}
-.purpose strong{font-size:10px;color:#506359}
-.purpose p{font-size:10px;line-height:1.7;margin:5px 0 0}
 @media(max-width:1200px){:root{--sidebar-w:288px}}
 
-.sidebar-vulnerability-tabs{display:flex;flex-direction:column;gap:6px}
+.sidebar-vulnerability-tabs{display:flex;flex-direction:column;gap:6px;flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none}
+.sidebar-vulnerability-tabs::-webkit-scrollbar{display:none}
+.sidebar>*{flex-shrink:0}
+.sidebar>.sidebar-vulnerability-tabs{flex-shrink:1}
+.vulnerability-tab{flex-shrink:0}
+.sidebar>.sidebar-vulnerability-tabs{margin-bottom:16px}
 .vulnerability-tab{position:relative;width:100%;min-height:58px;display:flex;align-items:center;gap:10px;padding:8px 10px;background:#f8f9f8;border:1px solid #edf0ee;border-radius:8px;text-align:left;color:#758078}
 .vulnerability-tab.active{background:#edf5f2;border-color:#dcebe3;color:#176b55;box-shadow:inset 3px 0 #398167}
 .vulnerability-tab .code-icon{flex:0 0 29px}
@@ -127,8 +128,6 @@ button{cursor:pointer}
 .card-body{width:100%}
 .card-meta{gap:12px;margin-bottom:10px}
 .badge{font-size:12px;padding:4px 9px}
-.difficulty{font-size:12px;gap:6px}
-.difficulty i{width:6px;height:6px}
 .card-body strong{font-size:19px;letter-spacing:-.03em}
 .card-body>small{font-size:14px;line-height:1.75;margin-top:8px}
 .card-path{font-size:12px;margin-top:auto;padding-top:16px;border-top:1px solid #eef1ef;width:100%}
@@ -148,11 +147,6 @@ button{cursor:pointer}
 .art-chip{font-size:11px;padding:9px 12px}
 .hero-index{font-size:12px;right:24px;bottom:18px}
 
-/* "학습 목적" callout */
-.purpose{gap:14px;margin-top:18px;padding:20px 22px;border-radius:10px}
-.purpose-icon{font-size:19px;line-height:1.2}
-.purpose strong{font-size:15px}
-.purpose p{font-size:14px;line-height:1.8;margin-top:6px}
 
 @media(max-width:1200px){.hero-art{right:-40px;opacity:.8}}
 

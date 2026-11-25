@@ -4,9 +4,18 @@ from flask import Flask, jsonify
 from sqlalchemy import text
 
 from common.models import Book, User  # Register shared models with SQLAlchemy.
-from common.seed import initialize_common_tables
+from common.progress import init_progress
+from common.seed import initialize_common_tables, initialize_lab_tables
 from extensions import db
+from lessons.brute_force.routes import bp as brute_force_blueprint
+from lessons.docker_volume.routes import bp as volume_blueprint
+from lessons.http_injection.routes import bp as http_injection_blueprint
+from lessons.malicious_file_upload.routes import bp as malicious_file_upload_blueprint
+from lessons.param_tampering.routes import bp as param_tampering_blueprint
 from lessons.sqli.routes import bp as sqli_blueprint
+from lessons.ssrf.routes import bp as ssrf_blueprint
+from lessons.traversal.routes import bp as traversal_blueprint
+from lessons.xss.routes import bp as xss_blueprint
 
 
 def create_app():
@@ -21,11 +30,27 @@ def create_app():
     )
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
     db.init_app(app)
+    # Brute Force 실습의 진행 상태 쿠키(lab_sid) 발급.
+    init_progress(app)
+
+    # kyg: SQL Injection / Parameter Tampering / Reflected XSS / SSRF
     app.register_blueprint(sqli_blueprint)
+    app.register_blueprint(param_tampering_blueprint)
+    app.register_blueprint(xss_blueprint)
+    app.register_blueprint(ssrf_blueprint)
+    # Taewan: HTML Injection / Malicious File Upload
+    app.register_blueprint(http_injection_blueprint)
+    app.register_blueprint(malicious_file_upload_blueprint)
+    # lcw: Directory Traversal / Docker 볼륨 백업 노출
+    app.register_blueprint(traversal_blueprint)
+    app.register_blueprint(volume_blueprint)
+    # kyg_2: Brute Force
+    app.register_blueprint(brute_force_blueprint)
 
     with app.app_context():
         try:
             initialize_common_tables()
+            initialize_lab_tables()
         except Exception:
             db.session.rollback()
             app.logger.exception("Shared database initialization failed")
