@@ -1,0 +1,19 @@
+{
+  "slug": "malicious_file_upload",
+  "title": "Malicious File Upload",
+  "category": "File Upload",
+  "order": 30,
+  "description": "업로드 파일 실행 위험을 일회용 격리 컨테이너에서 확인합니다.",
+  "pages": [
+    {"id": "intro", "title": "취약점 소개", "type": "article", "contentKey": "intro"},
+    {"id": "cause", "title": "발생 원인", "type": "article", "contentKey": "cause"},
+    {
+      "id": "upload",
+      "title": "실습",
+      "type": "custom",
+      "method": "POST",
+      "path": "/api/lessons/malicious_file_upload/upload",
+      "view": "MaliciousFileUpload"
+    }
+  ]
+}

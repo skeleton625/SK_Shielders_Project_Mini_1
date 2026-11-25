@@ -1,0 +1,26 @@
+{
+  "slug": "docker_volume",
+  "title": "Docker 볼륨 백업 노출",
+  "category": "컨테이너 설정",
+  "order": 30,
+  "description": "자료 범위를 바꿔 공개 자료실의 백업 노출 사례를 조사합니다.",
+  "pages": [
+    {
+      "id": "intro",
+      "title": "취약점 소개",
+      "type": "article",
+      "contentKey": "intro"
+    },
+    {
+      "id": "cause",
+      "title": "발생 원인",
+      "type": "article",
+      "contentKey": "cause"
+    },
+    {
+      "id": "lab",
+      "title": "실습",
+      "type": "custom"
+    }
+  ]
+}

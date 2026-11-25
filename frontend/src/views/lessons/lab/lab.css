@@ -1,0 +1,49 @@
+/* 공통 실습 화면(LabLesson / LabPractice) 보조 스타일. 기본 틀은 sqli.css를 함께 씁니다. */
+.lab-field{display:flex;flex-direction:column;margin-bottom:14px}
+.lab-field input,.lab-field textarea{width:100%;border:1px solid #dfe5e1;border-radius:6px;padding:12px 13px;font-size:15px;color:#29372f;outline:none;background:#fff}
+.lab-field input:focus,.lab-field textarea:focus{border-color:#75a990;box-shadow:0 0 0 3px #74a88e20}
+.lab-field input::placeholder{color:#b5bdb8}
+.mono-input{font-family:'DM Mono',ui-monospace,Consolas,monospace!important;font-size:14px!important;line-height:1.6}
+.lab-field textarea{resize:vertical}
+/* 병합: 다른 실습의 lab-common.css(.lab-actions)와 겹치지 않도록 이 화면 안으로 범위를 한정합니다. */
+.lab-lesson .lab-actions{display:flex;gap:8px;margin-top:4px;justify-content:normal}
+.lab-lesson .lab-actions .run-button{height:42px;padding:0 16px}
+
+.reference-panel,.compare-panel{padding:24px}
+.reference-title{font-size:var(--lesson-title-size,23px);letter-spacing:-.04em;margin:8px 0 14px;color:#303d36}
+.table-scroll{overflow-x:auto;border:1px solid #edf0ee;border-radius:6px}
+.ref-table{width:100%;border-collapse:collapse;font-size:14px}
+.ref-table th,.ref-table td{padding:10px 14px;text-align:left;border-bottom:1px solid #edf0ee;white-space:nowrap;color:#546158}
+.ref-table th{background:#f7f9f8;font-weight:700;color:#3d4b43}
+.ref-table tr:last-child td{border-bottom:0}
+
+.result-line{margin:14px 0 12px;font:13px 'DM Mono',ui-monospace,Consolas,monospace;color:#738078;overflow-wrap:anywhere}
+.response-status.status-error{color:#b87b36}
+.judge-box{padding:14px 16px;border-left:4px solid #98a4b1;background:#f3f5f4;border-radius:0 7px 7px 0;margin-bottom:14px}
+.judge-box b{display:block;font-size:15px;color:#34443a}
+.judge-box p{margin:5px 0 0;font-size:14px;line-height:1.75;color:#6f7d74}
+.judge-success{border-left-color:#2f8a63;background:#eaf6ef}
+.judge-success b{color:#1f6e4c}
+.judge-pending{border-left-color:#c8a35a;background:#fbf6ea}
+.judge-pending b{color:#8a6a24}
+.judge-error{border-left-color:#c8665a;background:#fff3f1}
+.judge-error b{color:#a84c40}
+.block-label{font-size:13px;font-weight:600;color:#5b6961;margin:14px 0 8px}
+.preview-frame{display:block;width:100%;height:220px;border:1px solid #e3e9e5;border-radius:6px;background:#fff}
+.code-block{margin:0;padding:14px 16px;overflow-x:auto;background:#1c2b27;color:#e3ece7;border-radius:6px;font:13px/1.65 'DM Mono',ui-monospace,Consolas,monospace;white-space:pre;max-height:380px}
+.code-block code{font:inherit}
+
+.compare-note{font-size:14px;line-height:1.8;color:#6f7d74;margin:0 0 14px}
+.compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.compare-pane{margin:0;min-width:0}
+.compare-pane figcaption{padding:7px 12px;font-size:14px;font-weight:700;border-radius:6px 6px 0 0}
+.compare-bad figcaption{background:#fff3f1;color:#a84c40;border-top:3px solid #c8665a}
+.compare-good figcaption{background:#eaf6ef;color:#1f6e4c;border-top:3px solid #2f8a63}
+.compare-pane .code-block{border-radius:0 0 6px 6px;max-height:none}
+.defense-list{margin:16px 0 0;padding-left:20px;font-size:14px;line-height:1.85;color:#6f7d74}
+
+.hint-list{margin:10px 0 8px;padding-left:20px;font-size:13px;line-height:1.8;color:#5f6e65}
+.hint-list li+li{margin-top:6px}
+.hint-status{display:block;font-size:12px;line-height:1.7;color:#8a968f}
+
+@media(max-width:1100px){.compare-grid{grid-template-columns:minmax(0,1fr)}}

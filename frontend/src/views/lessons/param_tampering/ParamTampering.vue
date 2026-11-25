@@ -138,7 +138,7 @@ onMounted(loadInitial)
 
 <template>
   <div class="content lab-content lab-page">
-    <div class="lab-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> HANDS-ON LAB <span class="slash">/</span> PARAMETER TAMPERING</div><h1>파라미터 변조 · 가격 조작</h1><p>주문 요청에 포함된 가격 값을 서버가 그대로 믿을 때 어떤 일이 생기는지 확인합니다.</p></div><span class="lab-badge"><span></span> 초급 · 5분</span></div>
+    <div class="lab-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> HANDS-ON LAB <span class="slash">/</span> PARAMETER TAMPERING</div><h1>파라미터 변조 · 가격 조작</h1><p>주문 요청에 포함된 가격 값을 서버가 그대로 믿을 때 어떤 일이 생기는지 확인합니다.</p></div></div>
     <nav class="lesson-tabs" aria-label="취약점 학습 섹션">
       <button v-for="item in sections" :key="item.id" class="lesson-tab" :class="{ selected: activeSection === item.id }" @click="activeSection = item.id">
         <span>{{ item.number }}</span>{{ item.label }}
@@ -159,7 +159,6 @@ onMounted(loadInitial)
         <article class="panel reading-card"><span class="reading-card-icon">⇄</span><h3>공격자는 어떻게 값을 바꾸나요?</h3><p><b>프록시 도구:</b> Burp Suite, OWASP ZAP으로 브라우저와 서버 사이의 요청을 가로채 값을 고친 뒤 보냅니다. 가장 일반적인 방법입니다.<br /><b>개발자 도구:</b> Network 탭에서 요청을 복사해 다시 보내거나, Elements 탭에서 disabled·hidden 속성을 직접 고칩니다.<br /><b>직접 요청:</b> API 형식만 알면 curl, Postman으로 브라우저 없이 요청을 만듭니다.</p></article>
         <article class="panel reading-card"><span class="reading-card-icon">₩</span><h3>어떤 피해가 생기나요?</h3><p><b>금액 조작:</b> 가격을 1원으로 바꾸거나, 수량을 음수로 보내 환불액을 부풀립니다.<br /><b>혜택 조작:</b> 할인율, 쿠폰, 포인트 사용액을 임의로 정합니다.<br /><b>권한 상승:</b> 회원 등급이나 role 값을 관리자로 바꿉니다.<br /><b>타인 정보 접근:</b> user_id, order_id를 바꿔 다른 사람의 주문을 조회합니다(IDOR).</p></article>
       </div>
-      <div class="reading-callout"><span>학습 범위</span><p>이 실습은 공용 도서 테이블을 사용하며, 실제 결제는 일어나지 않습니다. 실습 API는 실제로 동작하므로 Burp Suite나 브라우저 개발자 도구로도 같은 공격을 해 볼 수 있습니다. 실습 환경 밖에서 사용하지 마세요.</p></div>
     </section>
 
     <section v-else-if="activeSection === 'cause'" class="reading-section">
@@ -178,7 +177,6 @@ onMounted(loadInitial)
         <div class="cause-row"><span class="cause-number">C</span><div><h3>서버 측 검증 누락</h3><p>수량이 허용 범위인지, 음수는 아닌지, 요청한 사용자가 해당 주문이나 쿠폰을 쓸 권한이 있는지를 서버에서 확인하지 않으면 다른 값으로도 같은 문제가 생깁니다.</p></div></div>
       </article>
 
-      <div class="reading-callout defense-callout"><span>안전한 처리</span><p>클라이언트에게는 상품 번호와 수량처럼 사용자가 실제로 고르는 값만 받습니다. 가격은 서버가 DB에서 다시 조회해 계산하고, 수량 같은 입력은 형식과 허용 범위를 서버에서 검증합니다. 값을 꼭 클라이언트를 거쳐 전달해야 한다면 서버가 서명한 값(HMAC 등)으로 위·변조 여부를 확인하고, 0원·1원 결제 같은 비정상 주문은 로그로 남겨 탐지합니다.</p></div>
     </section>
 
     <div v-else class="lab-grid">

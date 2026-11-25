@@ -12,6 +12,7 @@ export default defineConfig({
       interval: 300,
     },
     proxy: {
+      '/release-records/': 'http://release_lab:80',
       '/api': 'http://backend:5000',
     },
   },
