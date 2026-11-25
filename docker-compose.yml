@@ -39,6 +39,23 @@ services:
     networks:
       - app_network
       - execution_control
+      # kyg: SSRF 실습의 가상 내부 서비스(ssrf_internal)에 닿기 위한 전용 네트워크
+      - ssrf_lab
+
+  # kyg: SSRF 실습 전용 가상 내부 서비스. 외부 포트 없이 ssrf_lab(internal) 네트워크에만 연결한다.
+  # 다른 실습 컨테이너·DB·인터넷과 분리되어 있으며 권한 없는 사용자, 읽기 전용 파일시스템으로 실행한다.
+  ssrf_internal:
+    build:
+      context: ./backend/lessons/ssrf/internal_service
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 32
+    mem_limit: 64m
+    networks:
+      - ssrf_lab
 
   # Taewan: 악성 파일 업로드 실습의 격리 실행기
   executor:
@@ -92,6 +109,8 @@ services:
 networks:
   app_network:
   execution_control:
+    internal: true
+  ssrf_lab:
     internal: true
 
 volumes:

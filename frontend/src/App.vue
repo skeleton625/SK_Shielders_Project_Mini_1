@@ -3,6 +3,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue'
 import SqliGet from './views/lessons/sqli/SqliGet.vue'
 import ParamTampering from './views/lessons/param_tampering/ParamTampering.vue'
 import XssSearch from './views/lessons/xss/XssSearch.vue'
+import SsrfPreview from './views/lessons/ssrf/SsrfPreview.vue'
 import HttpInjectionGet from './views/lessons/http_injection/HttpInjectionGet.vue'
 import MaliciousFileUpload from './views/lessons/malicious_file_upload/MaliciousFileUpload.vue'
 import Traversal from './views/lessons/traversal/Traversal.vue'
@@ -17,6 +18,7 @@ for (const url of ['/api/labs/brute_force/content', '/api/lessons/docker_volume'
 
 const PARAM_TAMPERING_PATH = '/lessons/param_tampering/order'
 const XSS_PATH = '/lessons/xss/search'
+const SSRF_PATH = '/lessons/ssrf/preview'
 const HTTP_INJECTION_PATH = '/lessons/http_injection/get'
 const MALICIOUS_FILE_UPLOAD_PATH = '/lessons/malicious_file_upload/upload'
 const lessonPath = '/lessons/traversal'
@@ -29,6 +31,7 @@ const path = ref(window.location.pathname)
 const isSqliGet = computed(() => path.value === '/lessons/sqli/get')
 const isParamTampering = computed(() => path.value === PARAM_TAMPERING_PATH)
 const isXss = computed(() => path.value === XSS_PATH)
+const isSsrf = computed(() => path.value === SSRF_PATH)
 const isHttpInjectionGet = computed(() => path.value === HTTP_INJECTION_PATH)
 const isMaliciousFileUpload = computed(() => path.value === MALICIOUS_FILE_UPLOAD_PATH)
 const isTraversal = computed(() => [lessonPath, lessonPath + '/files', lessonPath + '/directories'].includes(path.value))
@@ -42,7 +45,7 @@ const bruteForceTab = computed(() => {
   return BRUTE_FORCE_TABS.find(id => path.value === BRUTE_FORCE_PATH + '/' + id)
 })
 const isBruteForce = computed(() => !!bruteForceTab.value)
-const isHome = computed(() => !isSqliGet.value && !isParamTampering.value && !isXss.value
+const isHome = computed(() => !isSqliGet.value && !isParamTampering.value && !isXss.value && !isSsrf.value
   && !isHttpInjectionGet.value && !isMaliciousFileUpload.value
   && !isTraversal.value && !volumePage.value && !isRelease.value
   && !isBruteForce.value)
@@ -50,6 +53,7 @@ const pageTitle = computed(() => {
   if (isSqliGet.value) return 'SQL Injection'
   if (isParamTampering.value) return 'Parameter Tampering'
   if (isXss.value) return 'Reflected XSS'
+  if (isSsrf.value) return 'SSRF'
   if (isHttpInjectionGet.value) return 'HTTP Injection'
   if (isMaliciousFileUpload.value) return 'Malicious File Upload'
   if (isTraversal.value) return 'Directory Traversal'
@@ -82,7 +86,7 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
       <button class="nav-link" :class="{ active: isHome }" @click="navigate('/')">
         <span class="nav-icon">⌂</span> 대시보드
       </button>
-      <div class="side-caption lesson-caption">취약점 목록 <span class="count">09</span></div>
+      <div class="side-caption lesson-caption">취약점 목록 <span class="count">10</span></div>
       <div class="sidebar-vulnerability-tabs" role="tablist" aria-label="취약점 목록">
         <button class="vulnerability-tab" :class="{ active: isSqliGet }" role="tab" :aria-selected="isSqliGet" @click="navigate('/lessons/sqli/get')">
           <span class="nav-icon code-icon">&lt;/&gt;</span>
@@ -97,6 +101,11 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
         <button class="vulnerability-tab" :class="{ active: isXss }" role="tab" :aria-selected="isXss" @click="navigate(XSS_PATH)">
           <span class="nav-icon code-icon">&lt;!&gt;</span>
           <span class="nav-copy"><b>Reflected XSS</b><small>검색</small></span>
+          <span class="chevron">›</span>
+        </button>
+        <button class="vulnerability-tab" :class="{ active: isSsrf }" role="tab" :aria-selected="isSsrf" @click="navigate(SSRF_PATH)">
+          <span class="nav-icon code-icon">⇢</span>
+          <span class="nav-copy"><b>SSRF</b><small>링크 미리보기</small></span>
           <span class="chevron">›</span>
         </button>
         <button class="vulnerability-tab" :class="{ active: isHttpInjectionGet }" role="tab" :aria-selected="isHttpInjectionGet" @click="navigate(HTTP_INJECTION_PATH)">
@@ -145,9 +154,9 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
             <button class="primary-button" @click="navigate('/lessons/sqli/get')">실습 시작하기 <span>→</span></button>
           </div>
           <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="shield"><span>⌑</span><i></i></div><div class="art-chip chip-top">&lt;safe /&gt;</div><div class="art-chip chip-bottom">● isolated lab</div></div>
-          <div class="hero-index">01 <span>/ 09</span></div>
+          <div class="hero-index">01 <span>/ 10</span></div>
         </div>
-        <div class="section-heading"><div><div class="eyebrow muted">LEARNING PATH</div><h2>취약점 둘러보기</h2></div><span class="section-count">현재 9개 실습 제공</span></div>
+        <div class="section-heading"><div><div class="eyebrow muted">LEARNING PATH</div><h2>취약점 둘러보기</h2></div><span class="section-count">현재 10개 실습 제공</span></div>
         <div class="lesson-grid">
           <button class="lesson-card" @click="navigate('/lessons/sqli/get')">
             <span class="card-icon">⌘</span><span class="card-body"><span class="card-meta"><span class="badge">입력값 처리</span></span><strong>GET 방식 SQL Injection</strong><small>검색 입력값이 SQL 쿼리에 전달되는 과정을 확인하고, 취약점이 데이터 조회에 미치는 영향을 실습합니다.</small><span class="card-path">GET <span>/api/labs/sqli/get</span></span></span><span class="card-arrow">↗</span>
@@ -157,6 +166,9 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
           </button>
           <button class="lesson-card" @click="navigate(XSS_PATH)">
             <span class="card-icon">&lt;!&gt;</span><span class="card-body"><span class="card-meta"><span class="badge">출력값 처리</span></span><strong>반사형 XSS · 검색 결과</strong><small>검색어가 이스케이프 없이 결과 메시지에 출력될 때, 입력한 HTML과 스크립트가 브라우저에서 코드로 실행되는 과정을 실습합니다.</small><span class="card-path">GET <span>/api/lessons/xss/search</span></span></span><span class="card-arrow">↗</span>
+          </button>
+          <button class="lesson-card" @click="navigate(SSRF_PATH)">
+            <span class="card-icon">⇢</span><span class="card-body"><span class="card-meta"><span class="badge">서버 요청 처리</span></span><strong>SSRF · 링크 미리보기</strong><small>링크 미리보기 기능에서 서버가 사용자가 준 주소로 요청을 보낼 때, 외부에서 닿을 수 없는 내부 서비스까지 접근되는 과정을 실습합니다.</small><span class="card-path">POST <span>/api/lessons/ssrf/preview</span></span></span><span class="card-arrow">↗</span>
           </button>
           <button class="lesson-card" @click="navigate(HTTP_INJECTION_PATH)">
             <span class="card-icon">H</span><span class="card-body"><span class="card-meta"><span class="badge">HTML 반사 출력</span></span><strong>HTML Injection - Reflected (URL)</strong><small>GET으로 전달한 이름이 Welcome 응답에 반사되어 HTML로 표시되는 결과를 격리된 미리보기에서 확인합니다.</small><span class="card-path">GET <span>/api/lessons/http_injection/get</span></span></span><span class="card-arrow">↗</span>
@@ -176,6 +188,7 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
       <SqliGet v-else-if="isSqliGet" />
       <ParamTampering v-else-if="isParamTampering" />
       <XssSearch v-else-if="isXss" />
+      <SsrfPreview v-else-if="isSsrf" />
       <HttpInjectionGet v-else-if="isHttpInjectionGet" />
       <MaliciousFileUpload v-else-if="isMaliciousFileUpload" />
       <Traversal v-else-if="isTraversal" />

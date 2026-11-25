@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 // 패널·탭 등 실습 페이지 공통 레이아웃은 SQLi 화면의 스타일을 재사용한다.
 import '../sqli/sqli.css'
 import '../lab-common.css'
@@ -94,6 +94,39 @@ const victimFrame = ref(null)
 const victimKey = ref(0) // 같은 내용을 다시 열어도 프레임을 새로 불러오도록 매번 바꾼다.
 const victimServer = ref('vulnerable')
 const victimSource = ref('')
+// The victim frame grows to fit the response so it never shows an inner scrollbar (e.g. a
+// 300x150 <svg> payload or the full book list). The sandboxed frame cannot be measured from
+// here, and its own timing is unreliable while offscreen, so the same HTML is laid out once in
+// a hidden, script-less probe frame at the same width. Capped so a payload cannot stretch the page endlessly.
+const FRAME_MIN_HEIGHT = 150
+const FRAME_MAX_HEIGHT = 600
+const victimHeight = ref(FRAME_MIN_HEIGHT)
+let measureToken = 0
+
+async function measureVictim(doc) {
+  const token = ++measureToken
+  await nextTick()
+  const width = victimFrame.value?.clientWidth
+  if (!width) return
+  const probe = document.createElement('iframe')
+  // allow-same-origin without allow-scripts: the payload never runs here, but the page can read the layout.
+  probe.setAttribute('sandbox', 'allow-same-origin')
+  probe.setAttribute('aria-hidden', 'true')
+  probe.tabIndex = -1
+  probe.style.cssText = `position:absolute;left:-10000px;top:0;width:${width}px;height:${FRAME_MIN_HEIGHT}px;border:0;visibility:hidden`
+  const loaded = new Promise((resolve) => probe.addEventListener('load', resolve, { once: true }))
+  probe.srcdoc = doc
+  document.body.appendChild(probe)
+  try {
+    await loaded
+    const body = probe.contentDocument?.body
+    if (!body || token !== measureToken) return
+    const height = Math.ceil(body.getBoundingClientRect().height)
+    victimHeight.value = Math.min(FRAME_MAX_HEIGHT, Math.max(FRAME_MIN_HEIGHT, height))
+  } finally {
+    probe.remove()
+  }
+}
 const httpOnly = ref(false)
 const attackerLog = ref([])
 const executed = ref(null)
@@ -110,6 +143,7 @@ function openVictim(html, server) {
   attackerLog.value = []
   executed.value = null
   victimKey.value += 1
+  measureVictim(victimDoc.value)
 }
 
 // "피해자에게 링크 보내기": 취약한 서버에 요청하고, 응답을 피해자 브라우저에서 연다.
@@ -277,7 +311,7 @@ onUnmounted(() => window.removeEventListener('message', onFrameMessage))
             <div class="xss-sim-split">
               <div class="xss-browser">
                 <div class="xss-browser-bar"><i></i><i></i><i></i><span>{{ shortLink(sentLink, 60) }}</span></div>
-                <iframe :key="victimKey" ref="victimFrame" class="xss-victim-frame" title="피해자 브라우저" sandbox="allow-scripts allow-modals" :srcdoc="victimDoc"></iframe>
+                <iframe :key="victimKey" ref="victimFrame" class="xss-victim-frame" :style="{ height: victimHeight + 'px' }" title="피해자 브라우저" sandbox="allow-scripts allow-modals" :srcdoc="victimDoc"></iframe>
                 <small class="xss-browser-note">피해자 브라우저 · {{ victimServer === 'secure' ? '안전한 서버의 응답' : '취약한 서버의 응답' }}</small>
               </div>
               <div class="xss-attacker">
