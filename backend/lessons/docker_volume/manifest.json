@@ -1,9 +1,9 @@
 {
   "slug": "docker_volume",
-  "title": "Docker 볼륨 백업 노출",
-  "category": "컨테이너 설정",
+  "title": "문서 접근 제어 누락",
+  "category": "접근 제어 누락",
   "order": 30,
-  "description": "자료 범위를 바꿔 공개 자료실의 백업 노출 사례를 조사합니다.",
+  "description": "공개 자료실의 검색 및 상세 조회에서 문서별 열람 권한 누락을 확인합니다.",
   "pages": [
     {
       "id": "intro",
