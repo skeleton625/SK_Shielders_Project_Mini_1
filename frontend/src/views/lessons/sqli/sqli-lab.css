@@ -1,0 +1,65 @@
+/* SQL Injection 실습 화면 전용 스타일. sqli.css는 다른 실습도 공유하므로 여기에만 추가한다. */
+.lab-page .reading-hero code,.lab-page .reading-card code{font:0.92em 'DM Mono',monospace;background:#f1f4f2;color:#4f6b5d;padding:1px 5px;border-radius:4px}
+
+.sqli-block-title{display:flex;align-items:baseline;gap:10px;padding:16px 0 4px;border-bottom:1px solid #edf0ee}
+.sqli-block-title span{font:11px 'DM Mono',monospace;letter-spacing:.12em;color:#579174}
+.sqli-block-title h3{margin:0;font-size:16px;color:#2f3d35}
+.lab-page .cause-row code,.lab-page .flow-step code{max-width:100%;box-sizing:border-box;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* 판매 중인 도서 목록 */
+.sqli-count{padding:5px 10px;border-radius:5px;background:#eef1ef;color:#5f6d65;font:600 12px 'DM Mono',monospace}
+.sqli-catalog{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.sqli-book{padding:8px 14px;border:1px solid #e3e8e5;border-radius:7px;background:#f7f9f8;color:#3a4840;font-size:14px;font-weight:600}
+
+/* 입력 도우미 (XSS 실습의 입력 도우미와 같은 형태) */
+.sqli-builder{margin:0 0 16px;padding:14px 16px;border:1px solid #e6ece8;border-radius:8px;background:#f9fbfa}
+.sqli-builder-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:10px}
+.sqli-builder-head b{font-size:14px;color:#33433a}
+.sqli-builder-head small{font-size:12px;color:#8a958e}
+.sqli-builder-head{cursor:pointer;list-style:none;margin-bottom:0}
+.sqli-builder-head::-webkit-details-marker{display:none}
+.sqli-builder[open] .sqli-builder-head{margin-bottom:10px}
+.sqli-builder-toggle{margin-left:auto;color:#34765e;font-size:12px;font-weight:700}
+.sqli-builder-toggle:after{content:'열기'}
+.sqli-builder[open] .sqli-builder-toggle:after{content:'접기'}
+.sqli-builder-row{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:10px;padding:7px 0;border-top:1px dashed #e3e9e5}
+.sqli-builder-row>span{font-size:13px;font-weight:600;color:#5b6961}
+.sqli-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+.sqli-chip{border:1px solid #dfe5e1;background:#fff;border-radius:16px;padding:6px 13px;font:12.5px 'DM Mono','Noto Sans KR',monospace;color:#4f5e56;cursor:pointer}
+.sqli-chip:hover:not(:disabled){border-color:#9dbfae}
+.sqli-chip.selected{background:#176b55;border-color:#176b55;color:#fff}
+.sqli-chip:disabled{opacity:.4;cursor:not-allowed}
+.sqli-chip-note{font-size:12px;color:#9aa49d}
+.sqli-pieces{margin:10px 0 0;padding:10px 12px 10px 28px;border-radius:6px;background:#fff;border:1px solid #edf0ee;font-size:13px;line-height:1.75;color:#5f6d65}
+.sqli-pieces li+li{margin-top:4px}
+.sqli-free-note{font-weight:500;color:#9aa49d;margin-left:6px;font-size:12px}
+.lab-page .request-preview+.request-preview{margin-top:10px}
+.sqli-sql{white-space:pre-wrap}
+.sqli-sql mark{background:#fde9c8;color:#8a4b12;border-radius:3px;padding:0 1px}
+
+/* 결과 */
+.sqli-view-switch{display:inline-flex;gap:4px;margin-top:14px;padding:3px;border-radius:7px;background:#eef1ef}
+.sqli-view-switch button{border:0;padding:7px 13px;border-radius:5px;background:transparent;color:#5b6961;font:600 12.5px 'Noto Sans KR',sans-serif;cursor:pointer}
+.sqli-view-switch button.selected{background:#fff;color:#176b55;box-shadow:0 1px 2px #0000001a}
+.sqli-block-label{margin:16px 0 6px;font-size:12px;font-weight:700;color:#4f5e56}
+.sqli-block-label small{font-weight:500;color:#9aa49d;margin-left:6px}
+.sqli-executed{margin:0;padding:12px;border-radius:6px;background:#22302a;color:#dfe9e3;font:12.5px/1.7 'DM Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.sqli-db-error{margin-top:14px;padding:12px 14px;border-radius:7px;background:#fbf0ee;border:1px solid #f0d4cf;color:#9a4a3e}
+.sqli-db-error b{display:block;font-size:13px;margin-bottom:6px}
+.sqli-db-error code{font:12.5px/1.7 'DM Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.sqli-table-wrap{overflow-x:auto;border:1px solid #edf0ee;border-radius:6px}
+.sqli-table{width:100%;border-collapse:collapse;font-size:13px}
+.sqli-table th{padding:9px 12px;background:#f6f8f7;color:#5f6d65;font:600 12px 'DM Mono',monospace;text-align:left;border-bottom:1px solid #edf0ee}
+.sqli-table td{padding:9px 12px;color:#3a4840;border-bottom:1px solid #f0f3f1;overflow-wrap:anywhere}
+.sqli-table tr:last-child td{border-bottom:0}
+.sqli-table tr.injected td{background:#fff6ea;color:#8a4b12;font-weight:600}
+
+@media(max-width:720px){
+  .sqli-table{font-size:12px}
+  .sqli-builder-row{grid-template-columns:1fr;gap:6px}
+}
+
+/* 공격 성공 시 발생 가능한 공격 결과 (악성 파일 업로드 실습과 같은 형태) */
+.sqli-attack-result{padding:18px}
+.sqli-attack-result .response-heading h2{margin-top:5px}
+.sqli-attack-result>p{margin:12px 0 0;color:#69776f;font-size:13px;line-height:1.8}

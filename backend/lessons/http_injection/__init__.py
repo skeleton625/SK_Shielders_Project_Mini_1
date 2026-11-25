@@ -1,1 +1,1 @@
-"""HTTP header injection lesson module."""
+"""HTML Injection - Reflected (URL) lesson module."""
