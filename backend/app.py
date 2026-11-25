@@ -4,6 +4,7 @@ from flask import Flask, jsonify
 from sqlalchemy import text
 
 from extensions import db
+from lessons.docker_volume.routes import bp as volume_blueprint
 from lessons.sqli.routes import bp as sqli_blueprint
 
 
@@ -22,6 +23,7 @@ def create_app():
     )
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
     db.init_app(app)
+    app.register_blueprint(volume_blueprint)
     app.register_blueprint(sqli_blueprint)
     app.register_blueprint(traversal_blueprint)
 
