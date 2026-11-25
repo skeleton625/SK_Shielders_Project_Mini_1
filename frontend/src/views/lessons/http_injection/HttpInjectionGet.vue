@@ -17,12 +17,38 @@ const sections = [
 ]
 
 // ── 1단계: 가상 브라우저 주소창 ─────────────────────────────────────────────
-const EXAMPLES = [
-  { id: 'normal', label: '정상 주소', url: `http://${TARGET_HOST}${TARGET_PATH}` },
-  { id: 'query', label: '쿼리 붙이기', url: `http://${TARGET_HOST}${TARGET_PATH}?lang=ko` },
-  { id: 'tag', label: '주소창에 태그 넣기', url: `http://${TARGET_HOST}${TARGET_PATH}?<h1>Hacked</h1>` },
+// 입력 도우미: 넣을 위치 → 붙일 내용 조각을 골라 주소창 값을 조립한다.
+const BASE_URL = `http://${TARGET_HOST}${TARGET_PATH}`
+const POSITIONS = [
+  { id: 'path', label: '경로 뒤 (?)', value: '?', desc: '경로 바로 뒤 ? 에 내용을 붙입니다. 이 페이지는 요청 경로와 쿼리 전체를 화면에 출력하므로 ? 뒤 글자도 그대로 반사됩니다.' },
+  { id: 'query', label: '쿼리 값 (?lang=)', value: '?lang=', desc: '정상적인 쿼리 파라미터 값처럼 붙입니다. 파라미터 이름이 무엇이든 서버는 URL 전체를 반사하므로 결과는 같습니다.' },
 ]
-const addressBar = ref(EXAMPLES[0].url)
+const PAYLOADS = [
+  { id: 'none', label: '없음', value: '', desc: '아무것도 붙이지 않은 정상 주소입니다. 서버가 주소를 어떻게 출력하는지 먼저 확인할 때 씁니다.' },
+  { id: 'text', label: '일반 글자', value: 'hello', desc: '일반 글자는 응답에 글자 그대로 반사됩니다. 어떤 위치의 값이 화면에 나오는지 확인할 때 씁니다.' },
+  { id: 'h1', label: '<h1> 제목 태그', value: '<h1>Hacked</h1>', desc: '<h1>은 큰 제목을 만드는 태그입니다. 다만 주소창에 넣은 < > 는 브라우저가 %3C %3E 로 인코딩해서 보냅니다. 응답에 어떻게 반사되는지 확인해 보세요.' },
+  { id: 'a', label: '<a> 링크 태그', value: '<a href="http://attacker.example/">Click</a>', desc: '<a>는 다른 사이트로 이동하는 링크를 만드는 태그입니다. 공백과 따옴표(")도 인코딩되므로 요청 패킷에서 어떤 모습이 되는지 함께 살펴보세요.' },
+]
+
+const position = ref('path')
+const payload = ref('none')
+
+const pieces = computed(() => {
+  const list = []
+  if (payload.value !== 'none') list.push(POSITIONS.find((p) => p.id === position.value))
+  list.push(PAYLOADS.find((p) => p.id === payload.value))
+  return list
+})
+
+function compose() {
+  const content = PAYLOADS.find((p) => p.id === payload.value).value
+  if (!content) return position.value === 'query' ? `${BASE_URL}?lang=ko` : BASE_URL
+  return BASE_URL + POSITIONS.find((p) => p.id === position.value).value + content
+}
+function pickPosition(id) { position.value = id; addressBar.value = compose() }
+function pickPayload(id) { payload.value = id; addressBar.value = compose() }
+
+const addressBar = ref(BASE_URL)
 
 // 브라우저는 요청을 보내기 전에 URL의 공백, 따옴표, < > ` { } 와 한글 등을 퍼센트 인코딩한다.
 // 실제 브라우저(WHATWG URL 규칙)와 같은 효과를 내도록 단순화한 함수이며, #뒤(프래그먼트)는 전송하지 않는다.
@@ -80,10 +106,6 @@ const result = ref(null)
 const secureResult = ref(null)
 const view = ref('vulnerable')
 const progress = ref(null)
-
-function pickExample(example) {
-  addressBar.value = example.url
-}
 
 // "이동": 가로채기가 꺼져 있으면 브라우저가 만든 요청을 바로 전송, 켜져 있으면 서버로 가기 전에 멈춘다.
 function navigatePage() {
@@ -348,6 +370,10 @@ onMounted(() => {
     <!-- ── 03 실습 ──────────────────────────────────────────────────── -->
     <div v-else class="lab-grid">
       <div class="lab-main">
+        <article class="panel objective-panel http-scenario-panel">
+          <div class="panel-title"><span class="panel-icon">✎</span><div><h2>시나리오</h2><p>사내 포털 {{ TARGET_HOST }}</p></div></div>
+          <p class="http-scenario-text"><b>{{ TARGET_HOST }}</b>는 직원들이 매일 접속하는 사내 포털입니다. 고객 문의에 빠르게 답하려고 만든 안내 페이지 <code>{{ TARGET_PATH }}</code>는 "지금 보고 계신 주소"를 화면에 그대로 보여 주는데, 이 기능을 만든 개발자는 주소에 HTML이 들어올 수 있다는 점을 고려하지 않았습니다. 당신은 이 포털의 보안 점검 담당자로, 주소를 조작한 링크 하나로 진짜 포털 화면 안에 공격자가 원하는 내용을 그려 넣을 수 있는지 확인해야 합니다.</p>
+        </article>
         <article class="panel objective-panel">
           <div class="panel-title">
             <span class="panel-icon target-icon">◎</span>
@@ -371,10 +397,17 @@ onMounted(() => {
             </div>
             <span class="method-pill">GET</span>
           </div>
-          <p class="exercise-description">
-            대상 페이지 <code>{{ TARGET_PATH }}</code>는 요청받은 주소를 <code>Your current URL:</code> 뒤에 그대로 출력합니다.
-            주소를 입력하고 <b>이동</b>을 누르면 브라우저가 요청을 만들어 서버로 보냅니다.
-          </p>
+          <p class="exercise-description">주소를 입력하고 이동을 눌러 보세요. 입력 도우미에서 조각을 고르면 주소가 자동으로 만들어지고, 요청 가로채기를 켜면 서버로 가기 전에 요청 패킷을 수정할 수 있습니다.</p>
+          <details class="http-builder">
+            <summary class="http-builder-head"><b>입력 도우미</b><small>설명과 입력 조각 보기 · 선택한 조각은 주소창에 반영됩니다.</small><span class="http-builder-toggle" aria-hidden="true"></span></summary>
+            <div class="http-builder-row"><span>① 넣을 위치</span><div class="http-chips">
+              <button v-for="item in POSITIONS" :key="item.id" type="button" class="http-chip" :class="{ selected: position === item.id }" :disabled="!!intercepted" @click="pickPosition(item.id)">{{ item.label }}</button>
+            </div></div>
+            <div class="http-builder-row"><span>② 붙일 내용</span><div class="http-chips">
+              <button v-for="item in PAYLOADS" :key="item.id" type="button" class="http-chip" :class="{ selected: payload === item.id }" :disabled="!!intercepted" @click="pickPayload(item.id)">{{ item.label }}</button>
+            </div></div>
+            <ul class="http-pieces"><li v-for="piece in pieces" :key="piece.id">{{ piece.desc }}</li></ul>
+          </details>
 
           <form @submit.prevent="navigatePage">
             <div class="http-browser-bar">
@@ -388,18 +421,6 @@ onMounted(() => {
                 maxlength="1000"
                 :disabled="!!intercepted"
               />
-            </div>
-
-            <div class="http-chips">
-              <button v-for="example in EXAMPLES" :key="example.id" type="button" class="http-chip" :disabled="!!intercepted" @click="pickExample(example)">
-                {{ example.label }}
-              </button>
-            </div>
-
-            <div class="request-preview">
-              <div class="preview-label">브라우저가 실제로 보내는 요청 대상 (URL 인코딩 적용)</div>
-              <code><span>Host</span>{{ encodedPreview.host }}</code>
-              <code><span>GET</span>{{ encodedPreview.target }}</code>
             </div>
 
             <div class="http-order-bar">
