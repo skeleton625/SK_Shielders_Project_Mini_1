@@ -90,11 +90,7 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
       <button class="nav-link" :class="{ active: isHome }" @click="navigate('/')">
         <span class="nav-icon">⌂</span> 대시보드
       </button>
-<<<<<<< HEAD
       <div class="side-caption lesson-caption">취약점 목록 <span class="count">11</span></div>
-=======
-      <div class="side-caption lesson-caption">취약점 목록 <span class="count">11</span></div>
->>>>>>> 2a37c720a66f6966b9c067b45ca655f0b1df0580
       <div class="sidebar-vulnerability-tabs" role="tablist" aria-label="취약점 목록">
         <button class="vulnerability-tab" :class="{ active: isSqliGet }" role="tab" :aria-selected="isSqliGet" @click="navigate('/lessons/sqli/get')">
           <span class="nav-icon code-icon">&lt;/&gt;</span>
