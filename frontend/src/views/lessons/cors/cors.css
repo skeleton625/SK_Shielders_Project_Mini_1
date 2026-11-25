@@ -1,0 +1,80 @@
+/* CORS 오설정 실습 화면 전용 스타일. sqli.css 와 lab-common.css 는 다른 실습도 공유하므로 여기에만 추가한다. */
+.cors-page .reading-hero code,.cors-page .reading-card code{font:0.92em 'DM Mono',monospace;background:#f1f4f2;color:#4f6b5d;padding:1px 5px;border-radius:4px}
+.cors-page .cause-row code,.cors-page .flow-step code{max-width:100%;box-sizing:border-box;white-space:pre-wrap;overflow-wrap:anywhere}
+
+.cors-block-title{display:flex;align-items:baseline;gap:10px;padding:16px 0 4px;border-bottom:1px solid #edf0ee}
+.cors-block-title span{font:11px 'DM Mono',monospace;letter-spacing:.12em;color:#579174}
+.cors-block-title h3{margin:0;font-size:16px;color:#2f3d35}
+
+/* 시나리오 */
+.cors-scenario-text{margin:14px 0 0;padding:12px 14px;border-radius:7px;background:#f7f9f8;color:#5f6d65;font-size:13px;line-height:1.8}
+.cors-scenario-text code{padding:1px 5px;border-radius:4px;background:#fff;border:1px solid #edf0ee;color:#52675b;font:12px 'DM Mono',monospace}
+
+/* 입력 도우미 */
+.cors-builder{margin:0 0 16px;padding:14px 16px;border:1px solid #e6ece8;border-radius:8px;background:#f9fbfa}
+.cors-builder-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;cursor:pointer;list-style:none}
+.cors-builder-head::-webkit-details-marker{display:none}
+.cors-builder[open] .cors-builder-head{margin-bottom:10px}
+.cors-builder-head b{font-size:14px;color:#33433a}
+.cors-builder-head small{font-size:12px;color:#8a958e}
+.cors-builder-toggle{margin-left:auto;color:#34765e;font-size:12px;font-weight:700}
+.cors-builder-toggle:after{content:'열기'}
+.cors-builder[open] .cors-builder-toggle:after{content:'접기'}
+.cors-builder-row{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:10px;padding:7px 0;border-top:1px dashed #e3e9e5}
+.cors-builder-row>span{font-size:13px;font-weight:600;color:#5b6961}
+.cors-pieces{margin:10px 0 0;padding:10px 12px 10px 28px;border-radius:6px;background:#fff;border:1px solid #edf0ee;font-size:13px;line-height:1.75;color:#5f6d65}
+.cors-pieces li+li{margin-top:4px}
+
+/* 입력 폼 */
+.cors-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+.cors-chip{border:1px solid #dfe5e1;background:#fff;border-radius:16px;padding:6px 13px;font:12.5px 'DM Mono','Noto Sans KR',monospace;color:#4f5e56;cursor:pointer;overflow-wrap:anywhere}
+.cors-chip:hover:not(:disabled):not(.selected){border-color:#9dbfae;background:#f3f8f5}
+.cors-chip.selected{background:#176b55;border-color:#176b55;color:#fff}
+.cors-field{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:center;gap:10px;padding:9px 0;border-top:1px solid #f0f3f1}
+.cors-field:first-child{border-top:0}
+.cors-field-label{font-size:13px;font-weight:700;color:#4f5e56}
+.cors-input{width:100%;box-sizing:border-box;padding:9px 12px;border:1px solid #dfe5e1;border-radius:7px;background:#fff;color:#33433a;font:13px 'DM Mono',monospace}
+.cors-input:focus{outline:2px solid #9dbfae;outline-offset:0;border-color:#9dbfae}
+.cors-input:disabled{background:#f3f5f4;color:#9aa49d;cursor:not-allowed}
+.cors-code{margin-top:12px;border:1px solid #e9eeeb;border-radius:7px;overflow:hidden}
+.cors-code-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;background:#f6f8f7;border-bottom:1px solid #e9eeeb}
+.cors-code-head b{font-size:12.5px;color:#4f5e56}
+.cors-code-head small{font-size:12px;color:#7d8a82}
+.cors-code-head code{font:12px 'DM Mono',monospace;color:#8a4b12;background:#fdf1dd;padding:1px 6px;border-radius:4px}
+.cors-code pre{margin:0;padding:12px;background:#22302a;color:#dfe9e3;font:12px/1.7 'DM Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.cors-actions{display:flex;justify-content:flex-end;margin-top:14px}
+
+/* 결과 */
+.cors-view-switch{display:inline-flex;gap:4px;margin-top:14px;padding:3px;border-radius:7px;background:#eef1ef}
+.cors-view-switch button{border:0;padding:7px 13px;border-radius:5px;background:transparent;color:#5b6961;font:600 12.5px 'Noto Sans KR',sans-serif;cursor:pointer}
+.cors-view-switch button.selected{background:#fff;color:#176b55;box-shadow:0 1px 2px #0000001a}
+.cors-block-label{margin:16px 0 6px;font-size:12px;font-weight:700;color:#4f5e56}
+.cors-block-label small{font-weight:500;color:#9aa49d;margin-left:6px}
+.cors-packet{max-height:320px;overflow:auto;margin:0;padding:12px;border-radius:6px;background:#f6f8f7;border:1px solid #edf0ee;color:#4c5f55;font:12.5px/1.7 'DM Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.cors-packet mark{background:#fde9c8;color:#8a4b12;border-radius:3px;padding:0 1px}
+.cors-missing{color:#b0574a}
+.cors-checks{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.cors-checks li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:7px;border:1px solid #e9eeeb;background:#fbfcfb}
+.cors-checks li span:last-child{display:flex;flex-direction:column;gap:3px;min-width:0}
+.cors-checks b{font-size:13px;color:#33433a;overflow-wrap:anywhere}
+.cors-checks small{font-size:12px;color:#7d8a82;overflow-wrap:anywhere}
+.cors-check-mark{display:grid;place-items:center;flex:0 0 22px;height:22px;border-radius:50%;font-size:12px;font-weight:700}
+.cors-checks li.pass .cors-check-mark{background:#e3f2ea;color:#1f7a57}
+.cors-checks li.fail .cors-check-mark{background:#fbe7e3;color:#b0574a}
+.cors-script-result{border-radius:7px;overflow:hidden;border:1px solid #e9eeeb}
+.cors-script-result pre{max-height:260px;overflow:auto;margin:0;padding:12px;font:12.5px/1.7 'DM Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.cors-script-result.readable pre{background:#fff6ea;color:#8a4b12}
+.cors-script-result.blocked pre{background:#f6f8f7;color:#7d8a82}
+.cors-console{margin:0;padding:10px 12px;background:#fbf0ee;border-bottom:1px solid #f0d4cf;color:#9a4a3e;font:12px/1.7 'DM Mono',monospace;overflow-wrap:anywhere}
+.cors-console b{display:block;margin-bottom:2px;font:700 11px 'Noto Sans KR',sans-serif;letter-spacing:.04em}
+
+/* 공격 성공 시 발생 가능한 공격 결과 */
+.cors-attack-result{padding:18px}
+.cors-attack-result .response-heading h2{margin-top:5px}
+.cors-attack-result>p{margin:12px 0 0;color:#69776f;font-size:13px;line-height:1.8}
+
+@media(max-width:720px){
+  .cors-builder-row,.cors-field{grid-template-columns:1fr;gap:6px}
+  .cors-actions .run-button{width:100%;min-height:42px}
+  .cors-packet,.cors-code pre{font-size:11.5px}
+}
