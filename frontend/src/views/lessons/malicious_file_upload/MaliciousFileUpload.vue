@@ -83,7 +83,6 @@ async function sendRequest() {
         <h1>악성 파일 업로드</h1>
         <p>업로드된 스크립트가 일회용 격리 컨테이너에서 실행되는 과정을 확인합니다.</p>
       </div>
-      <span class="lab-badge"><span></span> 초급 · 5분</span>
     </div>
 
     <nav class="lesson-tabs" aria-label="취약점 학습 섹션">

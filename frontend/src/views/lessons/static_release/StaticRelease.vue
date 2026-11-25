@@ -15,7 +15,7 @@ function verify() {
 
 <template>
   <div class="content lab-content">
-    <div class="lab-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> HANDS-ON LAB <span class="slash">/</span> STATIC FILE DEPLOYMENT</div><h1>정적 파일 오배포</h1><p>버전 1.4의 공개 릴리스 노트와 내부 검수본을 통해 배포된 문서의 공개 범위를 확인합니다.</p></div><span class="lab-badge"><span></span> 초급 · 5분</span></div>
+    <div class="lab-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> HANDS-ON LAB <span class="slash">/</span> STATIC FILE DEPLOYMENT</div><h1>정적 파일 오배포</h1><p>버전 1.4의 공개 릴리스 노트와 내부 검수본을 통해 배포된 문서의 공개 범위를 확인합니다.</p></div></div>
     <nav class="lesson-tabs" aria-label="학습 섹션">
       <button v-for="(tab, i) in tabs" :key="tab" class="lesson-tab" :class="{selected: selected === tab}" :aria-pressed="selected === tab" @click="selected = tab"><span>0{{ i + 1 }}</span>{{ tab }}</button>
     </nav>

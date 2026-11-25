@@ -42,7 +42,7 @@ function search() {
 </script>
 <template>
   <section class="content lab-content">
-    <div class="lab-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> HANDS-ON LAB <span class="slash">/</span> DOCKER VOLUME</div><h1>Docker 볼륨 백업 노출</h1><p>공개 자료실에서 가상 정산 백업의 열람 범위와 실제 응답을 비교합니다.</p></div><span class="lab-badge"><span></span> 초급 · 5분</span></div>
+    <div class="lab-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> HANDS-ON LAB <span class="slash">/</span> DOCKER VOLUME</div><h1>Docker 볼륨 백업 노출</h1><p>공개 자료실에서 가상 정산 백업의 열람 범위와 실제 응답을 비교합니다.</p></div></div>
     <p v-if="error" role="alert">{{ error }} <button v-if="!lesson" @click="load">다시 시도</button></p>
     <template v-if="lesson">
       <nav class="lesson-tabs" aria-label="취약점 학습 섹션"><button v-for="(tab, i) in lesson.manifest.pages" :key="tab.id" class="lesson-tab" :class="{selected:page === tab.id}" @click="$emit('navigate','/lessons/docker_volume/' + tab.id)"><span>0{{ i + 1 }}</span>{{ tab.title }}</button></nav>

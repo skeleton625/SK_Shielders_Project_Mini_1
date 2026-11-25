@@ -79,17 +79,17 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
       <div class="sidebar-vulnerability-tabs" role="tablist" aria-label="취약점 목록">
         <button class="vulnerability-tab" :class="{ active: isSqliGet }" role="tab" :aria-selected="isSqliGet" @click="navigate('/lessons/sqli/get')">
           <span class="nav-icon code-icon">&lt;/&gt;</span>
-          <span class="nav-copy"><b>SQL Injection</b><small>GET 방식 · 초급</small></span>
+          <span class="nav-copy"><b>SQL Injection</b><small>GET 방식</small></span>
           <span class="chevron">›</span>
         </button>
         <button class="vulnerability-tab" :class="{ active: isParamTampering }" role="tab" :aria-selected="isParamTampering" @click="navigate(PARAM_TAMPERING_PATH)">
           <span class="nav-icon code-icon">₩</span>
-          <span class="nav-copy"><b>Parameter Tampering</b><small>가격 조작 · 초급</small></span>
+          <span class="nav-copy"><b>Parameter Tampering</b><small>가격 조작</small></span>
           <span class="chevron">›</span>
         </button>
         <button class="vulnerability-tab" :class="{ active: isXss }" role="tab" :aria-selected="isXss" @click="navigate(XSS_PATH)">
           <span class="nav-icon code-icon">&lt;!&gt;</span>
-          <span class="nav-copy"><b>Reflected XSS</b><small>검색 · 초급</small></span>
+          <span class="nav-copy"><b>Reflected XSS</b><small>검색</small></span>
           <span class="chevron">›</span>
         </button>
         <button class="vulnerability-tab" :class="{ active: isHttpInjectionGet }" role="tab" :aria-selected="isHttpInjectionGet" @click="navigate(HTTP_INJECTION_PATH)">
@@ -99,15 +99,27 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
         </button>
         <button class="vulnerability-tab" :class="{ active: isMaliciousFileUpload }" role="tab" :aria-selected="isMaliciousFileUpload" @click="navigate(MALICIOUS_FILE_UPLOAD_PATH)">
           <span class="nav-icon code-icon">↑</span>
-          <span class="nav-copy"><b>Malicious File Upload</b><small>POST 방식 · 초급</small></span>
+          <span class="nav-copy"><b>Malicious File Upload</b><small>POST 방식</small></span>
           <span class="chevron">›</span>
         </button>
-        <button class="vulnerability-tab" role="tab" :aria-selected="isTraversal" :class="{ active: isTraversal }" @click="navigate(lessonPath)"><span class="nav-icon">⌘</span><span class="nav-copy"><b>Directory Traversal</b><small>경로 처리 / 초급</small></span><span class="chevron">›</span></button>
-        <button class="vulnerability-tab" role="tab" :aria-selected="!!volumePage" :class="{active:volumePage}" @click="navigate(volumePath)"><span class="nav-icon">▣</span><span class="nav-copy"><b>Docker 볼륨 백업 노출</b><small>컨테이너 설정 / 초급</small></span><span class="chevron">›</span></button>
-        <button class="vulnerability-tab" role="tab" :aria-selected="isRelease" :class="{ active: isRelease }" @click="navigate(releasePath)"><span class="nav-icon">▤</span><span class="nav-copy"><b>정적 파일 오배포</b><small>Docker 배포 / 초급</small></span><span class="chevron">›</span></button>
+        <button class="vulnerability-tab" :class="{ active: isTraversal }" role="tab" :aria-selected="isTraversal" @click="navigate(lessonPath)">
+          <span class="nav-icon code-icon">⌘</span>
+          <span class="nav-copy"><b>Directory Traversal</b><small>경로 처리</small></span>
+          <span class="chevron">›</span>
+        </button>
+        <button class="vulnerability-tab" :class="{ active: !!volumePage }" role="tab" :aria-selected="!!volumePage" @click="navigate(volumePath)">
+          <span class="nav-icon code-icon">▣</span>
+          <span class="nav-copy"><b>Docker 볼륨 백업 노출</b><small>컨테이너 설정</small></span>
+          <span class="chevron">›</span>
+        </button>
+        <button class="vulnerability-tab" :class="{ active: isRelease }" role="tab" :aria-selected="isRelease" @click="navigate(releasePath)">
+          <span class="nav-icon code-icon">▤</span>
+          <span class="nav-copy"><b>정적 파일 오배포</b><small>Docker 배포</small></span>
+          <span class="chevron">›</span>
+        </button>
         <button class="vulnerability-tab" :class="{ active: isBruteForce }" role="tab" :aria-selected="isBruteForce" @click="navigate(BRUTE_FORCE_PATH + '/intro')">
           <span class="nav-icon code-icon">***</span>
-          <span class="nav-copy"><b>Brute Force</b><small>무차별 대입 · 초급</small></span>
+          <span class="nav-copy"><b>Brute Force</b><small>무차별 대입</small></span>
           <span class="chevron">›</span>
         </button>
       </div>
@@ -131,25 +143,25 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
         <div class="section-heading"><div><div class="eyebrow muted">LEARNING PATH</div><h2>취약점 둘러보기</h2></div><span class="section-count">현재 9개 실습 제공</span></div>
         <div class="lesson-grid">
           <button class="lesson-card" @click="navigate('/lessons/sqli/get')">
-            <span class="card-icon">⌘</span><span class="card-body"><span class="card-meta"><span class="badge">입력값 처리</span><span class="difficulty"><i></i> 초급</span></span><strong>GET 방식 SQL Injection</strong><small>검색 입력값이 SQL 쿼리에 전달되는 과정을 확인하고, 취약점이 데이터 조회에 미치는 영향을 실습합니다.</small><span class="card-path">GET <span>/api/labs/sqli/get</span></span></span><span class="card-arrow">↗</span>
+            <span class="card-icon">⌘</span><span class="card-body"><span class="card-meta"><span class="badge">입력값 처리</span></span><strong>GET 방식 SQL Injection</strong><small>검색 입력값이 SQL 쿼리에 전달되는 과정을 확인하고, 취약점이 데이터 조회에 미치는 영향을 실습합니다.</small><span class="card-path">GET <span>/api/labs/sqli/get</span></span></span><span class="card-arrow">↗</span>
           </button>
           <button class="lesson-card" @click="navigate(PARAM_TAMPERING_PATH)">
-            <span class="card-icon">₩</span><span class="card-body"><span class="card-meta"><span class="badge">비즈니스 로직</span><span class="difficulty"><i></i> 초급</span></span><strong>파라미터 변조 · 가격 조작</strong><small>주문 요청 본문의 가격 값을 바꿔, 서버가 클라이언트 값을 그대로 믿을 때 결제 금액이 어떻게 조작되는지 실습합니다.</small><span class="card-path">POST <span>/api/lessons/param_tampering/order</span></span></span><span class="card-arrow">↗</span>
+            <span class="card-icon">₩</span><span class="card-body"><span class="card-meta"><span class="badge">비즈니스 로직</span></span><strong>파라미터 변조 · 가격 조작</strong><small>주문 요청 본문의 가격 값을 바꿔, 서버가 클라이언트 값을 그대로 믿을 때 결제 금액이 어떻게 조작되는지 실습합니다.</small><span class="card-path">POST <span>/api/lessons/param_tampering/order</span></span></span><span class="card-arrow">↗</span>
           </button>
           <button class="lesson-card" @click="navigate(XSS_PATH)">
-            <span class="card-icon">&lt;!&gt;</span><span class="card-body"><span class="card-meta"><span class="badge">출력값 처리</span><span class="difficulty"><i></i> 초급</span></span><strong>반사형 XSS · 검색 결과</strong><small>검색어가 이스케이프 없이 결과 메시지에 출력될 때, 입력한 HTML과 스크립트가 브라우저에서 코드로 실행되는 과정을 실습합니다.</small><span class="card-path">GET <span>/api/lessons/xss/search</span></span></span><span class="card-arrow">↗</span>
+            <span class="card-icon">&lt;!&gt;</span><span class="card-body"><span class="card-meta"><span class="badge">출력값 처리</span></span><strong>반사형 XSS · 검색 결과</strong><small>검색어가 이스케이프 없이 결과 메시지에 출력될 때, 입력한 HTML과 스크립트가 브라우저에서 코드로 실행되는 과정을 실습합니다.</small><span class="card-path">GET <span>/api/lessons/xss/search</span></span></span><span class="card-arrow">↗</span>
           </button>
           <button class="lesson-card" @click="navigate(HTTP_INJECTION_PATH)">
-            <span class="card-icon">H</span><span class="card-body"><span class="card-meta"><span class="badge">HTML 반사 출력</span><span class="difficulty"><i></i> 초급</span></span><strong>HTML Injection - Reflected (URL)</strong><small>GET으로 전달한 이름이 Welcome 응답에 반사되어 HTML로 표시되는 결과를 격리된 미리보기에서 확인합니다.</small><span class="card-path">GET <span>/api/lessons/http_injection/get</span></span></span><span class="card-arrow">↗</span>
+            <span class="card-icon">H</span><span class="card-body"><span class="card-meta"><span class="badge">HTML 반사 출력</span></span><strong>HTML Injection - Reflected (URL)</strong><small>GET으로 전달한 이름이 Welcome 응답에 반사되어 HTML로 표시되는 결과를 격리된 미리보기에서 확인합니다.</small><span class="card-path">GET <span>/api/lessons/http_injection/get</span></span></span><span class="card-arrow">↗</span>
           </button>
           <button class="lesson-card" @click="navigate(MALICIOUS_FILE_UPLOAD_PATH)">
-            <span class="card-icon">↑</span><span class="card-body"><span class="card-meta"><span class="badge">파일 업로드</span><span class="difficulty"><i></i> 초급</span></span><strong>악성 파일 업로드</strong><small>파일 검증이 부족한 업로드 기능의 위험을 저장·실행 없는 시뮬레이션으로 확인합니다.</small><span class="card-path">POST <span>/api/lessons/malicious_file_upload/upload</span></span></span><span class="card-arrow">↗</span>
+            <span class="card-icon">↑</span><span class="card-body"><span class="card-meta"><span class="badge">파일 업로드</span></span><strong>악성 파일 업로드</strong><small>파일 검증이 부족한 업로드 기능의 위험을 저장·실행 없는 시뮬레이션으로 확인합니다.</small><span class="card-path">POST <span>/api/lessons/malicious_file_upload/upload</span></span></span><span class="card-arrow">↗</span>
           </button>
-          <button class="lesson-card" @click="navigate(lessonPath)"><span class="card-icon">⌘</span><span class="card-body"><span class="card-meta"><span class="badge">경로 처리</span><span class="difficulty">초급</span></span><strong>Directory Traversal</strong><small>자료실 경로를 바꿔 폴더 목록과 문서 본문을 확인합니다.</small><span class="card-path">GET <span>/api/labs/traversal</span></span></span><span class="card-arrow">↗</span></button>
+          <button class="lesson-card" @click="navigate(lessonPath)"><span class="card-icon">⌘</span><span class="card-body"><span class="card-meta"><span class="badge">경로 처리</span></span><strong>Directory Traversal</strong><small>자료실 경로를 바꿔 폴더 목록과 문서 본문을 확인합니다.</small><span class="card-path">GET <span>/api/labs/traversal</span></span></span><span class="card-arrow">↗</span></button>
           <button class="lesson-card" @click="navigate(volumePath)"><span class="card-icon">▣</span><span class="card-body"><span class="badge">컨테이너 설정</span><strong>Docker 볼륨 백업 노출</strong><small>공개 자료실의 요청을 편집하고 가상 정산 백업의 노출을 확인합니다.</small></span></button>
           <button class="lesson-card" @click="navigate(releasePath)"><span class="card-icon">▤</span><span class="card-body"><span class="badge">Docker 배포</span><strong>정적 파일 오배포</strong><small>버전 1.4 문서의 공개 범위를 조사합니다.</small></span></button>
           <button class="lesson-card" @click="navigate(BRUTE_FORCE_PATH + '/intro')">
-            <span class="card-icon">⋯</span><span class="card-body"><span class="card-meta"><span class="badge">인증</span><span class="difficulty"><i></i> 초급</span></span><strong>Brute Force</strong><small>로그인 시도 횟수를 서버가 제한하지 않을 때의 위험을 가상 계정으로 관찰합니다.</small><span class="card-path">POST <span>/api/labs/brute_force/login</span></span></span><span class="card-arrow">↗</span>
+            <span class="card-icon">⋯</span><span class="card-body"><span class="card-meta"><span class="badge">인증</span></span><strong>Brute Force</strong><small>로그인 시도 횟수를 서버가 제한하지 않을 때의 위험을 가상 계정으로 관찰합니다.</small><span class="card-path">POST <span>/api/labs/brute_force/login</span></span></span><span class="card-arrow">↗</span>
           </button>
         </div>
         <div class="purpose"><span class="purpose-icon">✳</span><div><strong>학습 목적</strong><p>허가된 로컬 실습 환경에서만 동작합니다. 공격 기법을 이해하고 입력값 검증과 파라미터 바인딩의 중요성을 익혀보세요.</p></div></div>

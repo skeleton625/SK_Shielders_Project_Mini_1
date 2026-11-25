@@ -93,7 +93,6 @@ async function sendRequest() {
         <h1>HTTP Injection - GET</h1>
         <p>GET으로 전달한 이름이 HTML 응답에 반사되는 과정을 확인합니다.</p>
       </div>
-      <span class="lab-badge"><span></span> 초급 · 5분</span>
     </div>
 
     <nav class="lesson-tabs" aria-label="취약점 학습 섹션">

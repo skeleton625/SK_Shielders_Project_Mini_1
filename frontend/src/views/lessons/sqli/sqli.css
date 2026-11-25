@@ -5,8 +5,6 @@
 .slash{color:#b2bbb5}
 .lab-heading h1{font-size:25px;letter-spacing:-.055em;margin:12px 0 7px;color:#25342d}
 .lab-heading p{font-size:11px;color:#87928b;margin:0}
-.lab-badge{border:1px solid #e4e9e6;background:#fff;color:#7e8b83;border-radius:20px;padding:7px 10px;font-size:9px;white-space:nowrap}
-.lab-badge span{display:inline-block;width:5px;height:5px;background:#65aa82;border-radius:50%;vertical-align:middle;margin-right:5px}
 .lab-grid{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:17px;align-items:start}
 .lab-main,.lab-aside{display:flex;flex-direction:column;gap:15px}
 .panel{background:#fff;border:1px solid #e8ecef;border-radius:9px}
@@ -113,7 +111,6 @@
 .lab-content{--lesson-title-size:23px}
 .lab-content .eyebrow{font-size:11px}
 .lab-heading p{font-size:14px}
-.lab-badge{font-size:12px;padding:8px 12px}
 .lab-grid{grid-template-columns:minmax(0,1fr) 260px;gap:18px}
 
 /* Tab menu: no scroll, larger labels */

@@ -35,7 +35,7 @@ async function runLab() {
 
 <template>
   <div class="content lab-content">
-    <div class="lab-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> HANDS-ON LAB <span class="slash">/</span> SQL INJECTION</div><h1>GET 방식 SQL Injection</h1><p>검색 요청에 포함된 입력값이 SQL 쿼리에 어떻게 반영되는지 확인합니다.</p></div><span class="lab-badge"><span></span> 초급 · 5분</span></div>
+    <div class="lab-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> HANDS-ON LAB <span class="slash">/</span> SQL INJECTION</div><h1>GET 방식 SQL Injection</h1><p>검색 요청에 포함된 입력값이 SQL 쿼리에 어떻게 반영되는지 확인합니다.</p></div></div>
     <nav class="lesson-tabs" aria-label="취약점 학습 섹션">
       <button v-for="item in sections" :key="item.id" class="lesson-tab" :class="{ selected: activeSection === item.id }" @click="activeSection = item.id">
         <span>{{ item.number }}</span>{{ item.label }}

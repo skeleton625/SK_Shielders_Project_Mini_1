@@ -197,7 +197,7 @@ onUnmounted(() => window.removeEventListener('message', onFrameMessage))
 
 <template>
   <div class="content lab-content lab-page">
-    <div class="lab-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> HANDS-ON LAB <span class="slash">/</span> REFLECTED XSS</div><h1>반사형 크로스 사이트 스크립팅</h1><p>검색어가 이스케이프 없이 결과 화면에 출력될 때, 입력이 코드로 실행되는 과정을 확인합니다.</p></div><span class="lab-badge"><span></span> 초급 · 5분</span></div>
+    <div class="lab-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> HANDS-ON LAB <span class="slash">/</span> REFLECTED XSS</div><h1>반사형 크로스 사이트 스크립팅</h1><p>검색어가 이스케이프 없이 결과 화면에 출력될 때, 입력이 코드로 실행되는 과정을 확인합니다.</p></div></div>
     <nav class="lesson-tabs" aria-label="취약점 학습 섹션">
       <button v-for="item in sections" :key="item.id" class="lesson-tab" :class="{ selected: activeSection === item.id }" @click="activeSection = item.id">
         <span>{{ item.number }}</span>{{ item.label }}

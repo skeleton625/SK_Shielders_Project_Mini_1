@@ -54,7 +54,6 @@ onMounted(load)
           <h1>{{ lesson.title }}</h1>
           <p>{{ lesson.practice.goal }}</p>
         </div>
-        <span class="lab-badge"><span></span> 초급</span>
       </div>
 
       <nav class="lesson-tabs" aria-label="취약점 학습 섹션">

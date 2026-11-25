@@ -138,7 +138,7 @@ onMounted(loadInitial)
 
 <template>
   <div class="content lab-content lab-page">
-    <div class="lab-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> HANDS-ON LAB <span class="slash">/</span> PARAMETER TAMPERING</div><h1>파라미터 변조 · 가격 조작</h1><p>주문 요청에 포함된 가격 값을 서버가 그대로 믿을 때 어떤 일이 생기는지 확인합니다.</p></div><span class="lab-badge"><span></span> 초급 · 5분</span></div>
+    <div class="lab-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> HANDS-ON LAB <span class="slash">/</span> PARAMETER TAMPERING</div><h1>파라미터 변조 · 가격 조작</h1><p>주문 요청에 포함된 가격 값을 서버가 그대로 믿을 때 어떤 일이 생기는지 확인합니다.</p></div></div>
     <nav class="lesson-tabs" aria-label="취약점 학습 섹션">
       <button v-for="item in sections" :key="item.id" class="lesson-tab" :class="{ selected: activeSection === item.id }" @click="activeSection = item.id">
         <span>{{ item.number }}</span>{{ item.label }}

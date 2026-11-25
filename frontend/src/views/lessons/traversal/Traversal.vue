@@ -31,7 +31,7 @@ if (initial !== null) run()
 
 <template>
   <div class="content lab-content">
-    <div class="lab-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> HANDS-ON LAB <span class="slash">/</span> DIRECTORY TRAVERSAL</div><h1>Directory Traversal</h1><p>하나의 자료실에서 경로에 따라 달라지는 폴더 목록과 문서 본문을 확인합니다.</p></div><span class="lab-badge"><span></span> 초급 · 5분</span></div>
+    <div class="lab-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> HANDS-ON LAB <span class="slash">/</span> DIRECTORY TRAVERSAL</div><h1>Directory Traversal</h1><p>하나의 자료실에서 경로에 따라 달라지는 폴더 목록과 문서 본문을 확인합니다.</p></div></div>
     <nav class="lesson-tabs" aria-label="취약점 학습 섹션">
       <button v-for="(tab, i) in ['취약점 소개', '발생 원인', '실습']" :key="tab" class="lesson-tab" :class="{ selected: tab === section }" @click="section = tab"><span>0{{ i + 1 }}</span>{{ tab }}</button>
     </nav>
