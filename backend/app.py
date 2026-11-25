@@ -6,7 +6,9 @@ from sqlalchemy import text
 from common.models import Book, User  # Register shared models with SQLAlchemy.
 from common.seed import initialize_common_tables
 from extensions import db
+from lessons.param_tampering.routes import bp as param_tampering_blueprint
 from lessons.sqli.routes import bp as sqli_blueprint
+from lessons.xss.routes import bp as xss_blueprint
 
 
 def create_app():
@@ -22,6 +24,8 @@ def create_app():
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
     db.init_app(app)
     app.register_blueprint(sqli_blueprint)
+    app.register_blueprint(param_tampering_blueprint)
+    app.register_blueprint(xss_blueprint)
 
     with app.app_context():
         try:

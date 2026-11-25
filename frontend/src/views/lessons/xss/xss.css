@@ -1,0 +1,55 @@
+/* Reflected XSS lesson styles (layout from sqli.css, shared pieces from lab-common.css). */
+
+/* Input helper: tag → event → code chips */
+.xss-builder{margin-bottom:18px;padding:14px 16px;border:1px solid #e3e8e5;border-radius:8px;background:#fafbfa}
+.xss-builder-head{display:flex;flex-direction:column;gap:3px;margin-bottom:6px}
+.xss-builder-head b{font-size:14px;color:#33443a}
+.xss-builder-head small{font-size:12px;color:#8a958e}
+.xss-builder-row{display:flex;gap:12px;align-items:flex-start;padding:7px 0}
+.xss-builder-row>span{flex:0 0 84px;padding-top:7px;font-size:12.5px;font-weight:700;color:#5b6961}
+.xss-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+.xss-chip{border:1px solid #dfe5e1;background:#fff;border-radius:16px;padding:6px 13px;font:12.5px 'DM Mono','Noto Sans KR',monospace;color:#4f5e56}
+.xss-chip:hover:not(:disabled){border-color:#9dbfae}
+.xss-chip.selected{background:#176b55;border-color:#176b55;color:#fff}
+.xss-chip:disabled{opacity:.4;cursor:not-allowed}
+.xss-chip-note{font-size:11.5px;color:#9aa49d}
+.xss-pieces{margin:8px 0 0;padding:10px 12px 10px 28px;border:1px dashed #d6ddd9;border-radius:6px;background:#fff;font-size:12.5px;line-height:1.8;color:#5f6d65}
+.xss-send{min-height:42px;background:#b0621a}
+.xss-free-note{margin-left:6px;font-size:12px;font-weight:400;color:#8a958e}
+.exercise-panel .request-preview code{overflow-wrap:anywhere}
+
+/* Victim view */
+.xss-sim-badge{font-size:11px;font-weight:700;color:#8a5420;background:#fff1e2;border-radius:4px;padding:4px 8px}
+.xss-chat{display:flex;gap:10px;margin-top:14px;align-items:flex-start}
+.xss-chat-avatar{flex:0 0 32px;height:32px;border-radius:50%;background:#e8ecf3;color:#5a6a8a;display:grid;place-items:center;font-size:13px;font-weight:700}
+.xss-chat-bubble{min-width:0;max-width:560px;background:#f2f4f8;border-radius:4px 12px 12px 12px;padding:10px 13px}
+.xss-chat-bubble small{font-size:11px;color:#8a93a6}
+.xss-chat-bubble p{margin:3px 0 6px;font-size:13.5px;color:#2f3a4f}
+.xss-chat-link{display:block;font-size:12.5px;color:#2f62c7;text-decoration:underline;overflow-wrap:anywhere}
+.xss-executed{margin-top:14px;padding:12px 14px;border-radius:7px;background:#fff4e8;border:1px solid #f1d6b3;color:#8a5420;font-size:13px;line-height:1.7}
+.xss-executed b{margin-right:6px}
+.xss-executed code{font:12px 'DM Mono',monospace;background:#fbe7cf;padding:2px 5px;border-radius:4px}
+.xss-sim-split{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:14px}
+.xss-browser{border:1px solid #dfe5e1;border-radius:8px;overflow:hidden;background:#fff;min-width:0}
+.xss-browser-bar{display:flex;align-items:center;gap:5px;padding:8px 10px;background:#eef1ef;border-bottom:1px solid #dfe5e1}
+.xss-browser-bar i{width:9px;height:9px;border-radius:50%;background:#cdd5d0}
+.xss-browser-bar span{margin-left:8px;flex:1;min-width:0;padding:4px 9px;border-radius:5px;background:#fff;font:11.5px 'DM Mono',monospace;color:#6b7a71;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xss-victim-frame{display:block;width:100%;height:150px;border:0;background:#fff}
+.xss-browser-note{display:block;padding:7px 10px;font-size:11.5px;color:#8a958e;border-top:1px solid #edf0ee}
+.xss-attacker{background:#1d1414;border:1px solid #3a2626;border-radius:8px;overflow:hidden;color:#f0dede;min-width:0}
+.xss-attacker-bar{padding:8px 12px;background:#140d0d;border-bottom:1px solid #3a2626;font:12px 'DM Mono',monospace;color:#e59a9a}
+.xss-attacker-log{margin:0;padding:10px 12px 12px 30px;font:12.5px/1.9 'DM Mono',monospace}
+.xss-attacker-log span{color:#a58585}
+.xss-attacker-log b{color:#ffd28a;font-weight:500;overflow-wrap:anywhere}
+.xss-attacker-log em{margin-left:8px;font-style:normal;font-size:11px;color:#8fd0a8}
+.xss-attacker-empty{margin:0;padding:14px 12px;font:12.5px 'DM Mono',monospace;color:#a58585}
+.xss-sim-explain{margin-top:12px}
+.xss-sim-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}
+.xss-sim-toggle{display:flex;align-items:center;gap:7px;font-size:13px;color:#4f5e56;cursor:pointer}
+
+/* Server response detail */
+.xss-block-label{margin-top:14px;margin-bottom:6px;font-size:12px;font-weight:700;color:#4f5e56}
+.xss-block-label small{font-weight:500;color:#9aa49d;margin-left:6px}
+.xss-source{margin:0;padding:12px;border-radius:6px;background:#f6f8f7;border:1px solid #edf0ee;color:#4c5f55;font:12.5px/1.7 'DM Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+
+@media(max-width:700px){.xss-builder-row{flex-direction:column;gap:6px}.xss-builder-row>span{flex:none;padding-top:0}.xss-sim-controls{flex-direction:column;align-items:stretch}}

@@ -1,0 +1,29 @@
+/* Pieces shared by lesson pages: verdict box, code review, hints, secure-compare button.
+   Base page layout (panels, tabs, grid) comes from sqli.css. */
+
+/* Intro/cause text uses the full card width, same as the practice cards (sqli.css caps it at 760px). */
+.lab-page .reading-hero p{max-width:none}
+/* Long content must never widen the main column past the content area. */
+.lab-main,.lab-main>.panel{min-width:0}
+
+.lab-actions{display:flex;justify-content:flex-end;margin-top:12px}
+.lab-secure-run{min-height:42px;background:#2f5f8a}
+.lab-status-error{color:#b05a4c}
+.lab-status-error i{background:#d07a6b}
+
+.lab-verdict{margin-top:14px;padding:14px 16px;border-radius:7px;border-left:3px solid}
+.lab-verdict b{font-size:14px}
+.lab-verdict p{margin:6px 0 0;font-size:13px;line-height:1.75}
+.lab-verdict-success{background:#eff7f1;border-color:#4d9b70;color:#2f6b4c}
+.lab-verdict-fail{background:#f7f6f2;border-color:#c9b98a;color:#75693f}
+
+/* Vulnerable and secure code stacked top-to-bottom; minmax(0,1fr) keeps long lines inside the card. */
+.lab-code-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:16px}
+.lab-code-grid>div{min-width:0}
+.lab-code-label{font-size:12px;font-weight:700;margin-bottom:6px}
+.lab-code-bad{color:#a84c40}
+.lab-code-good{color:#2f6b4c}
+.lab-code{margin:0;padding:12px;border-radius:6px;background:#22302a;color:#dfe9e3;font:12px/1.7 'DM Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;box-sizing:border-box}
+.lab-defense{margin:16px 0 0;padding-left:18px;font-size:13px;line-height:1.85;color:#5f6d65}
+.lab-hints{margin:9px 0;padding-left:18px;font-size:13px;line-height:1.75;color:#5f6d65;overflow-wrap:anywhere}
+.lab-hints li+li{margin-top:7px}

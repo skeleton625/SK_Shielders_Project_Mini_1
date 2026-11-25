@@ -1,6 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
 :root{--sidebar-w:348px;--content-pad:25px;font-family:'DM Sans','Noto Sans KR',sans-serif;color:#192333;background:#f7f8fa;font-synthesis:none;text-rendering:optimizeLegibility;font-optical-sizing:auto;font-weight:400}
 *{box-sizing:border-box}
+/* Always reserve the scrollbar's space so short and long tabs keep the same content width. */
+html{scrollbar-gutter:stable}
 /* Below 768px the layout stops shrinking and the page scrolls horizontally. */
 body{margin:0;min-width:768px;min-height:100vh}
 button,input{font:inherit}
