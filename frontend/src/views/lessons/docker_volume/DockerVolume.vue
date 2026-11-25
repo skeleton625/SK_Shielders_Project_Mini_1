@@ -98,7 +98,7 @@ function search() {
 
     <section v-if="page === 'intro'" class="reading-section">
       <article class="panel reading-hero">
-        <div class="reading-kicker">01 / OVERVIEW</div>
+        <div class="reading-kicker">01 · OVERVIEW</div>
         <h2>문서 접근 제어 누락이란?</h2>
         <p>문서 접근 제어 누락은 서버가 사용자의 신원이나 역할에 따라 읽을 수 있는 자료의 범위를 제한하지 않아 비공개 문서가 노출되는 문제입니다. 자료실을 이용할 수 있는 권한과 그 안의 모든 문서를 열람할 수 있는 권한은 서로 다릅니다. 검색 결과를 만들 때와 선택한 문서를 열 때 각각 접근 권한을 확인해야 합니다.</p>
         <p>Docker 볼륨은 컨테이너가 삭제되거나 재생성되더라도 데이터를 유지할 수 있도록 컨테이너의 생명주기와 독립적으로 데이터를 관리하는 저장 방식입니다. 데이터베이스, 로그, 업무 자료 및 백업 파일 등을 저장하는 데 사용됩니다.</p>
