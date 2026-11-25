@@ -1,0 +1,58 @@
+.idor-panel {
+  background: #ffffff;
+  border: 1px solid #e0e5df;
+  border-radius: 16px;
+  padding: 28px;
+  margin-top: 20px;
+}
+
+.idor-panel h2 {
+  color: #204d3b;
+  margin-bottom: 16px;
+}
+
+.idor-panel p {
+  line-height: 1.8;
+  color: #555;
+}
+
+.idor-panel input {
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  width: 180px;
+  font-size: 16px;
+}
+
+.idor-button {
+  background: #205b43;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  margin-left: 10px;
+  cursor: pointer;
+}
+
+.idor-button:hover {
+  background: #174532;
+}
+
+.idor-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.idor-panel pre {
+  background: #f3f5f2;
+  padding: 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.idor-error {
+  background: #fff1f1;
+  color: #b91c1c !important;
+  padding: 15px;
+  border-radius: 8px;
+}

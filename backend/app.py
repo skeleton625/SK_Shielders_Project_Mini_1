@@ -7,7 +7,7 @@ from common.models import Book, User  # Register shared models with SQLAlchemy.
 from common.seed import initialize_common_tables
 from extensions import db
 from lessons.sqli.routes import bp as sqli_blueprint
-
+from lessons.idor.routes import bp as idor_blueprint
 
 def create_app():
     app = Flask(__name__)
@@ -22,7 +22,7 @@ def create_app():
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
     db.init_app(app)
     app.register_blueprint(sqli_blueprint)
-
+    app.register_blueprint(idor_blueprint)
     with app.app_context():
         try:
             initialize_common_tables()
