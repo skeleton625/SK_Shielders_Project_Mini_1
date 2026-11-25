@@ -57,7 +57,7 @@ const pageTitle = computed(() => {
   if (isHttpInjectionGet.value) return 'HTTP Injection'
   if (isMaliciousFileUpload.value) return 'Malicious File Upload'
   if (isTraversal.value) return 'Directory Traversal'
-  if (volumePage.value) return 'Docker 볼륨 백업 노출'
+  if (volumePage.value) return '문서 접근 제어 누락'
   if (isRelease.value) return '정적 파일 오배포'
   if (isBruteForce.value) return 'Brute Force'
   return '대시보드'
@@ -125,7 +125,7 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
         </button>
         <button class="vulnerability-tab" :class="{ active: !!volumePage }" role="tab" :aria-selected="!!volumePage" @click="navigate(volumePath)">
           <span class="nav-icon code-icon">▣</span>
-          <span class="nav-copy"><b>Docker 볼륨 백업 노출</b><small>컨테이너 설정</small></span>
+          <span class="nav-copy"><b>문서 접근 제어 누락</b><small>접근 제어 누락</small></span>
           <span class="chevron">›</span>
         </button>
         <button class="vulnerability-tab" :class="{ active: isRelease }" role="tab" :aria-selected="isRelease" @click="navigate(releasePath)">
@@ -177,7 +177,7 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
             <span class="card-icon">↑</span><span class="card-body"><span class="card-meta"><span class="badge">파일 업로드</span></span><strong>악성 파일 업로드</strong><small>파일 검증이 부족한 업로드 기능의 위험을 저장·실행 없는 시뮬레이션으로 확인합니다.</small><span class="card-path">POST <span>/api/lessons/malicious_file_upload/upload</span></span></span><span class="card-arrow">↗</span>
           </button>
           <button class="lesson-card" @click="navigate(lessonPath)"><span class="card-icon">⌘</span><span class="card-body"><span class="card-meta"><span class="badge">경로 처리</span></span><strong>Directory Traversal</strong><small>자료실 경로를 바꿔 폴더 목록과 문서 본문을 확인합니다.</small><span class="card-path">GET <span>/api/labs/traversal</span></span></span><span class="card-arrow">↗</span></button>
-          <button class="lesson-card" @click="navigate(volumePath)"><span class="card-icon">▣</span><span class="card-body"><span class="badge">컨테이너 설정</span><strong>Docker 볼륨 백업 노출</strong><small>공개 자료실의 요청을 편집하고 가상 정산 백업의 노출을 확인합니다.</small></span></button>
+          <button class="lesson-card" @click="navigate(volumePath)"><span class="card-icon">▣</span><span class="card-body"><span class="badge">접근 제어 누락</span><strong>문서 접근 제어 누락</strong><small>공개 자료실의 검색 결과와 상세 응답에서 문서별 열람 권한 누락을 확인합니다.</small></span></button>
           <button class="lesson-card" @click="navigate(releasePath)"><span class="card-icon">▤</span><span class="card-body"><span class="badge">Docker 배포</span><strong>정적 파일 오배포</strong><small>버전 1.4 문서의 공개 범위를 조사합니다.</small></span></button>
           <button class="lesson-card" @click="navigate(BRUTE_FORCE_PATH + '/intro')">
             <span class="card-icon">⋯</span><span class="card-body"><span class="card-meta"><span class="badge">인증</span></span><strong>Brute Force</strong><small>로그인 시도 횟수를 서버가 제한하지 않을 때의 위험을 가상 계정으로 관찰합니다.</small><span class="card-path">POST <span>/api/labs/brute_force/login</span></span></span><span class="card-arrow">↗</span>
