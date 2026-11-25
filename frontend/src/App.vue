@@ -101,7 +101,7 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
         </button>
         <button class="vulnerability-tab" :class="{ active: isHttpInjectionGet }" role="tab" :aria-selected="isHttpInjectionGet" @click="navigate(HTTP_INJECTION_PATH)">
           <span class="nav-icon code-icon">H</span>
-          <span class="nav-copy"><b>HTML Injection</b><small>GET · Reflected URL</small></span>
+          <span class="nav-copy"><b>HTML Injection</b><small>Reflected URL</small></span>
           <span class="chevron">›</span>
         </button>
         <button class="vulnerability-tab" :class="{ active: isMaliciousFileUpload }" role="tab" :aria-selected="isMaliciousFileUpload" @click="navigate(MALICIOUS_FILE_UPLOAD_PATH)">
@@ -159,7 +159,7 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
             <span class="card-icon">&lt;!&gt;</span><span class="card-body"><span class="card-meta"><span class="badge">출력값 처리</span></span><strong>반사형 XSS · 검색 결과</strong><small>검색어가 이스케이프 없이 결과 메시지에 출력될 때, 입력한 HTML과 스크립트가 브라우저에서 코드로 실행되는 과정을 실습합니다.</small><span class="card-path">GET <span>/api/lessons/xss/search</span></span></span><span class="card-arrow">↗</span>
           </button>
           <button class="lesson-card" @click="navigate(HTTP_INJECTION_PATH)">
-            <span class="card-icon">H</span><span class="card-body"><span class="card-meta"><span class="badge">HTML 반사 출력</span></span><strong>HTML Injection - Reflected (URL)</strong><small>GET으로 전달한 이름이 Welcome 응답에 반사되어 HTML로 표시되는 결과를 격리된 미리보기에서 확인합니다.</small><span class="card-path">GET <span>/api/lessons/http_injection/get</span></span></span><span class="card-arrow">↗</span>
+            <span class="card-icon">H</span><span class="card-body"><span class="card-meta"><span class="badge">HTML 반사 출력</span></span><strong>HTML Injection - Reflected (URL)</strong><small>현재 URL을 그대로 출력하는 페이지에서 요청 패킷을 가로채 수정하고, 응답 HTML에 마크업이 삽입되는 결과를 확인합니다.</small><span class="card-path">GET <span>/htmli_current_url.php</span></span></span><span class="card-arrow">↗</span>
           </button>
           <button class="lesson-card" @click="navigate(MALICIOUS_FILE_UPLOAD_PATH)">
             <span class="card-icon">↑</span><span class="card-body"><span class="card-meta"><span class="badge">파일 업로드</span></span><strong>악성 파일 업로드</strong><small>파일 검증이 부족한 업로드 기능의 위험을 저장·실행 없는 시뮬레이션으로 확인합니다.</small><span class="card-path">POST <span>/api/lessons/malicious_file_upload/upload</span></span></span><span class="card-arrow">↗</span>
