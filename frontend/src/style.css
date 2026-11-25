@@ -1,0 +1,189 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
+:root{--sidebar-w:348px;--content-pad:25px;font-family:'DM Sans','Noto Sans KR',sans-serif;color:#192333;background:#f7f8fa;font-synthesis:none;text-rendering:optimizeLegibility;font-optical-sizing:auto;font-weight:400}
+*{box-sizing:border-box}
+/* Always reserve the scrollbar's space so short and long tabs keep the same content width. */
+html{scrollbar-gutter:stable}
+/* Below 768px the layout stops shrinking and the page scrolls horizontally. */
+body{margin:0;min-width:768px;min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer}
+.app-shell{min-height:100vh;display:flex;align-items:flex-start}
+.sidebar{position:sticky;top:0;flex:0 0 var(--sidebar-w);height:100vh;overflow-y:auto;width:var(--sidebar-w);background:#fff;border-right:1px solid #e9edf2;padding:26px 16px;display:flex;flex-direction:column;z-index:4}
+.brand{display:flex;align-items:center;gap:11px;border:0;background:none;color:#1c2b3a;font-size:17px;letter-spacing:.11em;font-weight:800;padding:0 8px 44px;text-align:left}
+.brand-mark{width:31px;height:31px;border-radius:9px;background:#176b55;color:white;display:grid;place-items:center;font-size:17px;letter-spacing:0}
+.brand-light{font-weight:500;color:#718079}
+.side-caption{padding:0 12px 12px;color:#9aa4af;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.nav-link{width:100%;height:43px;display:flex;align-items:center;gap:12px;padding:0 12px;color:#75808d;background:transparent;border:0;border-radius:8px;text-align:left;font-size:13px}
+.nav-link.active{background:#edf5f2;color:#176b55;font-weight:700}
+.nav-icon{width:18px;text-align:center;font-size:19px}
+.lesson-caption{margin-top:32px;display:flex;justify-content:space-between;align-items:center}
+.count{border-radius:10px;padding:2px 7px;color:#89938f;background:#f1f3f4;font:10px 'DM Mono',monospace}
+.lesson-link{height:59px;gap:10px}
+.lesson-link.active{background:#edf5f2}
+.code-icon{font:11px 'DM Mono',monospace;color:#176b55;background:#fff;width:29px;height:29px;border:1px solid #dcebe5;border-radius:7px;display:grid;place-items:center}
+.nav-copy{display:flex;flex:1;flex-direction:column;gap:3px}
+.nav-copy b{font-size:12px}
+.nav-copy small{font-size:10px;color:#9aa4af}
+.chevron{font-size:20px;color:#a4aea9}
+.sidebar-note{margin-top:auto;display:flex;gap:9px;padding:12px 10px;border:1px solid #edf0f2;border-radius:9px;color:#748078}
+.note-icon{flex:0 0 17px;height:17px;border:1px solid #a7b5ad;border-radius:50%;display:grid;place-items:center;font:10px Georgia}
+.sidebar-note p{font-size:10px;line-height:1.6;margin:0}
+.sidebar-footer{display:flex;align-items:center;gap:8px;padding:18px 10px 0;color:#839087;font-size:10px}
+.online-dot{width:7px;height:7px;border-radius:50%;background:#40aa7a;box-shadow:0 0 0 3px #40aa7a1a}
+.main-area{flex:1;min-width:0;min-height:100vh}
+.topbar{height:58px;border-bottom:1px solid #eaedf0;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 var(--content-pad)}
+.breadcrumb{font-size:11px;color:#929ca5}
+.breadcrumb span{padding:0 9px;color:#c2c8cd}
+.top-tag{display:flex;align-items:center;gap:8px;font-size:10px;color:#7c8982}
+.content{width:min(100%,1400px);margin:auto;padding:46px var(--content-pad) 72px}
+.hero{position:relative;overflow:hidden;min-height:303px;background:#f0f5f2;border:1px solid #e8efeb;border-radius:13px;padding:37px 42px;display:flex;align-items:center}
+.hero-copy{position:relative;z-index:2}
+.eyebrow{font:600 9px 'DM Mono',monospace;color:#398167;letter-spacing:.12em;display:flex;align-items:center;gap:8px}
+.eyebrow-dot{width:6px;height:6px;background:#51a37f;border-radius:50%}
+.hero h1{font-size:30px;line-height:1.48;letter-spacing:-.055em;margin:17px 0 10px;color:#1c3028}
+.hero p{color:#77867e;line-height:1.9;font-size:11px;margin:0}
+.primary-button{margin-top:22px;background:#176b55;color:#fff;border:0;border-radius:6px;padding:11px 16px;font-size:11px;font-weight:600;box-shadow:0 4px 10px #176b5522}
+.primary-button span{margin-left:14px}
+.hero-art{position:absolute;width:340px;height:280px;right:22px;top:11px;display:grid;place-items:center}
+.orbit{position:absolute;border:1px solid #c9dbd1;border-radius:50%;transform:rotate(-25deg)}
+.orbit-one{width:274px;height:123px}
+.orbit-two{width:235px;height:215px;transform:rotate(43deg);border-color:#d9e5de}
+.shield{width:96px;height:110px;clip-path:polygon(50% 0,94% 18%,87% 70%,50% 100%,13% 70%,6% 18%);background:linear-gradient(145deg,#2d8169,#145540);display:grid;place-items:center;box-shadow:0 14px 35px #14554033;color:#fff;font-size:44px}
+.shield i{position:absolute;width:13px;height:13px;background:#b7dbc6;border-radius:50%;transform:translate(1px,3px);box-shadow:0 0 18px #d5f2df}
+.art-chip{position:absolute;background:#fff;border:1px solid #e6ece8;border-radius:6px;padding:8px 10px;font:9px 'DM Mono',monospace;color:#667a70;box-shadow:0 4px 18px #2443330a}
+.chip-top{right:25px;top:49px}
+.chip-bottom{left:22px;bottom:47px}
+.hero-index{position:absolute;right:20px;bottom:15px;font:10px 'DM Mono',monospace;color:#4d856d}
+.hero-index span{color:#a6b6ad}
+.section-heading{display:flex;align-items:end;justify-content:space-between;margin:40px 0 17px}
+.muted{color:#a0aaa5}
+.section-heading h2{margin:6px 0 0;font-size:17px;letter-spacing:-.04em}
+.section-count{font-size:10px;color:#9aa39e}
+.lesson-card{width:100%;background:#fff;border:1px solid #e7ebee;border-radius:10px;padding:20px;display:flex;align-items:center;gap:18px;text-align:left;transition:.18s}
+.lesson-card:hover{border-color:#a8cbb9;transform:translateY(-1px);box-shadow:0 8px 22px #1d44300b}
+.card-icon{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;background:#edf5f2;color:#26765e;border-radius:9px;font:17px 'DM Mono',monospace}
+.card-body{display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.card-meta{display:flex;gap:11px;align-items:center;margin-bottom:7px}
+.badge{padding:3px 7px;background:#f0f5f2;border-radius:4px;color:#56836f;font-size:9px}
+.difficulty{font-size:9px;color:#949f99;display:flex;align-items:center;gap:5px}
+.difficulty i{width:5px;height:5px;background:#65aa82;border-radius:50%}
+.card-body strong{font-size:13px;color:#26342d}
+.card-body>small{font-size:10px;color:#909a94;margin-top:6px;line-height:1.7}
+.card-path{font:9px 'DM Mono',monospace;color:#a2aaa5;margin-top:11px}
+.card-path span{color:#6c8277}
+.card-arrow{align-self:flex-start;color:#91a198;font-size:18px}
+.purpose{display:flex;gap:12px;margin-top:15px;padding:15px 16px;background:#f3f5f4;border-radius:8px;color:#7e8982}
+.purpose-icon{color:#61937c;font-size:15px}
+.purpose strong{font-size:10px;color:#506359}
+.purpose p{font-size:10px;line-height:1.7;margin:5px 0 0}
+@media(max-width:1200px){:root{--sidebar-w:288px}}
+
+.sidebar-vulnerability-tabs{display:flex;flex-direction:column;gap:6px}
+.vulnerability-tab{position:relative;width:100%;min-height:58px;display:flex;align-items:center;gap:10px;padding:8px 10px;background:#f8f9f8;border:1px solid #edf0ee;border-radius:8px;text-align:left;color:#758078}
+.vulnerability-tab.active{background:#edf5f2;border-color:#dcebe3;color:#176b55;box-shadow:inset 3px 0 #398167}
+.vulnerability-tab .code-icon{flex:0 0 29px}
+.vulnerability-tab .nav-copy{min-width:0}
+.vulnerability-tab .nav-copy b{font-size:11px}
+.vulnerability-tab .nav-copy small{font-size:9px}
+.vulnerability-tab .chevron{margin-left:auto}
+.sidebar-vulnerability-tabs[role=tablist]{outline:none}
+
+/* Sidebar type scaled to the wider sidebar. Kept above 720px so the
+   icon-only collapsed sidebar is unaffected. */
+.sidebar{padding:28px 20px}
+.brand{font-size:20px;gap:13px;padding-bottom:46px}
+.brand-mark{width:36px;height:36px;border-radius:10px;font-size:19px}
+.side-caption{font-size:12px;padding:0 12px 14px}
+.count{font-size:11px;padding:2px 8px}
+.nav-link{height:50px;font-size:15px;gap:13px}
+.nav-icon{width:22px;font-size:21px}
+.vulnerability-tab{min-height:68px;gap:12px;padding:10px 14px}
+.vulnerability-tab .code-icon,.code-icon{width:36px;height:36px;flex:0 0 36px;font-size:12px}
+.vulnerability-tab .nav-copy{gap:4px}
+.vulnerability-tab .nav-copy b{font-size:15px}
+.vulnerability-tab .nav-copy small{font-size:12px}
+.chevron{font-size:23px}
+.sidebar-note{gap:11px;padding:14px 13px}
+.note-icon{flex-basis:20px;height:20px;font-size:12px}
+.sidebar-note p{font-size:12px}
+.sidebar-footer{font-size:12px;padding-top:20px}
+
+/* Mid-size screens have a narrower sidebar (248–288px): step the type down. */
+@media(max-width:1200px){.sidebar{padding:26px 16px}
+.brand{font-size:18px}
+.side-caption{font-size:11px}
+.nav-link{font-size:14px}
+.vulnerability-tab{padding:9px 11px}
+.vulnerability-tab .nav-copy b{font-size:13px}
+.vulnerability-tab .nav-copy small{font-size:11px}
+.sidebar-note p,.sidebar-footer{font-size:11px}
+}
+/* "취약점 둘러보기": 2-column grid of vertical cards with larger type. */
+.section-heading{margin:44px 0 20px}
+.section-heading .eyebrow{font-size:11px}
+.section-heading h2{font-size:23px;margin-top:8px}
+.section-count{font-size:13px}
+.lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.lesson-card{position:relative;height:100%;flex-direction:column;align-items:flex-start;gap:18px;padding:26px 26px 24px;border-radius:12px}
+.card-icon{width:50px;height:50px;flex:0 0 auto;border-radius:11px;font-size:20px}
+.card-body{width:100%}
+.card-meta{gap:12px;margin-bottom:10px}
+.badge{font-size:12px;padding:4px 9px}
+.difficulty{font-size:12px;gap:6px}
+.difficulty i{width:6px;height:6px}
+.card-body strong{font-size:19px;letter-spacing:-.03em}
+.card-body>small{font-size:14px;line-height:1.75;margin-top:8px}
+.card-path{font-size:12px;margin-top:auto;padding-top:16px;border-top:1px solid #eef1ef;width:100%}
+.card-body{flex:1}
+.card-arrow{position:absolute;top:22px;right:24px;font-size:22px}
+
+/* Banner: taller area so the subtitle and CTA can use readable sizes. */
+.hero{min-height:360px;padding:46px 52px}
+.hero-copy{max-width:560px}
+.hero .eyebrow{font-size:11px;gap:9px}
+.hero .eyebrow-dot{width:7px;height:7px}
+.hero h1{font-size:34px;line-height:1.42;margin:18px 0 14px}
+.hero p{font-size:15px;line-height:1.85}
+.primary-button{margin-top:28px;padding:14px 22px;font-size:15px;border-radius:8px}
+.primary-button span{margin-left:16px}
+.hero-art{top:50%;transform:translateY(-50%)}
+.art-chip{font-size:11px;padding:9px 12px}
+.hero-index{font-size:12px;right:24px;bottom:18px}
+
+/* "학습 목적" callout */
+.purpose{gap:14px;margin-top:18px;padding:20px 22px;border-radius:10px}
+.purpose-icon{font-size:19px;line-height:1.2}
+.purpose strong{font-size:15px}
+.purpose p{font-size:14px;line-height:1.8;margin-top:6px}
+
+@media(max-width:1200px){.hero-art{right:-40px;opacity:.8}}
+
+@media(max-width:1100px){.hero-art{right:-90px;opacity:.45}}
+/* Narrower screens: shrink the sidebar and spacing step by step (down to 768px). */
+@media(max-width:1024px){:root{--sidebar-w:248px;--content-pad:20px}
+.sidebar{padding:24px 14px}
+.brand{font-size:17px;padding-bottom:38px}
+.brand-mark{width:32px;height:32px;font-size:17px}
+.nav-link{height:46px}
+.vulnerability-tab{min-height:62px;gap:10px;padding:9px 10px}
+.vulnerability-tab .code-icon{width:32px;height:32px;flex-basis:32px}
+.hero{padding:40px 40px;min-height:340px}
+.hero h1{font-size:31px}
+}
+@media(max-width:900px){:root{--sidebar-w:212px;--content-pad:18px}
+.sidebar{padding:22px 12px}
+.side-caption{padding:0 8px 12px}
+.nav-link{padding:0 10px;font-size:13px}
+.vulnerability-tab .nav-copy b{font-size:12px}
+.vulnerability-tab .nav-copy small{font-size:10px}
+.chevron{font-size:19px}
+.sidebar-note p,.sidebar-footer{font-size:10px}
+.topbar{height:54px}
+.hero{padding:34px 32px;min-height:320px}
+.hero h1{font-size:28px}
+.hero p{font-size:14px}
+.hero-art{right:-150px;opacity:.25}
+.lesson-card{padding:22px 20px 20px}
+.card-body strong{font-size:17px}
+.card-body>small{font-size:13px}
+}

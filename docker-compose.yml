@@ -1,0 +1,98 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "8080:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+      - release_lab
+    networks:
+      - app_network
+
+  # lcw: 정적 파일 오배포 실습용 nginx (프론트엔드 /release-records/ 프록시 대상)
+  release_lab:
+    build: ./release_lab
+    networks:
+      - app_network
+
+  backend:
+    build:
+      context: ./backend
+#    ports:
+#      - "5000:5000"
+    volumes:
+      - ./backend:/app
+    env_file:
+      - .env
+    environment:
+      MYSQL_HOST: db
+      MALICIOUS_UPLOAD_EXECUTOR_URL: http://executor:8081/run
+    depends_on:
+      db:
+        condition: service_healthy
+      executor:
+        condition: service_healthy
+    networks:
+      - app_network
+      - execution_control
+
+  # Taewan: 악성 파일 업로드 실습의 격리 실행기
+  executor:
+    build:
+      context: ./backend/lessons/malicious_file_upload/executor
+    image: shielder-lesson-executor:local
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    expose:
+      - "8081"
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid,nodev
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 64
+    mem_limit: 256m
+    networks:
+      - execution_control
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-app_db}
+      MYSQL_USER: ${MYSQL_USER:-app_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-local_password}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-local_root_password}
+#    ports:
+#      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      # kyg_2: Brute Force 실습 테이블 초기화 SQL (새 볼륨에서만 실행됨)
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p$${MYSQL_ROOT_PASSWORD}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - app_network
+
+networks:
+  app_network:
+  execution_control:
+    internal: true
+
+volumes:
+  mysql_data:
