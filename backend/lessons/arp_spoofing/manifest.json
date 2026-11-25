@@ -1,0 +1,29 @@
+{
+  "slug": "arp_spoofing",
+  "title": "ARP Spoofing",
+  "category": "Network · MITM",
+  "order": 40,
+  "description": "같은 LAN에서 ARP의 인증 부재를 악용해 ARP 캐시를 오염시키고, 피해자와 게이트웨이 사이의 중간자가 되어 외부 서버로 가는 트래픽을 가로채고 변조하는 과정을 재현하는 격리형 시뮬레이션",
+  "pages": [
+    {
+      "id": "intro",
+      "title": "취약점 소개",
+      "type": "article",
+      "contentKey": "intro"
+    },
+    {
+      "id": "cause",
+      "title": "발생 원인",
+      "type": "article",
+      "contentKey": "cause"
+    },
+    {
+      "id": "attack",
+      "title": "실습",
+      "type": "custom",
+      "method": "POST",
+      "path": "/api/lessons/arp_spoofing/attack",
+      "view": "ArpSpoofing"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+/* ARP Spoofing 실습 화면 전용 스타일. sqli.css 와 lab-common.css 는 다른 실습도 공유하므로 여기에만 추가한다. */
+.arp-page .reading-hero code,.arp-page .reading-card code{font:0.92em 'DM Mono',monospace;background:#f1f4f2;color:#4f6b5d;padding:1px 5px;border-radius:4px}
+.arp-page .cause-row code,.arp-page .flow-step code{max-width:100%;box-sizing:border-box;white-space:pre-wrap;overflow-wrap:anywhere}
+
+.arp-block-title{display:flex;align-items:baseline;gap:10px;padding:16px 0 4px;border-bottom:1px solid #edf0ee}
+.arp-block-title span{font:11px 'DM Mono',monospace;letter-spacing:.12em;color:#579174}
+.arp-block-title h3{margin:0;font-size:16px;color:#2f3d35}
+
+/* 시나리오 */
+.arp-scenario-text{margin:14px 0 0;padding:12px 14px;border-radius:7px;background:#f7f9f8;color:#5f6d65;font-size:13px;line-height:1.8}
+.arp-scenario-text code{padding:1px 5px;border-radius:4px;background:#fff;border:1px solid #edf0ee;color:#52675b;font:12px 'DM Mono',monospace}
+
+/* LAN 구성 */
+.arp-hosts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.arp-host{border:1px solid #e3e8e5;border-radius:9px;padding:12px;background:#fbfcfb;display:flex;flex-direction:column;gap:8px}
+.arp-host.attacker{border-color:#e4b9a9;background:#fcf4f1}
+.arp-host-head{display:flex;flex-direction:column;gap:2px}
+.arp-host-head b{font-size:13px;color:#2f3d35}
+.arp-host-head span{font-size:11px;color:#8a958e}
+.arp-host-addr{display:flex;flex-direction:column;gap:3px}
+.arp-host-addr code{font:11px 'DM Mono',monospace;color:#52675b}
+.arp-cache{border-top:1px dashed #e3e9e5;padding-top:7px}
+.arp-cache small{font-size:11px;color:#8a958e}
+.arp-cache ul{margin:5px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.arp-cache li{display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;font:11px 'DM Mono',monospace;color:#52675b}
+.arp-cache li span,.arp-cache li code,.arp-cache li em{white-space:nowrap}
+.arp-cache li.poisoned{color:#b0574a}
+.arp-cache li.poisoned code{background:#fbe7e3}
+.arp-cache li em{font-style:normal;font-weight:700;color:#b0574a}
+.arp-host-you{font-size:11.5px;color:#b0574a;font-weight:600}
+
+.arp-external{display:flex;align-items:center;gap:12px;margin-top:12px}
+.arp-external-line{flex:0 0 auto;padding:4px 10px;border-radius:12px;border:1px dashed #c9d3cd;color:#7d8a82;font:600 11px 'Noto Sans KR',sans-serif}
+.arp-external-box{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding:10px 12px;border:1px dashed #c9d3cd;border-radius:9px;background:#f6f8f7}
+.arp-external-box b{font-size:13px;color:#2f3d35}
+.arp-external-box code{font:11px 'DM Mono',monospace;color:#52675b;overflow-wrap:anywhere}
+.arp-external-box small{font-size:11.5px;color:#8a958e;line-height:1.6}
+.arp-status-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.arp-status-chip{padding:6px 11px;border-radius:16px;border:1px solid #dfe5e1;background:#f3f5f4;color:#7d8a82;font:600 12px 'Noto Sans KR',sans-serif}
+.arp-status-chip.on{border-color:#e4b9a9;background:#fbe7e3;color:#b0574a}
+.arp-status-chip.mitm.on{border-color:#176b55;background:#176b55;color:#fff}
+
+/* 입력 도우미 */
+.arp-builder{margin:0 0 16px;padding:14px 16px;border:1px solid #e6ece8;border-radius:8px;background:#f9fbfa}
+.arp-builder-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;cursor:pointer;list-style:none}
+.arp-builder-head::-webkit-details-marker{display:none}
+.arp-builder[open] .arp-builder-head{margin-bottom:8px}
+.arp-builder-head b{font-size:14px;color:#33433a}
+.arp-builder-head small{font-size:12px;color:#8a958e}
+.arp-builder-toggle{margin-left:auto;color:#34765e;font-size:12px;font-weight:700}
+.arp-builder-toggle:after{content:'열기'}
+.arp-builder[open] .arp-builder-toggle:after{content:'접기'}
+.arp-pieces{margin:0;padding:10px 12px 10px 28px;border-radius:6px;background:#fff;border:1px solid #edf0ee;font-size:13px;line-height:1.8;color:#5f6d65}
+.arp-pieces code{padding:1px 5px;border-radius:4px;background:#f1f4f2;color:#4f6b5d;font:11.5px 'DM Mono',monospace}
+
+/* ARP 응답 폼 */
+.arp-form{display:flex;flex-direction:column;gap:4px}
+.arp-field{display:grid;grid-template-columns:200px minmax(0,1fr);align-items:center;gap:10px;padding:9px 0;border-top:1px solid #f0f3f1}
+.arp-field:first-child{border-top:0}
+.arp-field-label{font-size:13px;font-weight:700;color:#4f5e56}
+.arp-chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.arp-chip{border:1px solid #dfe5e1;background:#fff;border-radius:16px;padding:6px 13px;font:12.5px 'DM Mono','Noto Sans KR',monospace;color:#4f5e56;cursor:pointer;overflow-wrap:anywhere}
+.arp-chip:hover:not(.selected){border-color:#9dbfae;background:#f3f8f5}
+.arp-chip.selected{background:#176b55;border-color:#176b55;color:#fff}
+.arp-mac-row{display:flex;gap:8px;flex-wrap:wrap}
+.arp-input{flex:1;min-width:180px;box-sizing:border-box;padding:9px 12px;border:1px solid #dfe5e1;border-radius:7px;background:#fff;color:#33433a;font:13px 'DM Mono',monospace}
+.arp-input:focus{outline:2px solid #9dbfae;outline-offset:0;border-color:#9dbfae}
+.arp-mini,.arp-ghost{border:1px solid #dfe5e1;background:#fff;border-radius:7px;padding:8px 12px;font:600 12px 'Noto Sans KR',sans-serif;color:#4f5e56;cursor:pointer}
+.arp-mini:hover,.arp-ghost:hover{border-color:#9dbfae;background:#f3f8f5}
+.arp-sentence{margin-top:10px;padding:10px 12px;border-radius:7px;background:#f6f8f7;border:1px solid #edf0ee;color:#4c5f55;font-size:13px;line-height:1.7}
+.arp-sentence code{font:12px 'DM Mono',monospace;background:#fff;border:1px solid #e2e9e5;padding:1px 5px;border-radius:4px;color:#52675b}
+.arp-sentence-tag{margin-left:6px;padding:1px 7px;border-radius:10px;background:#fbe7e3;color:#b0574a;font-size:11px;font-weight:700}
+.arp-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+
+.arp-sent-list{margin-top:14px;border:1px solid #e9eeeb;border-radius:8px;overflow:hidden}
+.arp-sent-head{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#f6f8f7;border-bottom:1px solid #e9eeeb}
+.arp-sent-head b{font-size:12.5px;color:#4f5e56}
+.arp-sent-head small{font-size:11px;color:#8a958e}
+.arp-sent-list ul{margin:0;padding:0;list-style:none}
+.arp-sent-list li{display:flex;align-items:center;gap:10px;padding:8px 12px;border-top:1px solid #f0f3f1;font-size:12.5px;color:#52675b}
+.arp-sent-list li:first-child{border-top:0}
+.arp-sent-list code{font:11.5px 'DM Mono',monospace;color:#52675b}
+.arp-remove{margin-left:auto;border:0;background:transparent;color:#b0574a;cursor:pointer;font-size:13px}
+
+/* 결과 */
+.arp-view-switch{display:inline-flex;gap:4px;margin-top:14px;padding:3px;border-radius:7px;background:#eef1ef}
+.arp-view-switch button{border:0;padding:7px 13px;border-radius:5px;background:transparent;color:#5b6961;font:600 12.5px 'Noto Sans KR',sans-serif;cursor:pointer}
+.arp-view-switch button.selected{background:#fff;color:#176b55;box-shadow:0 1px 2px #0000001a}
+.arp-block-label{margin:16px 0 6px;font-size:12px;font-weight:700;color:#4f5e56;display:flex;align-items:center;gap:8px}
+.arp-reply-log{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.arp-reply-log li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:7px;border:1px solid #e9eeeb;background:#fbfcfb}
+.arp-reply-log li span:last-child{display:flex;flex-direction:column;gap:3px;min-width:0}
+.arp-reply-log code{font:11.5px 'DM Mono',monospace;color:#52675b}
+.arp-reply-log small{font-size:12px;color:#7d8a82;overflow-wrap:anywhere}
+.arp-log-mark{display:grid;place-items:center;flex:0 0 22px;height:22px;border-radius:50%;font-size:12px;font-weight:700}
+.arp-reply-log li.ok .arp-log-mark{background:#e3f2ea;color:#1f7a57}
+.arp-reply-log li.blocked .arp-log-mark{background:#fbe7e3;color:#b0574a}
+
+/* 트래픽 */
+.arp-traffic-box{margin-top:16px;padding:14px;border:1px solid #e6ece8;border-radius:9px;background:#f9fbfa}
+.arp-traffic-desc{margin:0 0 10px;font-size:13px;color:#5f6d65;line-height:1.75}
+.arp-forward{display:flex;align-items:center;gap:8px;font-size:13px;color:#4f5e56;margin-bottom:10px}
+.arp-tamper{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.arp-tamper-field{display:flex;flex-direction:column;gap:4px}
+.arp-tamper-field label{font-size:12px;font-weight:600;color:#5b6961}
+.arp-packet{max-height:300px;overflow:auto;margin:0;padding:12px;border-radius:6px;background:#22302a;color:#dfe9e3;font:12.5px/1.7 'DM Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.arp-hop-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.arp-hop-list li{padding:10px 12px;border-radius:7px;border:1px solid #e9eeeb;background:#fbfcfb;display:flex;flex-direction:column;gap:3px}
+.arp-hop-list li.intercepted{border-color:#e4b9a9;background:#fcf4f1}
+.arp-hop-path{font-size:13px;color:#33433a}
+.arp-hop-list small{font-size:12px;color:#7d8a82}
+.arp-intercept{overflow-x:auto;border:1px solid #edf0ee;border-radius:7px}
+.arp-intercept table{width:100%;border-collapse:collapse;font-size:12.5px}
+.arp-intercept th{padding:8px 12px;background:#f6f8f7;color:#5f6d65;font:600 12px 'DM Mono',monospace;text-align:left;border-bottom:1px solid #edf0ee}
+.arp-intercept td{padding:8px 12px;color:#3a4840;border-bottom:1px solid #f0f3f1;overflow-wrap:anywhere}
+.arp-intercept tr.changed td{background:#fff6ea;color:#8a4b12}
+.arp-intercept em{font-style:normal;font-weight:700;color:#b0574a;margin-left:5px}
+.arp-response{margin-top:4px;padding:12px 14px;border-radius:7px;background:#eef6f1;border:1px solid #cfe6d9;color:#1f5d47}
+.arp-response.blocked{background:#fbf0ee;border-color:#f0d4cf;color:#9a4a3e}
+.arp-response b{display:block;font-size:12px;margin-bottom:4px}
+.arp-response p{margin:0;font-size:13px;line-height:1.7}
+
+/* 공격 결과 */
+.arp-attack-result{padding:18px}
+.arp-attack-result .response-heading h2{margin-top:5px}
+.arp-attack-result>p{margin:12px 0 0;color:#69776f;font-size:13px;line-height:1.8}
+
+@media(max-width:720px){
+  .arp-external{flex-direction:column;align-items:stretch}
+  .arp-hosts{grid-template-columns:1fr}
+  .arp-field{grid-template-columns:1fr;gap:6px}
+  .arp-tamper{grid-template-columns:1fr}
+  .arp-actions .run-button{width:100%;min-height:42px}
+}
