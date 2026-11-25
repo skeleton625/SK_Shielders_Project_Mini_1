@@ -1,0 +1,68 @@
+.upload-label{display:block;margin-bottom:7px;color:#5b6961;font-size:13px;font-weight:600}
+.upload-input{display:block;width:100%;padding:9px;border:1px solid #dfe5e1;border-radius:6px;color:#53645a;background:#fff;font:13px 'DM Sans','Noto Sans KR',sans-serif}
+.upload-input::file-selector-button{margin-right:10px;padding:7px 10px;border:1px solid #dfe5e1;border-radius:5px;background:#f7f9f8;color:#506158;font:12px 'DM Sans','Noto Sans KR',sans-serif;cursor:pointer}
+.selected-file{margin:8px 0 0;color:#758179;font-size:12px;overflow-wrap:anywhere}
+.upload-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px}
+.upload-actions .run-button{min-height:42px;padding:0 16px}
+.upload-evaluation{margin:13px 0;padding:10px 12px;border-radius:6px;background:#f5f7f6;color:#738078;font-size:13px;line-height:1.7}
+.upload-evaluation.detected{background:#fff5e8;color:#99651e}
+.upload-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.upload-summary>div{display:flex;min-width:0;flex-direction:column;gap:5px;padding:10px;border-radius:6px;background:#f7f9f8}
+.upload-summary small{color:#929d96;font-size:12px}
+.upload-summary b{overflow-wrap:anywhere;color:#53645a;font-size:13.5px}
+.attack-result{padding:18px}
+.attack-result .response-heading h2{margin-top:5px}
+.attack-result>p{color:#69776f;font-size:13px;line-height:1.8}
+.command-results{display:flex;flex-direction:column;gap:9px;margin-top:15px}
+.command-results-heading{display:flex;align-items:center;justify-content:space-between;color:#52645a;font-size:12px}
+.command-results-heading span{color:#89958e;font-size:11px}
+.command-result{overflow:hidden;border:1px solid #e9eeeb;border-radius:6px;background:#f8faf9}
+.command-result>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-bottom:1px solid #e9eeeb}
+.command-result code{color:#52675b;font:12px 'DM Mono',monospace}
+.command-result>div span{color:#89958e;font-size:10px}
+.command-result pre{overflow:auto;margin:0;padding:10px;color:#52675b;font:11px/1.6 'DM Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.command-error{margin:0;padding:9px 10px;border-radius:5px;background:#fff2ee;color:#a4513d;font-size:12px;line-height:1.6}
+.command-stderr{color:#a4513d!important;border-top:1px solid #f0dcd6}
+
+/* 읽기 탭 소제목 */
+.upload-block-title{display:flex;align-items:baseline;gap:10px;padding:16px 0 4px;border-bottom:1px solid #edf0ee}
+.upload-block-title span{font:11px 'DM Mono',monospace;letter-spacing:.12em;color:#579174}
+.upload-block-title h3{margin:0;font-size:16px;color:#2f3d35}
+.file-upload-page .reading-hero code,.file-upload-page .reading-card code{font:0.92em 'DM Mono',monospace;background:#f1f4f2;color:#4f6b5d;padding:1px 5px;border-radius:4px}
+.file-upload-page .cause-row code,.file-upload-page .flow-step code{max-width:100%;box-sizing:border-box;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* 취약한 서버 / 안전한 서버 선택 */
+.upload-view-switch{display:inline-flex;gap:4px;margin-top:14px;padding:3px;border-radius:7px;background:#eef1ef}
+.upload-view-switch button{border:0;padding:7px 13px;border-radius:5px;background:transparent;color:#5b6961;font:600 12.5px 'Noto Sans KR',sans-serif;cursor:pointer}
+.upload-view-switch button.selected{background:#fff;color:#176b55;box-shadow:0 1px 2px #0000001a}
+.upload-decision{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.upload-badge{padding:5px 10px;border-radius:5px;font-size:12.5px;font-weight:700}
+.upload-badge.accepted{background:#fff1e3;color:#a65a1f}
+.upload-badge.rejected{background:#eaf5ee;color:#2f6b4c}
+.upload-badge.danger{background:#fbe6e2;color:#a4412f}
+.upload-badge.neutral{background:#eef1ef;color:#5f6d65}
+.upload-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.upload-checks li{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:6px;border:1px solid #edf0ee;background:#f8faf9}
+.upload-checks li.fail{background:#fdf4f2;border-color:#f3dcd7}
+.upload-check-mark{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;background:#4d9b70}
+.upload-checks li.fail .upload-check-mark{background:#c9654f}
+.upload-checks li>span:last-child{display:flex;flex-direction:column;gap:2px;min-width:0}
+.upload-checks b{font-size:13px;color:#3a4840}
+.upload-checks small{font-size:12px;color:#8a958e}
+.upload-file-content{overflow:hidden;margin-top:12px;border:1px solid #e9eeeb;border-radius:6px;background:#f8faf9}
+.upload-file-content-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-bottom:1px solid #e9eeeb}
+.upload-file-content-heading strong{color:#53645a;font-size:12.5px}
+.upload-file-content-heading span{color:#89958e;font-size:11px}
+.upload-file-content pre{overflow:auto;max-height:320px;margin:0;padding:10px;color:#52675b;font:11px/1.6 'DM Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.upload-scenario-text{margin:14px 0 0;padding:12px 14px;border-radius:7px;background:#f7f9f8;color:#5f6d65;font-size:13px;line-height:1.8}
+.upload-scenario-text code{padding:1px 5px;border-radius:4px;background:#fff;border:1px solid #edf0ee;color:#52675b;font:12px 'DM Mono',monospace}
+.upload-spec{margin:0 0 16px;padding:14px 16px;border:1px solid #e6ece8;border-radius:8px;background:#f9fbfa}
+.upload-spec-heading{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:8px}
+.upload-spec-heading strong{color:#33433a;font-size:14px}
+.upload-spec-heading span{color:#8a958e;font-size:12px}
+.upload-spec dl{margin:0}
+.upload-spec dl>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px dashed #e3e9e5}
+.upload-spec dt{color:#5b6961;font-size:13px;font-weight:600}
+.upload-spec dd{margin:0;overflow-wrap:anywhere;color:#53645a;font-size:13px}
+.upload-spec code{padding:1px 6px;border-radius:4px;background:#fff;border:1px solid #edf0ee;color:#52675b;font:12px 'DM Mono',monospace}
+@media(max-width:720px){.upload-spec dl>div{grid-template-columns:1fr;gap:4px}.upload-actions{align-items:stretch;flex-direction:column}.upload-actions .run-button{width:100%;min-height:42px}.upload-summary{grid-template-columns:1fr}.upload-checks{grid-template-columns:1fr}}
