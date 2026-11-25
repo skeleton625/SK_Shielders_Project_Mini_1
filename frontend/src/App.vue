@@ -159,7 +159,7 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
         <div class="section-heading"><div><div class="eyebrow muted">LEARNING PATH</div><h2>취약점 둘러보기</h2></div><span class="section-count">현재 10개 실습 제공</span></div>
         <div class="lesson-grid">
           <button class="lesson-card" @click="navigate('/lessons/sqli/get')">
-            <span class="card-icon">⌘</span><span class="card-body"><span class="card-meta"><span class="badge">입력값 처리</span></span><strong>GET 방식 SQL Injection</strong><small>검색 입력값이 SQL 쿼리에 전달되는 과정을 확인하고, 취약점이 데이터 조회에 미치는 영향을 실습합니다.</small><span class="card-path">GET <span>/api/labs/sqli/get</span></span></span><span class="card-arrow">↗</span>
+            <span class="card-icon">⌘</span><span class="card-body"><span class="card-meta"><span class="badge">입력값 처리</span></span><strong>SQL Injection</strong><small>검색 입력값이 SQL 쿼리에 전달되는 과정을 확인하고, 취약점이 데이터 조회에 미치는 영향을 실습합니다.</small><span class="card-path">GET <span>/api/lessons/sqli/get</span></span></span><span class="card-arrow">↗</span>
           </button>
           <button class="lesson-card" @click="navigate(PARAM_TAMPERING_PATH)">
             <span class="card-icon">₩</span><span class="card-body"><span class="card-meta"><span class="badge">비즈니스 로직</span></span><strong>파라미터 변조 · 가격 조작</strong><small>주문 요청 본문의 가격 값을 바꿔, 서버가 클라이언트 값을 그대로 믿을 때 결제 금액이 어떻게 조작되는지 실습합니다.</small><span class="card-path">POST <span>/api/lessons/param_tampering/order</span></span></span><span class="card-arrow">↗</span>

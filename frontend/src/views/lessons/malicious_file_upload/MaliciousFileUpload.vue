@@ -28,8 +28,43 @@ const CHECKS = [
   { id: 'size', label: '크기 제한', desc: '1MB 이하인지' },
 ]
 
-function selectFile(event) {
-  selectedFile.value = event.target.files?.[0] || null
+const preview = ref(null)
+const PREVIEW_TEXT_CHARS = 8000
+const PREVIEW_HEX_BYTES = 512
+
+// 선택한 파일을 브라우저에서 읽어 미리보기를 만든다. 텍스트면 그대로, 바이너리면 헥사 덤프로 보여 준다.
+async function buildPreview(file) {
+  const bytes = new Uint8Array(await file.arrayBuffer())
+  if (!bytes.includes(0)) {
+    try {
+      const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes)
+      return { kind: 'text', text: text.slice(0, PREVIEW_TEXT_CHARS), truncated: text.length > PREVIEW_TEXT_CHARS }
+    } catch {
+      // UTF-8 텍스트가 아니면 헥사 덤프로 보여 준다.
+    }
+  }
+  const head = bytes.slice(0, PREVIEW_HEX_BYTES)
+  const lines = []
+  for (let offset = 0; offset < head.length; offset += 16) {
+    const chunk = Array.from(head.slice(offset, offset + 16))
+    const hex = chunk.map((b) => b.toString(16).padStart(2, '0')).join(' ').padEnd(47)
+    const ascii = chunk.map((b) => (b >= 32 && b < 127 ? String.fromCharCode(b) : '.')).join('')
+    lines.push(`${offset.toString(16).padStart(8, '0')}  ${hex}  ${ascii}`)
+  }
+  return { kind: 'binary', text: lines.join('\n'), truncated: bytes.length > PREVIEW_HEX_BYTES }
+}
+
+async function selectFile(event) {
+  const file = event.target.files?.[0] || null
+  selectedFile.value = file
+  preview.value = null
+  if (!file) return
+  try {
+    const built = await buildPreview(file)
+    if (selectedFile.value === file) preview.value = built
+  } catch {
+    preview.value = { kind: 'text', text: '파일 내용을 읽지 못했습니다.', truncated: false }
+  }
 }
 
 async function readJson(response) {
@@ -248,6 +283,10 @@ onMounted(loadProgress)
     <!-- ── 03 실습 ──────────────────────────────────────────────────── -->
     <div v-else class="lab-grid">
       <div class="lab-main">
+        <article class="panel objective-panel upload-scenario-panel">
+          <div class="panel-title"><span class="panel-icon">✎</span><div><h2>시나리오</h2><p>커뮤니티 서비스 Vuln Board</p></div></div>
+          <p class="upload-scenario-text"><b>Vuln Board</b>는 회원끼리 글과 사진을 나누는 커뮤니티 서비스입니다. 최근 마이페이지에 프로필 사진 변경 기능이 추가되었는데, 업로드된 파일은 웹 서버의 <code>/uploads/</code> 폴더에 원래 이름 그대로 저장되고 그 주소로 바로 열립니다. 화면에는 "이미지 파일만 올려 주세요"라는 안내만 있을 뿐입니다. 당신은 이 서비스의 보안 점검 담당자로, 이 업로드 기능을 통해 서버에서 명령이 실행될 수 있는지 확인해야 합니다.</p>
+        </article>
         <article class="panel objective-panel">
           <div class="panel-title">
             <span class="panel-icon target-icon">◎</span>
@@ -267,16 +306,21 @@ onMounted(loadProgress)
           <div class="exercise-title">
             <div>
               <div class="eyebrow muted">PRACTICE</div>
-              <h2>파일 업로드</h2>
+              <h2>프로필 사진 변경</h2>
             </div>
             <span class="method-pill">POST</span>
           </div>
-          <p class="exercise-description">
-            서버에 올릴 파일을 선택해 업로드합니다. 같은 파일이 취약한 서버와 안전한 서버에 각각 전달됩니다.
-          </p>
+          <p class="exercise-description">프로필 사진으로 쓸 파일을 선택하고 업로드해 보세요. 파일을 고르면 내용을 미리 볼 수 있고, 같은 파일이 취약한 서버와 안전한 서버에 각각 전달됩니다.</p>
+          <div class="upload-spec">
+            <div class="upload-spec-heading"><strong>업로드 안내</strong><span>서비스가 요구하는 파일 형식</span></div>
+            <dl>
+              <div><dt>허용 형식</dt><dd><code>.png</code> <code>.jpg</code> <code>.jpeg</code> <code>.gif</code> <code>.webp</code> 이미지 파일</dd></div>
+              <div><dt>최대 크기</dt><dd>1MB</dd></div>
+            </dl>
+          </div>
 
           <form @submit.prevent="sendRequest">
-            <label class="upload-label" for="malicious-file-input">업로드할 파일</label>
+            <label class="upload-label" for="malicious-file-input">프로필 사진 파일</label>
             <input
               id="malicious-file-input"
               class="upload-input"
@@ -286,6 +330,13 @@ onMounted(loadProgress)
             <p v-if="selectedFile" class="selected-file">
               선택됨: {{ selectedFile.name }} · {{ selectedFile.size.toLocaleString() }} bytes · {{ selectedFile.type || 'application/octet-stream' }}
             </p>
+            <div v-if="preview" class="upload-file-content">
+              <div class="upload-file-content-heading">
+                <strong>선택한 파일 내용</strong>
+                <span>{{ preview.kind === 'text' ? '텍스트' : '바이너리 · 헥사 덤프' }}{{ preview.truncated ? ' · 앞부분만 표시' : '' }}</span>
+              </div>
+              <pre>{{ preview.text || '(내용 없음)' }}</pre>
+            </div>
             <div class="upload-actions">
               <span></span>
               <button
@@ -295,7 +346,7 @@ onMounted(loadProgress)
                 :aria-busy="loading"
               >
                 <span class="run-label run-idle" :aria-hidden="loading">
-                  업로드 요청 보내기 <span class="run-arrow">→</span>
+                  업로드 하기 <span class="run-arrow">→</span>
                 </span>
                 <span class="run-label run-busy" :aria-hidden="!loading">전송 중…</span>
               </button>
@@ -403,7 +454,6 @@ onMounted(loadProgress)
           </div>
           <div class="info-item"><small>분류</small><b>File Upload · Web Shell</b></div>
           <div class="info-item"><small>요청 방식</small><b><span class="method-dot">POST</span> multipart/form-data</b></div>
-          <div class="info-item"><small>실행되는 확장자</small><b>.php (PHP) · .sh (Bash)</b></div>
         </article>
 
         <article class="panel tip-panel">
