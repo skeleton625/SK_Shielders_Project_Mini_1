@@ -14,6 +14,7 @@ def get_profile(user_id):
 
     if user_id != current_user_id:
         return jsonify(
+            success=False,
             error="접근 권한이 없습니다."
         ), 403
 
@@ -21,10 +22,12 @@ def get_profile(user_id):
 
     if user is None:
         return jsonify(
+            success=False,
             error="사용자가 없습니다."
         ), 404
 
     return jsonify(
+        success=False,
         id=user.id,
         account=user.account,
         description=user.description
@@ -35,9 +38,12 @@ def get_profile_vulnerable(user_id):
     user = db.session.get(User, user_id)
 
     if user is None:
-        return jsonify(error="사용자가 없습니다."), 404
-
+        return jsonify(
+            success=False,
+            error="사용자가 없습니다."
+        ), 404
     return jsonify(
+        success=(user_id != 1),
         id=user.id,
         account=user.account,
         description=user.description
