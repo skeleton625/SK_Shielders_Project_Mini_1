@@ -36,3 +36,14 @@
 .lab-defense{margin:16px 0 0;padding-left:18px;font-size:13px;line-height:1.85;color:#5f6d65}
 .lab-hints{margin:9px 0;padding-left:18px;font-size:13px;line-height:1.75;color:#5f6d65;overflow-wrap:anywhere}
 .lab-hints li+li{margin-top:7px}
+
+/* 발생 원인 탭의 카드 말머리 (SQL Injection의 sqli-block-title과 같은 모양) */
+.lesson-block-title{display:flex;align-items:baseline;gap:10px;padding:16px 0 4px;border-bottom:1px solid #edf0ee}
+.lesson-block-title span{font:11px 'DM Mono',monospace;letter-spacing:.12em;color:#579174}
+.lesson-block-title h3{margin:0;font-size:16px;color:#2f3d35}
+
+/* 실습 탭의 시나리오 카드 본문 (실습 목표 카드와 같은 틀에 줄글로 표시) */
+.scenario-text{margin:18px 0 0;font-size:14px;line-height:1.75;color:#5b6961}
+
+/* 소개·발생 원인 본문의 강조 문구 */
+.reading-section p strong{font-weight:bolder;color:inherit}

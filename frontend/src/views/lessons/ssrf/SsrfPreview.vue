@@ -167,50 +167,55 @@ onMounted(loadProgress)
     </nav>
 
     <section v-if="activeSection === 'intro'" class="reading-section">
-      <article class="panel reading-hero"><div class="reading-kicker">01 · OVERVIEW</div><h2>서버 사이드 요청 위조(SSRF)란?</h2><p>SSRF(Server-Side Request Forgery)는 서버가 사용자가 넘겨준 URL로 대신 요청을 보내는 기능을 악용해, 공격자가 원하는 곳으로 서버가 요청을 보내게 만드는 취약점입니다.<br />요청을 보내는 주체가 공격자의 브라우저가 아니라 서버이기 때문에 서버 측 요청 위조라고 부릅니다.</p><p>회사 내부망의 서비스는 보통 방화벽 뒤에 있어 외부에서는 접근할 수 없습니다.<br />하지만 웹 서버는 그 내부망 안에 있으므로 내부 서비스에 자유롭게 요청할 수 있습니다.<br />서버가 목적지를 확인하지 않고 요청하면, 공격자는 서버를 징검다리 삼아 외부에서 닿을 수 없는 내부 서비스에 접근합니다.</p><p>이 실습에서는 게시글의 링크 미리보기 기능을 이용해, 서버가 내부 전용 서비스의 내용을 가져와 화면에 보여 주는 과정을 확인합니다.<br />실습의 내부 서비스는 다른 기능과 분리된 전용 컨테이너의 가상 서비스입니다. 실습 환경 밖에서는 사용하지 마세요.</p></article>
+      <article class="panel reading-hero"><div class="reading-kicker">01 · OVERVIEW</div><h2>서버 사이드 요청 위조(SSRF)란?</h2><p>SSRF(Server-Side Request Forgery)는 서버가 사용자가 넘겨준 URL로 대신 요청을 보내는 기능을 악용해, <strong>공격자가 원하는 곳으로 서버가 요청을 보내게 만드는 취약점</strong>입니다.<br />요청을 보내는 주체가 공격자의 브라우저가 아니라 서버이기 때문에 서버 측 요청 위조라고 부릅니다.</p><p>회사 내부망의 서비스는 보통 방화벽 뒤에 있어 외부에서는 접근할 수 없습니다.<br />하지만 웹 서버는 그 내부망 안에 있으므로 내부 서비스에 자유롭게 요청할 수 있습니다.<br />서버가 목적지를 확인하지 않고 요청하면, 공격자는 <strong>서버를 징검다리 삼아</strong> 외부에서 닿을 수 없는 내부 서비스에 접근합니다.</p><p>이 실습에서는 게시글의 링크 미리보기 기능을 이용해, 서버가 내부 전용 서비스의 내용을 가져와 화면에 보여 주는 과정을 확인합니다.<br />실습의 내부 서비스는 다른 기능과 분리된 전용 컨테이너의 가상 서비스입니다. 실습 환경 밖에서는 사용하지 마세요.</p></article>
 
       <article class="panel cause-panel">
-        <div class="cause-row"><span class="cause-number">1</span><div><h3>서버가 대신 요청하는 기능 찾기</h3><p>URL 미리보기, 이미지 URL로 프로필 사진 등록, 웹훅 주소 등록, 웹 페이지를 PDF로 변환하기처럼 사용자가 준 주소로 서버가 요청을 보내는 기능을 찾습니다.<br />정상 주소를 넣어 보고, 서버가 실제로 그 주소에 접속해 내용을 가져오는지 확인합니다.</p><code>POST /preview  {"url": "https://news.example/article/1"}</code></div></div>
-        <div class="cause-row"><span class="cause-number">2</span><div><h3>목적지를 내부 주소로 바꾸기</h3><p>URL을 서버 자신이나 내부망의 주소로 바꿉니다.<br />외부에서는 막혀 있는 주소라도 서버 입장에서는 같은 네트워크 안이라 연결됩니다.</p><code>http://localhost/admin   http://10.0.0.5:8080/   http://169.254.169.254/latest/meta-data/</code></div></div>
-        <div class="cause-row"><span class="cause-number">3</span><div><h3>서버가 내부망에 요청</h3><p>서버는 받은 주소가 어디인지 확인하지 않고 요청을 보냅니다.<br />내부 서비스는 "내부에서 온 요청이니 믿을 만하다"고 보고 인증 없이 응답합니다.</p><code>웹 서버 → GET http://internal-admin/   (출발지: 내부망)</code></div></div>
-        <div class="cause-row"><span class="cause-number">4</span><div><h3>내부 응답이 공격자에게 전달</h3><p>서버는 받은 응답을 미리보기 결과로 그대로 돌려줍니다.<br />공격자는 볼 수 없어야 할 관리자 페이지, 내부 API 결과, 클라우드 인증 키를 자기 화면에서 확인합니다.</p><code>미리보기 결과: "내부 관리자 콘솔 · 운영 설정"</code></div></div>
+        <div class="lesson-block-title"><span>PROCESS</span><h3>공격 진행 과정</h3></div>
+        <div class="cause-row"><span class="cause-number">1</span><div><h3>서버가 대신 요청하는 기능 찾기</h3><p>URL 미리보기, 이미지 URL로 프로필 사진 등록, 웹훅 주소 등록, 웹 페이지를 PDF로 변환하기처럼 <strong>사용자가 준 주소로 서버가 요청을 보내는 기능</strong>을 찾습니다.<br />정상 주소를 넣어 보고, 서버가 실제로 그 주소에 접속해 내용을 가져오는지 확인합니다.</p><code>POST /preview  {"url": "https://news.example/article/1"}</code></div></div>
+        <div class="cause-row"><span class="cause-number">2</span><div><h3>목적지를 내부 주소로 바꾸기</h3><p>URL을 서버 자신이나 내부망의 주소로 바꿉니다.<br />외부에서는 막혀 있는 주소라도 <strong>서버 입장에서는 같은 네트워크 안이라 연결됩니다</strong>.</p><code>http://localhost/admin   http://10.0.0.5:8080/   http://169.254.169.254/latest/meta-data/</code></div></div>
+        <div class="cause-row"><span class="cause-number">3</span><div><h3>서버가 내부망에 요청</h3><p>서버는 받은 주소가 어디인지 확인하지 않고 요청을 보냅니다.<br />내부 서비스는 "내부에서 온 요청이니 믿을 만하다"고 보고 <strong>인증 없이 응답합니다</strong>.</p><code>웹 서버 → GET http://internal-admin/   (출발지: 내부망)</code></div></div>
+        <div class="cause-row"><span class="cause-number">4</span><div><h3>내부 응답이 공격자에게 전달</h3><p>서버는 받은 응답을 미리보기 결과로 그대로 돌려줍니다.<br />공격자는 <strong>볼 수 없어야 할 관리자 페이지, 내부 API 결과, 클라우드 인증 키</strong>를 자기 화면에서 확인합니다.</p><code>미리보기 결과: "내부 관리자 콘솔 · 운영 설정"</code></div></div>
       </article>
 
       <div class="reading-cards"><article class="panel reading-card"><span class="reading-card-icon">⚠</span><h3>어떤 피해가 생기나요?</h3><p><b>내부 서비스 노출:</b> 인증 없이 열려 있는 관리자 페이지, 내부 API, 모니터링 도구의 내용을 외부에서 읽습니다.<br /><b>클라우드 키 탈취:</b> 메타데이터 서버(169.254.169.254)에서 서버에 부여된 임시 인증 키를 읽어 클라우드 자원에 접근합니다.<br /><b>내부망 정찰:</b> 응답 시간과 오류 메시지 차이로 내부 IP와 열린 포트를 알아냅니다.<br /><b>추가 공격의 발판:</b> 외부에 공개되지 않은 내부 서비스의 다른 취약점을 서버를 통해 공격합니다.</p></article><article class="panel reading-card"><span class="reading-card-icon">⌕</span><h3>실제 사례</h3><p><b>Capital One (2019):</b> 웹 방화벽의 SSRF로 AWS 메타데이터 서버에서 임시 인증 키를 얻어, 약 1억 명의 고객 정보가 유출되었습니다. 키에 부여된 과도한 권한이 겹쳐 피해가 커졌고, 이후 AWS는 토큰이 있어야 메타데이터를 읽을 수 있는 IMDSv2를 도입했습니다.<br /><b>Microsoft Exchange ProxyLogon (2021):</b> SSRF로 인증을 우회한 뒤 다른 취약점과 엮어 서버에서 원격 코드를 실행했고, 전 세계 수만 개 메일 서버가 공격받았습니다.<br /><b>GitLab (2021):</b> CI 설정 검사 API에 인증 없이 쓸 수 있는 SSRF가 있어, 외부에서 GitLab 서버를 거쳐 내부망에 요청을 보낼 수 있었습니다.</p></article></div>
     </section>
 
     <section v-else-if="activeSection === 'cause'" class="reading-section">
-      <article class="panel reading-hero"><div class="reading-kicker">02 · ROOT CAUSE</div><h2>서버가 사용자가 준 URL의 목적지를 확인하지 않고 요청을 보내는 것이 원인입니다.</h2><p>이 실습의 미리보기 API는 요청 본문의 url 값을 받아 그 주소로 바로 요청을 보냅니다.<br />주소가 외부 사이트인지, 서버 자신이나 내부망인지 확인하지 않고, 받은 응답을 그대로 미리보기 결과로 돌려줍니다.</p><p>문제는 요청을 보내는 주체가 서버라는 점입니다.<br />같은 주소라도 사용자의 브라우저가 요청하면 막히지만, 내부망 안에 있는 서버가 요청하면 통과합니다.</p></article>
-
-      <article class="panel flow-panel">
-        <div class="flow-step"><span>1</span><div><b>링크 붙여넣기</b><p>사용자가 게시글에 링크를 붙여넣고 미리보기를 누르면, 링크 주소가 url 값으로 서버에 전송됩니다.</p><code>POST /api/lessons/ssrf/preview  {"url": "http://internal-admin/"}</code></div><i>↓</i></div>
-        <div class="flow-step"><span>2</span><div><b>서버가 그대로 요청</b><p>서버는 url의 목적지를 확인하지 않고 바로 요청을 보냅니다.</p><code>urlopen(url)</code></div><i>↓</i></div>
-        <div class="flow-step"><span>3</span><div><b>내부 서비스가 응답</b><p>내부 전용 서비스는 내부망에서 온 요청을 믿고, 인증 없이 관리자 화면을 돌려줍니다.</p><code>200 OK  &lt;title&gt;내부 관리자 콘솔&lt;/title&gt;</code></div><i>↓</i></div>
-        <div class="flow-step"><span>4</span><div><b>응답을 그대로 전달</b><p>서버가 내부 응답으로 미리보기 카드를 만들어 사용자 화면에 보여 줍니다. 외부에서는 볼 수 없던 내부 정보가 공격자에게 노출됩니다.</p></div></div>
-      </article>
+      <article class="panel reading-hero"><div class="reading-kicker">02 · ROOT CAUSE</div><h2>서버가 사용자가 준 URL의 목적지를 확인하지 않고 요청을 보내는 것이 원인입니다.</h2><p>이 실습의 미리보기 API는 요청 본문의 url 값을 받아 그 주소로 바로 요청을 보냅니다.<br />주소가 외부 사이트인지, 서버 자신이나 내부망인지 확인하지 않고, 받은 응답을 그대로 미리보기 결과로 돌려줍니다.</p><p>문제는 <strong>요청을 보내는 주체가 서버라는 점</strong>입니다.<br />같은 주소라도 사용자의 브라우저가 요청하면 막히지만, <strong>내부망 안에 있는 서버가 요청하면 통과합니다</strong>.</p></article>
 
       <article class="panel cause-panel">
-        <div class="cause-row"><span class="cause-number">A</span><div><h3>목적지 검증 없음</h3><p>사용자가 준 URL을 그대로 요청에 사용합니다.<br />스킴(http, file 등), 호스트, 포트 중 어느 것도 확인하지 않으면 서버가 닿을 수 있는 모든 곳이 공격 대상이 됩니다.</p><code>urlopen(payload["url"])</code></div></div>
-        <div class="cause-row"><span class="cause-number">B</span><div><h3>내부망을 믿는 내부 서비스</h3><p>내부 서비스가 "내부에서 온 요청은 안전하다"고 보고 인증을 두지 않습니다.<br />서버가 대신 요청하면 외부 공격자도 내부 사용자와 똑같이 취급됩니다.</p><code>내부 관리자 페이지: 로그인 없음 · 내부망 IP면 허용</code></div></div>
-        <div class="cause-row"><span class="cause-number">C</span><div><h3>우회하기 쉬운 필터와 리다이렉트</h3><p>localhost, 127.0.0.1 같은 문자열만 막는 필터는 같은 주소의 다른 표기나 내부 호스트 이름으로 우회됩니다.<br />처음 주소만 검사하고 리다이렉트를 따라가면, 검사를 통과한 외부 주소가 서버를 내부 주소로 다시 보냅니다.</p><code>127.0.0.1 = 2130706433 = 0x7f000001   ·   외부 주소 → 302 → http://localhost/</code></div></div>
+        <div class="lesson-block-title"><span>CAUSE</span><h3>주요 발생 원인</h3></div>
+        <div class="cause-row"><span class="cause-number">A</span><div><h3>목적지 검증 없음</h3><p>사용자가 준 URL을 그대로 요청에 사용합니다.<br />스킴(http, file 등), 호스트, 포트 중 어느 것도 확인하지 않으면 <strong>서버가 닿을 수 있는 모든 곳이 공격 대상</strong>이 됩니다.</p><code>urlopen(payload["url"])</code></div></div>
+        <div class="cause-row"><span class="cause-number">B</span><div><h3>내부망을 믿는 내부 서비스</h3><p>내부 서비스가 "내부에서 온 요청은 안전하다"고 보고 인증을 두지 않습니다.<br />서버가 대신 요청하면 <strong>외부 공격자도 내부 사용자와 똑같이 취급됩니다</strong>.</p><code>내부 관리자 페이지: 로그인 없음 · 내부망 IP면 허용</code></div></div>
+        <div class="cause-row"><span class="cause-number">C</span><div><h3>우회하기 쉬운 필터와 리다이렉트</h3><p>localhost, 127.0.0.1 같은 문자열만 막는 필터는 <strong>같은 주소의 다른 표기나 내부 호스트 이름으로 우회됩니다</strong>.<br />처음 주소만 검사하고 리다이렉트를 따라가면, 검사를 통과한 외부 주소가 서버를 내부 주소로 다시 보냅니다.</p><code>127.0.0.1 = 2130706433 = 0x7f000001   ·   외부 주소 → 302 → http://localhost/</code></div></div>
+      </article>
+
+      <article class="panel flow-panel">
+        <div class="lesson-block-title"><span>ATTACK</span><h3>공격 방법 (내부 서비스 접근)</h3></div>
+        <div class="flow-step"><span>1</span><div><b>링크 붙여넣기</b><p>사용자가 게시글에 링크를 붙여넣고 미리보기를 누르면, 링크 주소가 url 값으로 서버에 전송됩니다.</p><code>POST /api/lessons/ssrf/preview  {"url": "http://internal-admin/"}</code></div><i>↓</i></div>
+        <div class="flow-step"><span>2</span><div><b>서버가 그대로 요청</b><p>서버는 url의 <strong>목적지를 확인하지 않고 바로 요청을 보냅니다</strong>.</p><code>urlopen(url)</code></div><i>↓</i></div>
+        <div class="flow-step"><span>3</span><div><b>내부 서비스가 응답</b><p>내부 전용 서비스는 내부망에서 온 요청을 믿고, 인증 없이 관리자 화면을 돌려줍니다.</p><code>200 OK  &lt;title&gt;내부 관리자 콘솔&lt;/title&gt;</code></div><i>↓</i></div>
+        <div class="flow-step"><span>4</span><div><b>응답을 그대로 전달</b><p>서버가 내부 응답으로 미리보기 카드를 만들어 사용자 화면에 보여 줍니다. <strong>외부에서는 볼 수 없던 내부 정보가 공격자에게 노출됩니다</strong>.</p></div></div>
       </article>
     </section>
 
     <div v-else class="lab-grid">
       <div class="lab-main">
+        <article class="panel objective-panel scenario-panel"><div class="panel-title"><span class="panel-icon target-icon">▤</span><div><h2>시나리오</h2><p>커뮤니티 게시판에는 링크를 붙여넣으면 서버가 그 페이지를 대신 열어 제목과 설명을 카드로 보여 주는 미리보기 기능이 있습니다.</p></div></div><p class="scenario-text">이 서버는 사내망 안에 있어서, 외부에서는 열리지 않는 내부 관리자 콘솔(internal-admin)에도 접속할 수 있습니다.<br />외부 사용자인 공격자는 내부 콘솔을 직접 열 수 없지만, 미리보기 링크에 내부 주소를 넣으면 서버가 대신 요청을 보냅니다.<br />서버가 목적지를 확인하지 않는다면, 내부 콘솔의 화면과 그 안에 보관된 관리 API 키가 미리보기 카드로 돌아옵니다.</p></article>
+
         <article class="panel objective-panel"><div class="panel-title"><span class="panel-icon target-icon">◎</span><div><h2>실습 목표</h2><p>여러분은 공격자입니다. 링크 미리보기 기능으로 서버를 대신 움직여, 외부에서는 열 수 없는 내부 관리자 콘솔에서 관리 API 키를 빼내 보세요.</p></div></div><div class="objective-steps"><div><span>01</span><p>외부 뉴스 링크로 미리보기가 정상적으로 어떻게 동작하는지 확인합니다.</p></div><div><span>02</span><p>링크 주소를 서버만 닿을 수 있는 내부 주소로 바꿔 내부 화면을 엽니다.</p></div><div><span>03</span><p>응답에 보이는 경로를 따라가 관리 API 키를 찾아냅니다.</p></div></div></article>
 
         <article class="panel exercise-panel">
           <div class="exercise-title"><div><div class="eyebrow muted">PRACTICE</div><h2>링크 미리보기</h2></div><span class="method-pill">POST</span></div>
           <p class="exercise-description">게시글에 링크를 붙여넣으면 서버가 그 주소에 접속해 제목과 설명을 가져와 링크 카드를 만듭니다. 서버가 요청할 주소를 조립해 보내 보세요.</p>
 
-          <div class="ssrf-builder">
-            <div class="ssrf-builder-head"><b>입력 도우미</b><small>조각을 고르면 URL이 자동으로 조립됩니다. 조립된 URL은 직접 고칠 수도 있습니다.</small></div>
+          <details class="ssrf-builder">
+            <summary class="ssrf-builder-head"><b>입력 도우미</b><small>설명과 입력 조각 보기 · 선택한 조각은 URL에 반영됩니다.</small><span class="ssrf-builder-toggle" aria-hidden="true"></span></summary>
             <div class="ssrf-builder-row"><span>① 대상</span><div class="ssrf-chips"><button v-for="t in TARGETS" :key="t.id" type="button" class="ssrf-chip" :class="{ selected: targetId === t.id }" @click="pickTarget(t.id)">{{ t.label }}</button></div></div>
             <div v-if="target.hosts" class="ssrf-builder-row"><span>② 주소 표기</span><div class="ssrf-chips"><button v-for="h in target.hosts" :key="h" type="button" class="ssrf-chip" :class="{ selected: hostAlias === h }" @click="pickHost(h)">{{ h }}</button></div></div>
             <div class="ssrf-builder-row"><span>{{ target.hosts ? '③' : '②' }} 경로</span><div class="ssrf-chips"><button v-for="(p, i) in target.paths" :key="p" type="button" class="ssrf-chip" :class="{ selected: pathIndex === i }" @click="pickPath(i)">{{ p }}</button></div></div>
             <ul class="ssrf-pieces"><li v-for="piece in pieces" :key="piece">{{ piece }}</li></ul>
-          </div>
+          </details>
 
           <form @submit.prevent="sendPreview">
             <label for="ssrf-url">링크 주소 (url) <small class="ssrf-free-note">직접 입력해 다른 주소도 시도할 수 있습니다</small></label>
