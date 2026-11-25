@@ -32,9 +32,9 @@ docker-compose.yml
 | Taewan | HTML Injection | `/lessons/http_injection/get` | `/api/lessons/http_injection/get` |
 | Taewan | Malicious File Upload | `/lessons/malicious_file_upload/upload` | `/api/lessons/malicious_file_upload/upload` |
 | lcw | Directory Traversal | `/lessons/traversal` | `/api/labs/traversal` |
-| lcw | Docker 볼륨 백업 노출 | `/lessons/docker_volume` | `/api/lessons/docker_volume/*` |
+| lcw | 문서 접근 제어 누락 | `/lessons/docker_volume` | `/api/lessons/docker_volume/*` |
 | lcw | 정적 파일 오배포 | `/lessons/static-release` | `/release-records/*` (release_lab nginx) |
-| kyg_2 | Brute Force | `/lessons/brute_force` | `/api/labs/brute_force/*` |
+| ljh | Brute Force | `/lessons/brute_force` | `/api/labs/brute_force/*` |
 
 추가된 컨테이너
 - `executor`: 악성 파일 업로드 실습에서 .php/.sh 파일을 일회용 격리 컨테이너로 실행합니다. `/var/run/docker.sock`을 마운트하므로 Docker Desktop이 실행 중이어야 합니다.

@@ -7,6 +7,12 @@ const props = defineProps({
 })
 
 const request = props.practice.request
+
+// 시나리오 문구의 **굵게** 표시만 지원합니다. HTML은 먼저 이스케이프하므로 다른 태그는 글자 그대로 보입니다.
+function rich(text) {
+  const escaped = String(text ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  return escaped.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+}
 const COLUMN_LABELS = { id: '번호', name: '도서명', author: '저자', price: '정가' }
 // 미리보기는 스크립트, 외부 요청, 폼 전송, 새 창을 모두 막은 격리된 영역에서만 렌더링합니다.
 const PREVIEW_HEAD =
@@ -141,6 +147,17 @@ const cell = (key, value) => (key === 'price' && typeof value === 'number' ? `${
 <template>
   <div class="lab-grid">
     <div class="lab-main">
+      <article v-if="practice.scenario" class="panel scenario-panel">
+        <div class="panel-title"><span class="panel-icon target-icon">▤</span><div><h2>시나리오</h2><p>{{ practice.scenario.title }}</p></div></div>
+        <div class="scenario-body">
+          <p v-for="(paragraph, i) in practice.scenario.paragraphs" :key="i" v-html="rich(paragraph)"></p>
+        </div>
+        <dl v-if="practice.scenario.items" class="scenario-list">
+          <div v-for="item in practice.scenario.items" :key="item.label"><dt>{{ item.label }}</dt><dd>{{ item.text }}</dd></div>
+        </dl>
+        <p v-if="practice.scenario.notice" class="scenario-notice">{{ practice.scenario.notice }}</p>
+      </article>
+
       <article class="panel objective-panel">
         <div class="panel-title"><span class="panel-icon target-icon">◎</span><div><h2>실습 목표</h2><p>{{ practice.goal }}</p></div></div>
         <div class="objective-steps">

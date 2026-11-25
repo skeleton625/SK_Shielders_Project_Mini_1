@@ -33,7 +33,7 @@
 .sqli-pieces{margin:10px 0 0;padding:10px 12px 10px 28px;border-radius:6px;background:#fff;border:1px solid #edf0ee;font-size:13px;line-height:1.75;color:#5f6d65}
 .sqli-pieces li+li{margin-top:4px}
 .sqli-free-note{font-weight:500;color:#9aa49d;margin-left:6px;font-size:12px}
-.lab-page .request-preview+.request-preview{margin-top:10px}
+.lab-page .sqli-sent-request{margin-top:0}
 .sqli-sql{white-space:pre-wrap}
 .sqli-sql mark{background:#fde9c8;color:#8a4b12;border-radius:3px;padding:0 1px}
 
@@ -63,3 +63,5 @@
 .sqli-attack-result{padding:18px}
 .sqli-attack-result .response-heading h2{margin-top:5px}
 .sqli-attack-result>p{margin:12px 0 0;color:#69776f;font-size:13px;line-height:1.8}
+.sqli-scenario-text{margin:14px 0 0;padding:12px 14px;border-radius:7px;background:#f7f9f8;color:#5f6d65;font-size:13px;line-height:1.8}
+.sqli-scenario-text code{padding:1px 5px;border-radius:4px;background:#fff;border:1px solid #edf0ee;color:#52675b;font:12px 'DM Mono',monospace}

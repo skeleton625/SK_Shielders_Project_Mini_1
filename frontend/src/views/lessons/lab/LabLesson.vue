@@ -20,6 +20,12 @@ const sections = [
 
 const contentUrl = `/api/labs/${props.slug}/content`
 
+// 서버가 내려준 문구의 **굵게** 표시만 지원합니다. HTML은 먼저 이스케이프하므로 다른 태그는 글자 그대로 보입니다.
+function rich(text) {
+  const escaped = String(text ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  return escaped.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+}
+
 function lessonFrom(result) {
   const body = result?.body
   if (!result?.ok || !body?.ok) throw new Error(body?.error?.message || '내용을 불러오지 못했습니다.')
@@ -87,13 +93,16 @@ onUnmounted(() => clearTimeout(loadingTimer))
         <article class="panel reading-hero">
           <div class="reading-kicker">01 · OVERVIEW</div>
           <h2>{{ lesson.intro.title }}</h2>
-          <p v-for="(paragraph, i) in lesson.intro.paragraphs" :key="i">{{ paragraph }}</p>
+          <p v-for="(paragraph, i) in lesson.intro.paragraphs" :key="i" v-html="rich(paragraph)"></p>
         </article>
         <div class="reading-cards">
           <article v-for="card in lesson.intro.cards" :key="card.title" class="panel reading-card">
             <span class="reading-card-icon">{{ card.icon }}</span>
             <h3>{{ card.title }}</h3>
-            <p>{{ card.text }}</p>
+            <p v-if="card.items">
+              <span v-for="item in card.items" :key="item.term" class="card-item"><b>{{ item.term }}:</b> {{ item.text }}</span>
+            </p>
+            <p v-else>{{ card.text }}</p>
           </article>
         </div>
       </section>
@@ -102,9 +111,10 @@ onUnmounted(() => clearTimeout(loadingTimer))
         <article class="panel reading-hero">
           <div class="reading-kicker">02 · ROOT CAUSE</div>
           <h2>{{ lesson.cause.title }}</h2>
-          <p v-for="(paragraph, i) in lesson.cause.paragraphs" :key="i">{{ paragraph }}</p>
+          <p v-for="(paragraph, i) in lesson.cause.paragraphs" :key="i" v-html="rich(paragraph)"></p>
         </article>
         <article class="panel cause-panel">
+          <div v-if="lesson.cause.causes_title" class="block-title"><span>CAUSE</span><h3>{{ lesson.cause.causes_title }}</h3></div>
           <div v-for="item in lesson.cause.causes" :key="item.label" class="cause-row">
             <span class="cause-number">{{ item.label }}</span>
             <div>
@@ -112,6 +122,18 @@ onUnmounted(() => clearTimeout(loadingTimer))
               <p>{{ item.text }}</p>
               <code v-if="item.code">{{ item.code }}</code>
             </div>
+          </div>
+        </article>
+        <article v-if="lesson.cause.attack" class="panel flow-panel">
+          <div class="block-title"><span>ATTACK</span><h3>{{ lesson.cause.attack.title }}</h3></div>
+          <div v-for="(step, i) in lesson.cause.attack.steps" :key="i" class="flow-step">
+            <span>{{ i + 1 }}</span>
+            <div>
+              <b>{{ step.title }}</b>
+              <p>{{ step.text }}</p>
+              <code v-if="step.code">{{ step.code }}</code>
+            </div>
+            <i v-if="i < lesson.cause.attack.steps.length - 1">↓</i>
           </div>
         </article>
       </section>

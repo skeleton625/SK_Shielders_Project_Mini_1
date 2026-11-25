@@ -1,0 +1,268 @@
+.idor-panel {
+  background: #ffffff;
+  border: 1px solid #e0e5df;
+  border-radius: 16px;
+  padding: 28px;
+  margin-top: 20px;
+}
+
+.idor-panel h2 {
+  color: #204d3b;
+  margin-bottom: 16px;
+}
+
+.idor-panel p {
+  line-height: 1.8;
+  color: #555;
+}
+
+.idor-panel input {
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  width: 180px;
+  font-size: 16px;
+}
+
+.idor-button {
+  background: #205b43;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  margin-left: 10px;
+  cursor: pointer;
+}
+
+.idor-button:hover {
+  background: #174532;
+}
+
+.idor-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.idor-panel pre {
+  background: #f3f5f2;
+  padding: 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.idor-error {
+  background: #fff1f1;
+  color: #b91c1c !important;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.cause-panel .cause-item {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    column-gap: 18px;
+    row-gap: 8px;
+    padding: 24px 0;
+}
+
+.cause-panel .cause-item > span {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e7ebe4;
+    color: #385347;
+    border-radius: 8px;
+}
+
+.cause-panel .cause-item > h3 {
+    grid-column: 2;
+    margin: 0;
+}
+
+.cause-panel .cause-item > p {
+    grid-column: 2;
+    margin: 0;
+    color: #626761;
+    line-height: 1.8;
+}
+.idor-card-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e7ebe4;
+    color: #385347;
+    border-radius: 8px;
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+/* 취약점 소개 카드 여백 */
+.reading-section .reading-hero {
+    padding: 32px;
+}
+
+.reading-section .reading-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.reading-section .reading-cards > .panel {
+    padding: 24px;
+    border-radius: 12px;
+}
+
+.reading-section p {
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.reading-section .reading-cards h3 {
+    margin-top: 12px;
+    margin-bottom: 10px;
+}
+
+.reading-section .reading-cards p {
+    margin: 0;
+}
+
+.reading-section .reading-callout {
+    margin-top: 24px;
+    padding: 20px 24px;
+}
+.lesson-tabs .lesson-tab.active {
+    color: #234b3d;
+    font-weight: 600;
+    border-bottom: 2px solid #234b3d;
+}
+.idor-practice-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.idor-goal {
+    grid-column: 1;
+    grid-row: 1;
+    padding: 24px;
+    border-radius: 12px;
+}
+
+.idor-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.idor-steps > div {
+    padding: 16px;
+    background: #f3f4ef;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.idor-info {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    padding: 24px;
+    border-radius: 12px;
+}
+
+.idor-info p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #666;
+}
+
+.idor-practice-layout > .idor-panel {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 24px;
+}
+
+.idor-panel select {
+    padding: 12px;
+    border: 1px solid #d5d9d2;
+    border-radius: 8px;
+    background: #fff;
+    margin-right: 10px;
+    font-size: 14px;
+}
+
+.idor-info hr {
+    border: 0;
+    border-top: 1px solid #ddd;
+    margin: 24px 0;
+}
+
+@media (max-width: 900px) {
+    .idor-practice-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .idor-info {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    .idor-steps {
+        grid-template-columns: 1fr;
+    }
+}
+/* 실습 결과 영역 */
+.idor-panel .idor-result-box {
+    margin-top: 24px;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.idor-panel .idor-success {
+    background: #eaf4ef !important;
+    border: 1px solid #c5dfd1;
+}
+
+.idor-panel .idor-fail {
+    background: #fef2f2 !important;
+    border: 1px solid #fecaca;
+}
+
+.idor-panel .idor-result-box h3 {
+    margin-top: 0;
+}
+
+.idor-panel .idor-result-box p {
+    margin-bottom: 0;
+    font-weight: 600;
+}
+
+/* 시큐어 코드 영역 */
+.idor-panel .idor-secure-code {
+    margin-top: 24px;
+    padding: 20px;
+    border: 1px solid #dce3df;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.idor-panel .idor-secure-code h3 {
+    margin-top: 0;
+    color: #205b43;
+}
+
+.idor-panel .idor-secure-code pre {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    padding: 18px;
+    border-radius: 8px;
+    overflow-x: auto;
+    line-height: 1.6;
+}

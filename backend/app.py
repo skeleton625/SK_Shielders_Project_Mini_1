@@ -13,6 +13,7 @@ from lessons.http_injection.routes import bp as http_injection_blueprint
 from lessons.malicious_file_upload.routes import bp as malicious_file_upload_blueprint
 from lessons.param_tampering.routes import bp as param_tampering_blueprint
 from lessons.sqli.routes import bp as sqli_blueprint
+from lessons.idor.routes import bp as idor_blueprint
 from lessons.ssrf.routes import bp as ssrf_blueprint
 from lessons.traversal.routes import bp as traversal_blueprint
 from lessons.xss.routes import bp as xss_blueprint
@@ -35,6 +36,7 @@ def create_app():
 
     # kyg: SQL Injection / Parameter Tampering / Reflected XSS / SSRF
     app.register_blueprint(sqli_blueprint)
+    app.register_blueprint(idor_blueprint)
     app.register_blueprint(param_tampering_blueprint)
     app.register_blueprint(xss_blueprint)
     app.register_blueprint(ssrf_blueprint)

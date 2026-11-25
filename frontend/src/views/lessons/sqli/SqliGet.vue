@@ -209,6 +209,10 @@ onMounted(loadInitial)
     <!-- ── 03 실습 ──────────────────────────────────────────────────── -->
     <div v-else class="lab-grid">
       <div class="lab-main">
+        <article class="panel objective-panel sqli-scenario-panel">
+          <div class="panel-title"><span class="panel-icon">✎</span><div><h2>시나리오</h2><p>온라인 서점 Vuln Books</p></div></div>
+          <p class="sqli-scenario-text">작은 온라인 서점 <b>Vuln Books</b>는 회원 정보(<code>users</code>)와 도서 목록(<code>books</code>)을 같은 데이터베이스에 저장합니다. 누구나 로그인 없이 쓸 수 있는 도서 검색 기능은 개발 일정에 쫓겨 입력값 검증 없이 급하게 만들어졌습니다. 당신은 이 서점의 보안 점검을 맡은 모의해킹 담당자로, 검색창 하나만으로 회원 계정과 비밀번호가 새어 나갈 수 있는지 확인해야 합니다.</p>
+        </article>
         <article class="panel objective-panel"><div class="panel-title"><span class="panel-icon target-icon">◎</span><div><h2>실습 목표</h2><p>도서 검색 기능을 이용해 users 테이블의 계정과 비밀번호를 조회해 보세요.</p></div></div><div class="objective-steps"><div><span>01</span><p>판매 중인 도서명으로 정상 검색을 해 봅니다.</p></div><div><span>02</span><p>따옴표와 SQL 구문을 넣어 실행된 SQL의 변화를 확인합니다.</p></div><div><span>03</span><p>UNION으로 users 테이블의 데이터를 가져옵니다.</p></div></div></article>
 
         <article class="panel exercise-panel">
@@ -221,7 +225,7 @@ onMounted(loadInitial)
 
         <article class="panel exercise-panel">
           <div class="exercise-title"><div><div class="eyebrow muted">PRACTICE</div><h2>도서 검색</h2></div><span class="method-pill">GET</span></div>
-          <p class="exercise-description">도서명이 URL의 <code>name</code> 파라미터로 전송되고, 서버는 이 값을 SQL 문장에 그대로 이어 붙여 실행합니다.</p>
+          <p class="exercise-description">검색창에 도서명을 입력하고 검색을 눌러 보세요. 입력 도우미에서 조각을 고르면 검색어가 자동으로 만들어집니다.</p>
           <details class="sqli-builder">
             <summary class="sqli-builder-head"><b>입력 도우미</b><small>설명과 입력 조각 보기 · 선택한 조각은 검색어에 반영됩니다.</small><span class="sqli-builder-toggle" aria-hidden="true"></span></summary>
             <div class="sqli-builder-row"><span>① 시작</span><div class="sqli-chips">
@@ -239,11 +243,9 @@ onMounted(loadInitial)
           </details>
 
           <form @submit.prevent="runLab">
-            <label for="search-query">도서명 (name) <small class="sqli-free-note">직접 입력해 다른 구문도 시도할 수 있습니다</small></label>
+            <label for="search-query">도서명</label>
             <div class="input-row"><input id="search-query" v-model="query" placeholder="예: 싯다르타" autocomplete="off" spellcheck="false" maxlength="200" /><button class="run-button" :class="{ busy: loading }" :disabled="loading" :aria-busy="loading"><span class="run-label run-idle" :aria-hidden="loading">검색 <span class="run-arrow">→</span></span><span class="run-label run-busy" :aria-hidden="!loading">검색 중…</span></button></div>
           </form>
-          <div class="request-preview"><div class="preview-label">요청 미리보기</div><code><span>GET</span> {{ API }}/get?name={{ encodeQuery(query || '…') }}</code></div>
-          <div class="request-preview"><div class="preview-label">서버에서 실행될 SQL</div><code class="sqli-sql">SELECT id, title, author, price FROM books WHERE title = '<mark>{{ query }}</mark>'</code></div>
         </article>
 
         <div v-if="error" class="alert error-alert">{{ error }}</div>
@@ -255,6 +257,9 @@ onMounted(loadInitial)
             <button type="button" role="tab" :aria-selected="view === 'vulnerable'" :class="{ selected: view === 'vulnerable' }" @click="view = 'vulnerable'">취약한 코드</button>
             <button type="button" role="tab" :aria-selected="view === 'secure'" :class="{ selected: view === 'secure' }" @click="view = 'secure'">안전한 코드</button>
           </div>
+
+          <div class="sqli-block-label">보낸 요청</div>
+          <div class="request-preview sqli-sent-request"><code><span>GET</span> {{ API }}{{ view === 'secure' && secureResult ? '/secure/get' : '/get' }}?name={{ encodeQuery(shown().data.name) }}</code></div>
 
           <div class="sqli-block-label">실행된 SQL <small v-if="view === 'secure' && secureResult">입력값은 :name 자리에 데이터로만 전달됩니다</small></div>
           <pre class="sqli-executed">{{ shown().data.sql }}</pre>
