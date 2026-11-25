@@ -1,8 +1,10 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import SqliGet from './views/lessons/sqli/SqliGet.vue'
+import IdorGet from './views/lessons/idor/IdorGet.vue' 
 import ParamTampering from './views/lessons/param_tampering/ParamTampering.vue'
 import XssSearch from './views/lessons/xss/XssSearch.vue'
+import SsrfPreview from './views/lessons/ssrf/SsrfPreview.vue'
 import HttpInjectionGet from './views/lessons/http_injection/HttpInjectionGet.vue'
 import MaliciousFileUpload from './views/lessons/malicious_file_upload/MaliciousFileUpload.vue'
 import Traversal from './views/lessons/traversal/Traversal.vue'
@@ -17,6 +19,7 @@ for (const url of ['/api/labs/brute_force/content', '/api/lessons/docker_volume'
 
 const PARAM_TAMPERING_PATH = '/lessons/param_tampering/order'
 const XSS_PATH = '/lessons/xss/search'
+const SSRF_PATH = '/lessons/ssrf/preview'
 const HTTP_INJECTION_PATH = '/lessons/http_injection/get'
 const MALICIOUS_FILE_UPLOAD_PATH = '/lessons/malicious_file_upload/upload'
 const lessonPath = '/lessons/traversal'
@@ -27,8 +30,10 @@ const BRUTE_FORCE_TABS = ['intro', 'cause', 'practice']
 
 const path = ref(window.location.pathname)
 const isSqliGet = computed(() => path.value === '/lessons/sqli/get')
+const isIdorGet = computed(() => path.value === '/lessons/idor/get')
 const isParamTampering = computed(() => path.value === PARAM_TAMPERING_PATH)
 const isXss = computed(() => path.value === XSS_PATH)
+const isSsrf = computed(() => path.value === SSRF_PATH)
 const isHttpInjectionGet = computed(() => path.value === HTTP_INJECTION_PATH)
 const isMaliciousFileUpload = computed(() => path.value === MALICIOUS_FILE_UPLOAD_PATH)
 const isTraversal = computed(() => [lessonPath, lessonPath + '/files', lessonPath + '/directories'].includes(path.value))
@@ -42,18 +47,21 @@ const bruteForceTab = computed(() => {
   return BRUTE_FORCE_TABS.find(id => path.value === BRUTE_FORCE_PATH + '/' + id)
 })
 const isBruteForce = computed(() => !!bruteForceTab.value)
-const isHome = computed(() => !isSqliGet.value && !isParamTampering.value && !isXss.value
+const isHome = computed(() => !isSqliGet.value && !isIdorGet.value
+  && !isParamTampering.value && !isXss.value && !isSsrf.value
   && !isHttpInjectionGet.value && !isMaliciousFileUpload.value
   && !isTraversal.value && !volumePage.value && !isRelease.value
   && !isBruteForce.value)
 const pageTitle = computed(() => {
   if (isSqliGet.value) return 'SQL Injection'
+  if (isIdorGet.value) return 'IDOR'
   if (isParamTampering.value) return 'Parameter Tampering'
   if (isXss.value) return 'Reflected XSS'
+  if (isSsrf.value) return 'SSRF'
   if (isHttpInjectionGet.value) return 'HTTP Injection'
   if (isMaliciousFileUpload.value) return 'Malicious File Upload'
   if (isTraversal.value) return 'Directory Traversal'
-  if (volumePage.value) return 'Docker 볼륨 백업 노출'
+  if (volumePage.value) return '문서 접근 제어 누락'
   if (isRelease.value) return '정적 파일 오배포'
   if (isBruteForce.value) return 'Brute Force'
   return '대시보드'
@@ -82,7 +90,7 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
       <button class="nav-link" :class="{ active: isHome }" @click="navigate('/')">
         <span class="nav-icon">⌂</span> 대시보드
       </button>
-      <div class="side-caption lesson-caption">취약점 목록 <span class="count">09</span></div>
+      <div class="side-caption lesson-caption">취약점 목록 <span class="count">11</span></div>
       <div class="sidebar-vulnerability-tabs" role="tablist" aria-label="취약점 목록">
         <button class="vulnerability-tab" :class="{ active: isSqliGet }" role="tab" :aria-selected="isSqliGet" @click="navigate('/lessons/sqli/get')">
           <span class="nav-icon code-icon">&lt;/&gt;</span>
@@ -97,6 +105,11 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
         <button class="vulnerability-tab" :class="{ active: isXss }" role="tab" :aria-selected="isXss" @click="navigate(XSS_PATH)">
           <span class="nav-icon code-icon">&lt;!&gt;</span>
           <span class="nav-copy"><b>Reflected XSS</b><small>검색</small></span>
+          <span class="chevron">›</span>
+        </button>
+        <button class="vulnerability-tab" :class="{ active: isSsrf }" role="tab" :aria-selected="isSsrf" @click="navigate(SSRF_PATH)">
+          <span class="nav-icon code-icon">⇢</span>
+          <span class="nav-copy"><b>SSRF</b><small>링크 미리보기</small></span>
           <span class="chevron">›</span>
         </button>
         <button class="vulnerability-tab" :class="{ active: isHttpInjectionGet }" role="tab" :aria-selected="isHttpInjectionGet" @click="navigate(HTTP_INJECTION_PATH)">
@@ -116,7 +129,7 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
         </button>
         <button class="vulnerability-tab" :class="{ active: !!volumePage }" role="tab" :aria-selected="!!volumePage" @click="navigate(volumePath)">
           <span class="nav-icon code-icon">▣</span>
-          <span class="nav-copy"><b>Docker 볼륨 백업 노출</b><small>컨테이너 설정</small></span>
+          <span class="nav-copy"><b>문서 접근 제어 누락</b><small>접근 제어 누락</small></span>
           <span class="chevron">›</span>
         </button>
         <button class="vulnerability-tab" :class="{ active: isRelease }" role="tab" :aria-selected="isRelease" @click="navigate(releasePath)">
@@ -128,7 +141,17 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
           <span class="nav-icon code-icon">***</span>
           <span class="nav-copy"><b>Brute Force</b><small>무차별 대입</small></span>
           <span class="chevron">›</span>
-        </button>
+        </button><button class="vulnerability-tab"
+  :class="{ active: isIdorGet }"
+  role="tab"
+  @click="navigate('/lessons/idor/get')">
+  <span class="nav-icon code-icon">ID</span>
+  <span class="nav-copy">
+    <b>IDOR</b>
+    <small>GET 방식 · 초급</small>
+  </span>
+  <span class="chevron">›</span>
+</button>
       </div>
       <div class="sidebar-note"><span class="note-icon">i</span><p>모든 실습은 격리된 로컬 데이터로 진행됩니다.</p></div>
       <div class="sidebar-footer"><span class="online-dot"></span> 실습 환경 준비됨</div>
@@ -145,9 +168,9 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
             <button class="primary-button" @click="navigate('/lessons/sqli/get')">실습 시작하기 <span>→</span></button>
           </div>
           <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="shield"><span>⌑</span><i></i></div><div class="art-chip chip-top">&lt;safe /&gt;</div><div class="art-chip chip-bottom">● isolated lab</div></div>
-          <div class="hero-index">01 <span>/ 09</span></div>
+          <div class="hero-index">01 <span>/ 11</span></div>
         </div>
-        <div class="section-heading"><div><div class="eyebrow muted">LEARNING PATH</div><h2>취약점 둘러보기</h2></div><span class="section-count">현재 9개 실습 제공</span></div>
+        <div class="section-heading"><div><div class="eyebrow muted">LEARNING PATH</div><h2>취약점 둘러보기</h2></div><span class="section-count">현재 11개 실습 제공</span></div>
         <div class="lesson-grid">
           <button class="lesson-card" @click="navigate('/lessons/sqli/get')">
             <span class="card-icon">⌘</span><span class="card-body"><span class="card-meta"><span class="badge">입력값 처리</span></span><strong>SQL Injection</strong><small>검색 입력값이 SQL 쿼리에 전달되는 과정을 확인하고, 취약점이 데이터 조회에 미치는 영향을 실습합니다.</small><span class="card-path">GET <span>/api/lessons/sqli/get</span></span></span><span class="card-arrow">↗</span>
@@ -158,6 +181,9 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
           <button class="lesson-card" @click="navigate(XSS_PATH)">
             <span class="card-icon">&lt;!&gt;</span><span class="card-body"><span class="card-meta"><span class="badge">출력값 처리</span></span><strong>반사형 XSS · 검색 결과</strong><small>검색어가 이스케이프 없이 결과 메시지에 출력될 때, 입력한 HTML과 스크립트가 브라우저에서 코드로 실행되는 과정을 실습합니다.</small><span class="card-path">GET <span>/api/lessons/xss/search</span></span></span><span class="card-arrow">↗</span>
           </button>
+          <button class="lesson-card" @click="navigate(SSRF_PATH)">
+            <span class="card-icon">⇢</span><span class="card-body"><span class="card-meta"><span class="badge">서버 요청 처리</span></span><strong>SSRF · 링크 미리보기</strong><small>링크 미리보기 기능에서 서버가 사용자가 준 주소로 요청을 보낼 때, 외부에서 닿을 수 없는 내부 서비스까지 접근되는 과정을 실습합니다.</small><span class="card-path">POST <span>/api/lessons/ssrf/preview</span></span></span><span class="card-arrow">↗</span>
+          </button>
           <button class="lesson-card" @click="navigate(HTTP_INJECTION_PATH)">
             <span class="card-icon">H</span><span class="card-body"><span class="card-meta"><span class="badge">HTML 반사 출력</span></span><strong>HTML Injection - Reflected (URL)</strong><small>현재 URL을 그대로 출력하는 페이지에서 요청 패킷을 가로채 수정하고, 응답 HTML에 마크업이 삽입되는 결과를 확인합니다.</small><span class="card-path">GET <span>/htmli_current_url.php</span></span></span><span class="card-arrow">↗</span>
           </button>
@@ -165,17 +191,26 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
             <span class="card-icon">↑</span><span class="card-body"><span class="card-meta"><span class="badge">파일 업로드</span></span><strong>악성 파일 업로드</strong><small>파일 검증이 부족한 업로드 기능의 위험을 저장·실행 없는 시뮬레이션으로 확인합니다.</small><span class="card-path">POST <span>/api/lessons/malicious_file_upload/upload</span></span></span><span class="card-arrow">↗</span>
           </button>
           <button class="lesson-card" @click="navigate(lessonPath)"><span class="card-icon">⌘</span><span class="card-body"><span class="card-meta"><span class="badge">경로 처리</span></span><strong>Directory Traversal</strong><small>자료실 경로를 바꿔 폴더 목록과 문서 본문을 확인합니다.</small><span class="card-path">GET <span>/api/labs/traversal</span></span></span><span class="card-arrow">↗</span></button>
-          <button class="lesson-card" @click="navigate(volumePath)"><span class="card-icon">▣</span><span class="card-body"><span class="badge">컨테이너 설정</span><strong>Docker 볼륨 백업 노출</strong><small>공개 자료실의 요청을 편집하고 가상 정산 백업의 노출을 확인합니다.</small></span></button>
+          <button class="lesson-card" @click="navigate(volumePath)"><span class="card-icon">▣</span><span class="card-body"><span class="badge">접근 제어 누락</span><strong>문서 접근 제어 누락</strong><small>공개 자료실의 검색 결과와 상세 응답에서 문서별 열람 권한 누락을 확인합니다.</small></span></button>
           <button class="lesson-card" @click="navigate(releasePath)"><span class="card-icon">▤</span><span class="card-body"><span class="badge">Docker 배포</span><strong>정적 파일 오배포</strong><small>버전 1.4 문서의 공개 범위를 조사합니다.</small></span></button>
           <button class="lesson-card" @click="navigate(BRUTE_FORCE_PATH + '/intro')">
             <span class="card-icon">⋯</span><span class="card-body"><span class="card-meta"><span class="badge">인증</span></span><strong>Brute Force</strong><small>로그인 시도 횟수를 서버가 제한하지 않을 때의 위험을 가상 계정으로 관찰합니다.</small><span class="card-path">POST <span>/api/labs/brute_force/login</span></span></span><span class="card-arrow">↗</span>
           </button>
+          <button class="lesson-card" @click="navigate('/lessons/idor/get')">
+  <span class="card-icon">ID</span>
+  <span class="card-body">
+    <b>IDOR</b>
+    <small>GET 방식 · 초급</small>
+  </span>
+</button>
         </div>
       </section>
 
       <SqliGet v-else-if="isSqliGet" />
+      <IdorGet v-else-if="isIdorGet" />
       <ParamTampering v-else-if="isParamTampering" />
       <XssSearch v-else-if="isXss" />
+      <SsrfPreview v-else-if="isSsrf" />
       <HttpInjectionGet v-else-if="isHttpInjectionGet" />
       <MaliciousFileUpload v-else-if="isMaliciousFileUpload" />
       <Traversal v-else-if="isTraversal" />
