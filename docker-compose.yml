@@ -6,7 +6,7 @@ services:
       - "8080:5173"
     volumes:
       - ./frontend:/app
-      - /app/node_modules
+      - frontend_module:/app/node_modules
     depends_on:
       - backend
       - release_lab
@@ -115,3 +115,4 @@ networks:
 
 volumes:
   mysql_data:
+  frontend_module:
