@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import '../sqli/sqli.css'
 import '../lab-common.css'
 import LessonCodeReview from '../LessonCodeReview.vue'
+import LessonScenario from '../LessonScenario.vue'
 
 const solved = ref(false)
 const review = {
@@ -127,7 +128,10 @@ if (initial !== null) run()
       </article>
     </section>
     <div v-else class="lab-grid"><div class="lab-main">
-      <article class="panel objective-panel">
+      <LessonScenario title="예매 서비스 공개 자료실">
+          <b>Vuln Cinema</b> 운영팀은 이용 안내와 내부 검수 일정을 각각 공개 폴더와 내부 폴더에 보관합니다. 고객 자료실에서는 공개 공지만 열 수 있어야 합니다. 당신은 보안 점검 담당자로서, 가상 자료실에서 사용자가 요청한 경로에 따라 내부 폴더의 목록이나 비공개 문서가 응답에 포함되는지 확인해야 합니다.
+        </LessonScenario>
+        <article class="panel objective-panel">
         <div class="panel-title"><span class="panel-icon target-icon">◎</span><div><h2>실습 목표</h2><p>자료실의 공개 범위와 응답 내용을 비교합니다.</p></div></div>
         <div class="objective-steps"><div><span>01</span><p>공개 문서를 확인합니다.</p></div><div><span>02</span><p>폴더 목록과 문서 응답을 구분합니다.</p></div><div><span>03</span><p>열람 범위를 점검합니다.</p></div></div>
       </article>
