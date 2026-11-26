@@ -7,6 +7,7 @@ import XssSearch from './views/lessons/xss/XssSearch.vue'
 import SsrfPreview from './views/lessons/ssrf/SsrfPreview.vue'
 import HttpInjectionGet from './views/lessons/http_injection/HttpInjectionGet.vue'
 import MaliciousFileUpload from './views/lessons/malicious_file_upload/MaliciousFileUpload.vue'
+import ArpSpoofing from './views/lessons/arp_spoofing/ArpSpoofing.vue'
 import Traversal from './views/lessons/traversal/Traversal.vue'
 import DockerVolume from './views/lessons/docker_volume/DockerVolume.vue'
 import StaticRelease from './views/lessons/static_release/StaticRelease.vue'
@@ -22,6 +23,7 @@ const XSS_PATH = '/lessons/xss/search'
 const SSRF_PATH = '/lessons/ssrf/preview'
 const HTTP_INJECTION_PATH = '/lessons/http_injection/get'
 const MALICIOUS_FILE_UPLOAD_PATH = '/lessons/malicious_file_upload/upload'
+const ARP_SPOOFING_PATH = '/lessons/arp_spoofing/attack'
 const lessonPath = '/lessons/traversal'
 const volumePath = '/lessons/docker_volume'
 const releasePath = '/lessons/static-release'
@@ -36,6 +38,7 @@ const isXss = computed(() => path.value === XSS_PATH)
 const isSsrf = computed(() => path.value === SSRF_PATH)
 const isHttpInjectionGet = computed(() => path.value === HTTP_INJECTION_PATH)
 const isMaliciousFileUpload = computed(() => path.value === MALICIOUS_FILE_UPLOAD_PATH)
+const isArpSpoofing = computed(() => path.value === ARP_SPOOFING_PATH)
 const isTraversal = computed(() => [lessonPath, lessonPath + '/files', lessonPath + '/directories'].includes(path.value))
 const volumePage = computed(() => {
   if (path.value === volumePath) return 'intro'
@@ -49,7 +52,7 @@ const bruteForceTab = computed(() => {
 const isBruteForce = computed(() => !!bruteForceTab.value)
 const isHome = computed(() => !isSqliGet.value && !isIdorGet.value
   && !isParamTampering.value && !isXss.value && !isSsrf.value
-  && !isHttpInjectionGet.value && !isMaliciousFileUpload.value
+  && !isHttpInjectionGet.value && !isMaliciousFileUpload.value && !isArpSpoofing.value
   && !isTraversal.value && !volumePage.value && !isRelease.value
   && !isBruteForce.value)
 const pageTitle = computed(() => {
@@ -60,6 +63,7 @@ const pageTitle = computed(() => {
   if (isSsrf.value) return 'SSRF'
   if (isHttpInjectionGet.value) return 'HTTP Injection'
   if (isMaliciousFileUpload.value) return 'Malicious File Upload'
+  if (isArpSpoofing.value) return 'ARP Spoofing'
   if (isTraversal.value) return 'Directory Traversal'
   if (volumePage.value) return '문서 접근 제어 누락'
   if (isRelease.value) return '정적 파일 오배포'
@@ -90,7 +94,7 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
       <button class="nav-link" :class="{ active: isHome }" @click="navigate('/')">
         <span class="nav-icon">⌂</span> 대시보드
       </button>
-      <div class="side-caption lesson-caption">취약점 목록 <span class="count">10</span></div>
+      <div class="side-caption lesson-caption">취약점 목록 <span class="count">12</span></div>
       <div class="sidebar-vulnerability-tabs" role="tablist" aria-label="취약점 목록">
         <button class="vulnerability-tab" :class="{ active: isSqliGet }" role="tab" :aria-selected="isSqliGet" @click="navigate('/lessons/sqli/get')">
           <span class="nav-icon code-icon">&lt;/&gt;</span>
@@ -120,6 +124,11 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
         <button class="vulnerability-tab" :class="{ active: isMaliciousFileUpload }" role="tab" :aria-selected="isMaliciousFileUpload" @click="navigate(MALICIOUS_FILE_UPLOAD_PATH)">
           <span class="nav-icon code-icon">↑</span>
           <span class="nav-copy"><b>Malicious File Upload</b><small>POST 방식</small></span>
+          <span class="chevron">›</span>
+        </button>
+        <button class="vulnerability-tab" :class="{ active: isArpSpoofing }" role="tab" :aria-selected="isArpSpoofing" @click="navigate(ARP_SPOOFING_PATH)">
+          <span class="nav-icon code-icon">⇄</span>
+          <span class="nav-copy"><b>ARP Spoofing</b><small>MITM · L2</small></span>
           <span class="chevron">›</span>
         </button>
         <button class="vulnerability-tab" :class="{ active: isTraversal }" role="tab" :aria-selected="isTraversal" @click="navigate(lessonPath)">
@@ -168,9 +177,9 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
             <button class="primary-button" @click="navigate('/lessons/sqli/get')">실습 시작하기 <span>→</span></button>
           </div>
           <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="shield"><span>⌑</span><i></i></div><div class="art-chip chip-top">&lt;safe /&gt;</div><div class="art-chip chip-bottom">● isolated lab</div></div>
-          <div class="hero-index">01 <span>/ 10</span></div>
+          <div class="hero-index">01 <span>/ 12</span></div>
         </div>
-        <div class="section-heading"><div><div class="eyebrow muted">LEARNING PATH</div><h2>취약점 둘러보기</h2></div><span class="section-count">현재 10개 실습 제공</span></div>
+        <div class="section-heading"><div><div class="eyebrow muted">LEARNING PATH</div><h2>취약점 둘러보기</h2></div><span class="section-count">현재 12개 실습 제공</span></div>
         <div class="lesson-grid">
           <button class="lesson-card" @click="navigate('/lessons/sqli/get')">
             <span class="card-icon">⌘</span><span class="card-body"><span class="card-meta"><span class="badge">입력값 처리</span></span><strong>SQL Injection</strong><small>검색 입력값이 SQL 쿼리에 전달되는 과정을 확인하고, 취약점이 데이터 조회에 미치는 영향을 실습합니다.</small><span class="card-path">GET <span>/api/lessons/sqli/get</span></span></span><span class="card-arrow">↗</span>
@@ -189,6 +198,9 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
           </button>
           <button class="lesson-card" @click="navigate(MALICIOUS_FILE_UPLOAD_PATH)">
             <span class="card-icon">↑</span><span class="card-body"><span class="card-meta"><span class="badge">파일 업로드</span></span><strong>악성 파일 업로드</strong><small>파일 검증이 부족한 업로드 기능의 위험을 저장·실행 없는 시뮬레이션으로 확인합니다.</small><span class="card-path">POST <span>/api/lessons/malicious_file_upload/upload</span></span></span><span class="card-arrow">↗</span>
+          </button>
+          <button class="lesson-card" @click="navigate(ARP_SPOOFING_PATH)">
+            <span class="card-icon">⇄</span><span class="card-body"><span class="card-meta"><span class="badge">네트워크 · MITM</span></span><strong>ARP Spoofing</strong><small>같은 LAN에서 ARP의 인증 부재를 악용해 피해자와 서버 사이의 중간자가 되어 트래픽을 가로채고 변조하는 과정을 실습합니다.</small><span class="card-path">POST <span>/api/lessons/arp_spoofing/attack</span></span></span><span class="card-arrow">↗</span>
           </button>
           <button class="lesson-card" @click="navigate(lessonPath)"><span class="card-icon">⌘</span><span class="card-body"><span class="card-meta"><span class="badge">경로 처리</span></span><strong>Directory Traversal</strong><small>자료실 경로를 바꿔 폴더 목록과 문서 본문을 확인합니다.</small><span class="card-path">GET <span>/api/labs/traversal</span></span></span><span class="card-arrow">↗</span></button>
           <button class="lesson-card" @click="navigate(volumePath)"><span class="card-icon">▣</span><span class="card-body"><span class="badge">접근 제어 누락</span><strong>문서 접근 제어 누락</strong><small>Docker Volume 기반 자료실의 검색 및 상세 응답에서 문서별 열람 권한 누락을 확인합니다.</small></span></button>
@@ -213,6 +225,7 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
       <SsrfPreview v-else-if="isSsrf" />
       <HttpInjectionGet v-else-if="isHttpInjectionGet" />
       <MaliciousFileUpload v-else-if="isMaliciousFileUpload" />
+      <ArpSpoofing v-else-if="isArpSpoofing" />
       <Traversal v-else-if="isTraversal" />
       <DockerVolume v-else-if="volumePage" :page="volumePage" @navigate="navigate" />
       <StaticRelease v-else-if="isRelease" />

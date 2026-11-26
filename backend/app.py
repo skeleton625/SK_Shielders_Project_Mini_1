@@ -7,6 +7,7 @@ from common.models import Book, User  # Register shared models with SQLAlchemy.
 from common.progress import init_progress
 from common.seed import initialize_common_tables, initialize_lab_tables
 from extensions import db
+from lessons.arp_spoofing.routes import bp as arp_spoofing_blueprint
 from lessons.brute_force.routes import bp as brute_force_blueprint
 from lessons.docker_volume.routes import bp as volume_blueprint
 from lessons.http_injection.routes import bp as http_injection_blueprint
@@ -40,9 +41,10 @@ def create_app():
     app.register_blueprint(param_tampering_blueprint)
     app.register_blueprint(xss_blueprint)
     app.register_blueprint(ssrf_blueprint)
-    # Taewan: HTML Injection / Malicious File Upload
+    # Taewan: HTML Injection / Malicious File Upload / ARP Spoofing
     app.register_blueprint(http_injection_blueprint)
     app.register_blueprint(malicious_file_upload_blueprint)
+    app.register_blueprint(arp_spoofing_blueprint)
     # lcw: Directory Traversal / Docker 볼륨 백업 노출
     app.register_blueprint(traversal_blueprint)
     app.register_blueprint(volume_blueprint)

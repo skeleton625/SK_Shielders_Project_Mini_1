@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 
 import '../sqli/sqli.css'
 import '../lab-common.css'
@@ -32,8 +32,29 @@ const preview = ref(null)
 const PREVIEW_TEXT_CHARS = 8000
 const PREVIEW_HEX_BYTES = 512
 
-// 선택한 파일을 브라우저에서 읽어 미리보기를 만든다. 텍스트면 그대로, 바이너리면 헥사 덤프로 보여 준다.
+// 업로드 안내에 적힌 이미지 확장자. 웹 서버가 확장자로 응답 형식을 정하듯, 이 확장자는 이미지로 보여 준다.
+const IMAGE_EXTENSIONS = { '.png': 'PNG', '.jpg': 'JPEG', '.jpeg': 'JPEG', '.gif': 'GIF', '.webp': 'WEBP' }
+function imageTypeOf(filename) {
+  const dot = (filename || '').lastIndexOf('.')
+  return dot === -1 ? null : IMAGE_EXTENSIONS[filename.slice(dot).toLowerCase()] || null
+}
+
+// 이미지 확장자 파일을 화면에 띄우기 위한 주소(blob URL). 미리보기와 업로드 결과가 같은 주소를 쓸 수 있다.
+const resultImage = ref(null) // { url, type, broken }
+function releaseUrl(url) {
+  if (url && url !== preview.value?.image?.url && url !== resultImage.value?.url) URL.revokeObjectURL(url)
+}
+
+// 선택한 파일을 브라우저에서 읽어 미리보기를 만든다. 이미지 확장자면 그림으로, 텍스트면 그대로, 바이너리면 헥사 덤프로 보여 준다.
+// 이미지 확장자인데 내용이 이미지가 아니면 그림이 깨지므로, 그때는 텍스트/헥사 덤프를 대신 보여 준다.
 async function buildPreview(file) {
+  const fallback = await buildContentPreview(file)
+  const type = imageTypeOf(file.name)
+  if (!type) return fallback
+  return { ...fallback, image: { url: URL.createObjectURL(file), type, broken: false } }
+}
+
+async function buildContentPreview(file) {
   const bytes = new Uint8Array(await file.arrayBuffer())
   if (!bytes.includes(0)) {
     try {
@@ -56,12 +77,15 @@ async function buildPreview(file) {
 
 async function selectFile(event) {
   const file = event.target.files?.[0] || null
+  const previousUrl = preview.value?.image?.url
   selectedFile.value = file
   preview.value = null
+  releaseUrl(previousUrl)
   if (!file) return
   try {
     const built = await buildPreview(file)
     if (selectedFile.value === file) preview.value = built
+    else releaseUrl(built.image?.url)
   } catch {
     preview.value = { kind: 'text', text: '파일 내용을 읽지 못했습니다.', truncated: false }
   }
@@ -81,12 +105,16 @@ async function sendRequest() {
   try {
     const formData = new FormData()
     formData.append('file', selectedFile.value)
+    const sentImage = preview.value?.image ? { ...preview.value.image } : null
     const response = await fetch(`${API}/upload`, { method: 'POST', body: formData })
     const body = await readJson(response)
     if (!body) throw new Error('서버 응답을 해석하지 못했습니다.')
     if (body.progress) progress.value = body.progress
     if (!body.ok) throw new Error(body.error?.message || '업로드 요청을 처리하지 못했습니다.')
     result.value = body
+    const previousUrl = resultImage.value?.url
+    resultImage.value = sentImage
+    releaseUrl(previousUrl)
   } catch (err) {
     error.value = err.message
   } finally {
@@ -97,12 +125,20 @@ async function sendRequest() {
 const vuln = computed(() => result.value?.data.vulnerable)
 const safe = computed(() => result.value?.data.secure)
 const executed = computed(() => vuln.value?.execution_result.mode === 'execute')
+// 실행되지 않은 이미지 확장자 파일은 웹 서버가 이미지로 응답하므로 그림으로 보여 준다.
+const showsImage = computed(() => !executed.value && !!resultImage.value)
 
 const vulnerableExplain = computed(() => {
   if (!vuln.value) return ''
   const ext = vuln.value.upload_result.extension
   if (executed.value) {
     return `취약한 서버는 확장자·형식·내용을 전혀 확인하지 않고 ${ext} 파일을 받아들였습니다. 업로드 폴더가 웹 루트 안에 있어 서버는 이 파일을 요청받는 순간 프로그램으로 실행했고, 실행 결과가 그대로 응답에 담겼습니다. 공격자가 웹 셸을 올리면 이 과정을 통해 서버 명령을 원하는 대로 실행할 수 있습니다.`
+  }
+  if (showsImage.value) {
+    if (resultImage.value.broken) {
+      return `취약한 서버는 ${ext} 파일을 아무 검사 없이 받아들였고, 웹 서버는 확장자를 보고 이미지로 응답했습니다. 하지만 파일 내용이 실제 이미지 형식이 아니라 브라우저가 그림을 그리지 못했습니다. 서버가 확장자만 믿고 내용을 확인하지 않는다는 뜻입니다.`
+    }
+    return `취약한 서버는 ${ext} 파일을 아무 검사 없이 받아들여 /uploads/ 주소에서 이미지로 보여 줍니다. 정상적인 프로필 사진이라 문제가 없어 보이지만, 같은 업로드 기능은 .php 나 .sh 같은 스크립트 파일도 똑같이 통과시킵니다.`
   }
   return `취약한 서버는 ${ext} 파일도 아무 검사 없이 받아들였습니다. 스크립트 확장자가 아니어서 실행되지 않고 내용만 표시되었지만, 같은 업로드 기능은 .php 나 .sh 같은 스크립트 파일도 똑같이 통과시킵니다.`
 })
@@ -125,6 +161,9 @@ async function loadProgress() {
 }
 
 onMounted(loadProgress)
+onUnmounted(() => {
+  for (const url of new Set([preview.value?.image?.url, resultImage.value?.url])) if (url) URL.revokeObjectURL(url)
+})
 </script>
 
 <template>
@@ -310,7 +349,7 @@ onMounted(loadProgress)
             </div>
             <span class="method-pill">POST</span>
           </div>
-          <p class="exercise-description">프로필 사진으로 쓸 파일을 선택하고 업로드해 보세요. 파일을 고르면 내용을 미리 볼 수 있고, 같은 파일이 취약한 서버와 안전한 서버에 각각 전달됩니다.</p>
+          <p class="exercise-description">프로필 사진으로 쓸 파일을 선택하고 업로드해 보세요. 파일을 고르면 내용을 미리 볼 수 있습니다.</p>
           <div class="upload-spec">
             <div class="upload-spec-heading"><strong>업로드 안내</strong><span>서비스가 요구하는 파일 형식</span></div>
             <dl>
@@ -333,9 +372,16 @@ onMounted(loadProgress)
             <div v-if="preview" class="upload-file-content">
               <div class="upload-file-content-heading">
                 <strong>선택한 파일 내용</strong>
-                <span>{{ preview.kind === 'text' ? '텍스트' : '바이너리 · 헥사 덤프' }}{{ preview.truncated ? ' · 앞부분만 표시' : '' }}</span>
+                <span v-if="preview.image && !preview.image.broken">이미지 · {{ preview.image.type }}</span>
+                <span v-else>{{ preview.kind === 'text' ? '텍스트' : '바이너리 · 헥사 덤프' }}{{ preview.truncated ? ' · 앞부분만 표시' : '' }}</span>
               </div>
-              <pre>{{ preview.text || '(내용 없음)' }}</pre>
+              <div v-if="preview.image && !preview.image.broken" class="upload-image">
+                <img :src="preview.image.url" :alt="`${selectedFile?.name} 미리보기`" @error="preview.image.broken = true" />
+              </div>
+              <template v-else>
+                <p v-if="preview.image?.broken" class="upload-image-note">확장자는 이미지({{ preview.image.type }})지만 내용이 이미지 형식이 아니라 그림으로 표시할 수 없습니다.</p>
+                <pre>{{ preview.text || '(내용 없음)' }}</pre>
+              </template>
             </div>
             <div class="upload-actions">
               <span></span>
@@ -380,16 +426,20 @@ onMounted(loadProgress)
           <template v-if="view === 'vulnerable'">
             <div class="upload-decision">
               <span class="upload-badge accepted">허용됨 · 검사 없음</span>
-              <span class="upload-badge" :class="executed ? 'danger' : 'neutral'">{{ executed ? '서버에서 실행됨' : '내용만 표시' }}</span>
+              <span class="upload-badge" :class="executed ? 'danger' : 'neutral'">{{ executed ? '서버에서 실행됨' : showsImage ? '이미지로 표시' : '내용만 표시' }}</span>
             </div>
             <div class="command-results">
               <div class="command-results-heading">
-                <strong>{{ executed ? '격리 스크립트 실행 결과' : '파일 내용' }}</strong>
-                <span>{{ vuln.upload_result.storage_note }}</span>
+                <strong>{{ executed ? '격리 스크립트 실행 결과' : showsImage ? `업로드된 이미지 · ${resultImage.type}` : '파일 내용' }}</strong>
+                <span>{{ showsImage ? `실행하지 않고 /uploads/${result.data.request.filename} 주소에서 이미지로 응답했습니다.` : vuln.upload_result.storage_note }}</span>
               </div>
+              <div v-if="showsImage && !resultImage.broken" class="upload-image">
+                <img :src="resultImage.url" :alt="`${result.data.request.filename} 이미지`" @error="resultImage.broken = true" />
+              </div>
+              <p v-else-if="showsImage" class="upload-image-note">확장자는 이미지({{ resultImage.type }})지만 내용이 이미지 형식이 아니라 브라우저가 그림을 표시하지 못했습니다. 아래는 파일 내용입니다.</p>
               <p v-if="vuln.execution_result.error" class="command-error">{{ vuln.execution_result.error }}</p>
               <article
-                v-for="(commandResult, index) in vuln.execution_result.results"
+                v-for="(commandResult, index) in (showsImage && !resultImage.broken ? [] : vuln.execution_result.results)"
                 :key="`${commandResult.command}-${index}`"
                 class="command-result"
               >
@@ -410,6 +460,13 @@ onMounted(loadProgress)
             <div class="upload-decision">
               <span class="upload-badge" :class="safe.accepted ? 'accepted' : 'rejected'">{{ safe.accepted ? '허용됨 · 검사 통과' : '거부됨' }}</span>
               <span class="upload-badge neutral">실행 안 함</span>
+            </div>
+            <div v-if="safe.accepted && resultImage && !resultImage.broken" class="upload-file-content">
+              <div class="upload-file-content-heading">
+                <strong>저장된 프로필 사진 · {{ resultImage.type }}</strong>
+                <span>{{ safe.stored_name }}</span>
+              </div>
+              <div class="upload-image"><img :src="resultImage.url" :alt="`${result.data.request.filename} 이미지`" /></div>
             </div>
             <ul class="upload-checks">
               <li v-for="check in CHECKS" :key="check.id" :class="safe.checks[check.id] ? 'pass' : 'fail'">
