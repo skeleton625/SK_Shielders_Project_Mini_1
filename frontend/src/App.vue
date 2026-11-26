@@ -193,7 +193,7 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
 
       <section v-if="isHome" class="content home-content">
         <div class="hero">
-          <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-dot"></span> WEB SECURITY TRAINING</div>
+          <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-dot"></span> SECURITY TRAINING</div>
             <h1>안전한 실습으로<br />보안 취약점을 배워보세요.</h1>
             <p>VulnQuest는 보안 취약점의 원리와 영향을 직접 확인하고,<br class="desktop-break" /> 안전한 개발 방법을 학습하기 위한 로컬 실습 환경입니다.</p>
             <button class="primary-button" @click="navigate('/lessons/sqli/get')">실습 시작하기 <span>→</span></button>
