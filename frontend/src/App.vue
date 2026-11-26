@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import SqliGet from './views/lessons/sqli/SqliGet.vue'
 import IdorGet from './views/lessons/idor/IdorGet.vue' 
 import ParamTampering from './views/lessons/param_tampering/ParamTampering.vue'
@@ -30,6 +30,16 @@ const releasePath = '/lessons/static-release'
 const BRUTE_FORCE_PATH = '/lessons/brute_force'
 const BRUTE_FORCE_TABS = ['intro', 'cause', 'practice']
 
+const lessonGrid = ref(null)
+const lessonCount = ref(0)
+
+function updateLessonCount() {
+  lessonCount.value =
+    lessonGrid.value?.querySelectorAll('.lesson-card').length ?? 0
+}
+watch(lessonGrid, updateLessonCount, {
+  flush: 'post'
+})
 const path = ref(window.location.pathname)
 const isSqliGet = computed(() => path.value === '/lessons/sqli/get')
 const isIdorGet = computed(() => path.value === '/lessons/idor/get')
@@ -179,8 +189,8 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
           <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="shield"><span>⌑</span><i></i></div><div class="art-chip chip-top">&lt;safe /&gt;</div><div class="art-chip chip-bottom">● isolated lab</div></div>
           <div class="hero-index">01 <span>/ 12</span></div>
         </div>
-        <div class="section-heading"><div><div class="eyebrow muted">LEARNING PATH</div><h2>취약점 둘러보기</h2></div><span class="section-count">현재 12개 실습 제공</span></div>
-        <div class="lesson-grid">
+        <div class="section-heading"><div><div class="eyebrow muted">LEARNING PATH</div><h2>취약점 둘러보기</h2></div><span class="section-count">현재 {{ lessonCount }}개 실습 제공</span></div>
+        <div class="lesson-grid" ref="lessonGrid">
           <button class="lesson-card" @click="navigate('/lessons/sqli/get')">
             <span class="card-icon">⌘</span><span class="card-body"><span class="card-meta"><span class="badge">입력값 처리</span></span><strong>SQL Injection</strong><small>검색 입력값이 SQL 쿼리에 전달되는 과정을 확인하고, 취약점이 데이터 조회에 미치는 영향을 실습합니다.</small><span class="card-path">GET <span>/api/lessons/sqli/get</span></span></span><span class="card-arrow">↗</span>
           </button>

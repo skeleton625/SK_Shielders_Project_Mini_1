@@ -236,14 +236,30 @@ responseBody.value = body
     <section v-else class="idor-practice-layout">
     <article class="panel idor-scenario">
   <div class="panel-title">
-    <span class="panel-icon">✎</span>
+    <span class="panel-icon">
+  <svg
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+    <path d="M14 2v6h6"/>
+    <path d="M8 13h8"/>
+    <path d="M8 17h8"/>
+  </svg>
+</span>
     <div>
       <h2>시나리오</h2>
       <p>사내 포털 vuln-lab.local</p>
     </div>
   </div>
 
-  <div class="idor-scenario-text">
+  <p class="idor-scenario-text">
     <strong>vuln-lab.local</strong>은 직원들이 자신의
     프로필을 조회할 수 있는 사내 포털입니다.
     그러나 개발자가 객체별 접근 권한 검증을
@@ -252,7 +268,7 @@ responseBody.value = body
     안전한 방식과 취약한 방식의 조회 결과를 비교하여
     접근 권한 검증이 정상적으로 이루어지는지
     확인해야 합니다.
-  </div>
+  </p>
 </article>
   <article class="panel objective-panel idor-goal">
     <div class="panel-title">
@@ -306,28 +322,30 @@ responseBody.value = body
   </article>
 
   <article class="panel tip-panel">
-    <div class="tip-heading">
-      <span>✦</span> 학습 힌트
-    </div>
+  <div class="tip-heading">
+    <span>✦</span> 학습 힌트
+  </div>
 
-    <p v-if="hintLevel === 0">
-      사용자 인증과 객체별 접근 권한 검증은
-      서로 다른 보안 절차입니다.
-    </p>
+  <p>실습 실패 횟수: {{ failCount }}회</p>
 
-    <p v-else-if="hintLevel === 1">
-      힌트 1. 인증과 인가의 차이를 생각해 보세요.
-    </p>
+  <p v-if="hintLevel === 0">
+    사용자 인증과 객체별 접근 권한 검증은
+    서로 다른 보안 절차입니다.
+  </p>
 
-    <p v-else-if="hintLevel === 2">
-      힌트 2. 서버에서 객체별 접근 권한을
-      검증하는지 확인해 보세요.
-    </p>
+  <p v-else-if="hintLevel === 1">
+    힌트 1. 인증과 인가의 차이를 생각해 보세요.
+  </p>
 
-    <p v-else>
-      힌트 3. 요청한 객체의 소유자와
-      현재 사용자를 비교하는 것이 중요합니다.
-    </p>
+  <p v-else-if="hintLevel === 2">
+    힌트 2. 서버에서 객체별 접근 권한을
+    검증하는지 확인해 보세요.
+  </p>
+
+  <p v-else>
+    힌트 3. 요청한 객체의 소유자와
+    현재 사용자를 비교하는 것이 중요합니다.
+  </p>
 
     <hr />
 
@@ -435,9 +453,18 @@ responseBody.value = body
 }
 
 .idor-scenario-text {
-  background: #f4f7f6;
-  border-radius: 8px;
-  padding: 18px;
+  .idor-scenario-text {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin-top: 20px;
+  color: #222222;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.8;
+}
   margin-top: 20px;
   color: #607773;
   line-height: 1.9;
@@ -480,5 +507,16 @@ responseBody.value = body
     grid-column: 1;
     grid-row: 4;
   }
+}
+/* 취약점 소개 및 발생 원인 본문 통일 */
+.reading-hero p,
+.reading-card p,
+.cause-row p,
+.cause-item p,
+.defense-callout p {
+  color: #222222;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.8;
 }
 </style>
