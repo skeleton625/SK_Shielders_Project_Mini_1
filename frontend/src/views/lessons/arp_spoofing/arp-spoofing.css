@@ -162,3 +162,38 @@
 .arp-log-line b{color:#33433a}
 .arp-sent-list .arp-log-mark{background:#eef1ef;color:#8a958e}
 .arp-partial{margin-top:12px}
+
+/* 가로챈 원본 요청을 직접 고치는 Intercept 창 */
+.arp-intercept-window{border:1px solid #d9e3dd;border-radius:8px;overflow:hidden;background:#fff}
+.arp-intercept-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 12px;background:#eef3f0;border-bottom:1px solid #d9e3dd;font-size:12.5px;color:#4f5e56}
+.arp-intercept-bar b{color:#33433a}
+.arp-intercept-dot{width:8px;height:8px;border-radius:50%;background:#d0743c;box-shadow:0 0 0 3px #f6e1d3}
+.arp-intercept-route{font:12px 'DM Mono',monospace;color:#6b7a71;overflow-wrap:anywhere}
+.arp-intercept-badge{margin-left:auto;padding:2px 8px;border-radius:999px;background:#fbe9dc;color:#b5562a;font-size:11.5px;font-weight:700}
+.arp-packet.arp-packet-edit{max-height:none;border-radius:0}
+.arp-pkt-blank{height:1.7em}
+.arp-pkt-field{display:flex;align-items:center;gap:0;min-width:0}
+.arp-pkt-key{flex:0 0 auto;color:#9fc3b2}
+.arp-pkt-value{min-width:0;overflow-wrap:anywhere}
+.arp-pkt-input{flex:1;min-width:0;margin:1px 0;padding:1px 6px;border:1px dashed #6f8a7d;border-radius:4px;background:#2c3c35;color:#f3f7f4;font:inherit}
+.arp-pkt-input:focus{outline:none;border-style:solid;border-color:#9fc3b2;background:#33463d}
+.arp-pkt-input.changed{border-style:solid;border-color:#e39a6b;background:#4a3528;color:#ffd9bf}
+.arp-intercept-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 12px;border-top:1px solid #e6ece8;background:#f9fbfa}
+.arp-intercept-foot .arp-forward{margin:0}
+.arp-intercept-foot .arp-actions{margin:0}
+.arp-ghost:disabled{opacity:.5;cursor:default}
+@media(max-width:640px){
+  .arp-intercept-foot .arp-actions{width:100%}
+  .arp-intercept-foot .arp-actions .run-button{flex:1}
+}
+
+/* 가로챈 요청 전체 편집 */
+textarea.arp-packet.arp-packet-edit{display:block;width:100%;box-sizing:border-box;border:0;resize:vertical;outline:none}
+textarea.arp-packet.arp-packet-edit:focus{box-shadow:inset 0 0 0 2px #6f8a7d}
+.arp-packet-error{padding:8px 12px;background:#fdf0ec;border-top:1px solid #f1d3c8;color:#b5462d;font-size:12.5px}
+.arp-packet-changes{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px;background:#fff7f1;border-top:1px solid #f3dfd0;color:#8a5a3c;font-size:12.5px}
+.arp-packet-changes b{padding:1px 8px;border-radius:999px;background:#fbe9dc;color:#b5562a;font-size:11.5px}
+
+/* 전송되는 데이터 가로채기 버튼 */
+.arp-capture-button{min-height:40px}
+.arp-capture-button:disabled{cursor:default}

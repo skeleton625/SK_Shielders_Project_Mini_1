@@ -25,7 +25,10 @@ BASE_MESSAGE = {
         "memo": "11월 외주 대금",
     },
 }
-TAMPERABLE = ("to_account", "amount", "memo")
+# 가로챈 요청에서 공격자가 바꿀 수 있는 값: 본문 필드 전체와 요청 줄·헤더
+TAMPERABLE = ("from_account", "to_account", "amount", "memo")
+TAMPERABLE_HEADERS = ("method", "path", "host", "cookie")
+MAX_HEADER_LENGTH = 200
 
 
 def poisoned_tables(replies, apply_arp_reply):
@@ -60,14 +63,20 @@ def simulate_traffic(tables, message, tamper, forwarding):
     # 1) 피해자는 서버 IP가 LAN 밖이므로, 게이트웨이 IP의 MAC(ARP 캐시)으로 프레임을 보낸다.
     intercepted_req = _next_hop_is_attacker(tables, net.VICTIM, gateway["ip"])
     delivered_fields = dict(message["fields"])
+    delivered_headers = {key: message[key] for key in TAMPERABLE_HEADERS}
     tampered_keys = []
 
     if intercepted_req:
         hops.append({"from": victim["label"], "to": f"공격자 ({attacker['mac']})", "note": "피해자는 게이트웨이로 보낸다고 믿지만, 오염된 ARP 캐시 때문에 프레임이 공격자 MAC으로 전달됩니다.", "intercepted": True})
         if tamper:
+            for key in TAMPERABLE_HEADERS:
+                value = tamper.get(key)
+                if isinstance(value, str) and value.strip() and value.strip() != delivered_headers[key]:
+                    delivered_headers[key] = value.strip()[:MAX_HEADER_LENGTH]
+                    tampered_keys.append(key)
             for key in TAMPERABLE:
                 value = tamper.get(key)
-                if isinstance(value, str) and value.strip() and value != delivered_fields.get(key):
+                if isinstance(value, str) and value.strip() and value.strip() != delivered_fields.get(key):
                     delivered_fields[key] = value.strip()[:MAX_FIELD_LENGTH]
                     tampered_keys.append(key)
         if forwarding:
@@ -83,7 +92,7 @@ def simulate_traffic(tables, message, tamper, forwarding):
     if reached_gateway:
         hops.append({"from": gateway["label"], "to": f"{server['label']} ({server['ip']})", "note": "게이트웨이가 패킷을 LAN 밖의 그룹웨어 서버로 라우팅합니다.", "intercepted": False})
 
-    server_received = {**message, "fields": delivered_fields} if reached_gateway else None
+    server_received = {**message, **delivered_headers, "fields": delivered_fields} if reached_gateway else None
     server_response = None
     response_hops = []
     if reached_gateway:
