@@ -45,7 +45,7 @@ async function readJson(url) {
 
 onMounted(async () => {
   try {
-    const { body } = await readJson(`/api/labs/${props.slug}/state`)
+    const { body } = await readJson(`/api/labs/${props.slug}/state?practice=${encodeURIComponent(props.practice.id)}`)
     if (body?.ok) progress.value = body.data
   } catch {
     // 진행 상태를 못 불러와도 실습은 계속할 수 있습니다.
@@ -152,10 +152,6 @@ const cell = (key, value) => (key === 'price' && typeof value === 'number' ? `${
         <div class="scenario-body">
           <p v-for="(paragraph, i) in practice.scenario.paragraphs" :key="i" v-html="rich(paragraph)"></p>
         </div>
-        <dl v-if="practice.scenario.items" class="scenario-list">
-          <div v-for="item in practice.scenario.items" :key="item.label"><dt>{{ item.label }}</dt><dd>{{ item.text }}</dd></div>
-        </dl>
-        <p v-if="practice.scenario.notice" class="scenario-notice">{{ practice.scenario.notice }}</p>
       </article>
 
       <article class="panel objective-panel">

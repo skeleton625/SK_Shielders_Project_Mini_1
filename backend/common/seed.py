@@ -38,7 +38,7 @@ def initialize_common_tables():
     db.session.commit()
 
 
-# Brute Force 실습(kyg_2)용 테이블. 새 DB 볼륨에서는 db/init/*.sql 이 만들어 주지만,
+# Brute Force / Mass Assignment 실습용 테이블. 새 DB 볼륨에서는 db/init/*.sql 이 만들어 주지만,
 # 이미 mysql_data 볼륨이 있으면 init 스크립트가 다시 실행되지 않으므로 없을 때만 만든다.
 LAB_TABLE_STATEMENTS = [
     """
@@ -81,11 +81,26 @@ LAB_TABLE_STATEMENTS = [
       KEY idx_brute_force_attempts_lookup (session_id, username, attempted_at)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
     """,
+    """
+    CREATE TABLE IF NOT EXISTS mass_assignment_users (
+      id          INT          NOT NULL AUTO_INCREMENT,
+      session_id  VARCHAR(64)  NOT NULL,
+      practice    VARCHAR(20)  NOT NULL,
+      username    VARCHAR(40)  NOT NULL,
+      password    VARCHAR(100) NOT NULL,
+      email       VARCHAR(100) NOT NULL,
+      role        VARCHAR(20)  NOT NULL DEFAULT 'user',
+      is_admin    TINYINT(1)   NOT NULL DEFAULT 0,
+      created_at  TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      PRIMARY KEY (id),
+      UNIQUE KEY uq_mass_assignment_users (session_id, practice, username)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+    """,
 ]
 
 
 def initialize_lab_tables():
-    """Create the raw-SQL lesson tables (lab_progress, brute_force_*) if they are missing."""
+    """Create the raw-SQL lesson tables (lab_progress, brute_force_*, mass_assignment_users) if they are missing."""
     from sqlalchemy import text
 
     for statement in LAB_TABLE_STATEMENTS:
