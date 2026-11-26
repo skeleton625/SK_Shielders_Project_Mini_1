@@ -146,13 +146,14 @@ onMounted(loadInitial)
     </nav>
 
     <section v-if="activeSection === 'intro'" class="reading-section">
-      <article class="panel reading-hero"><div class="reading-kicker">01 · OVERVIEW</div><h2>파라미터 변조(Parameter Tampering)란?</h2><p>파라미터 변조는 클라이언트가 서버로 보내는 값을 사용자가 임의로 바꿔 서버의 처리 결과를 조작하는 공격입니다.<br />여기서 파라미터는 URL 쿼리스트링뿐 아니라 폼 값, JSON 요청 본문, 쿠키, HTTP 헤더처럼 서버로 전달되는 모든 값을 말합니다.</p><p>브라우저 화면은 사용자의 컴퓨터에서 동작하므로 결국 사용자가 통제합니다.<br />화면에서 가격 입력창을 비활성화하거나 숨겨 두어도, 요청이 브라우저를 떠나 서버에 도착하기 전까지 사용자는 그 값을 얼마든지 바꿀 수 있습니다.<br />서버가 이 값을 다시 확인하지 않고 그대로 사용하면 가격, 수량, 권한 같은 중요한 결정이 공격자 손에 넘어갑니다.</p><p>이 실습에서는 도서 주문 요청에 들어 있는 가격 값을 바꿔, 정가보다 적은 금액으로 주문이 완료되는 과정을 확인합니다.</p></article>
+      <article class="panel reading-hero"><div class="reading-kicker">01 · OVERVIEW</div><h2>파라미터 변조(Parameter Tampering)란?</h2><p>파라미터 변조는 <strong>클라이언트가 서버로 보내는 값을 사용자가 임의로 바꿔</strong> 서버의 처리 결과를 조작하는 공격입니다.<br />여기서 파라미터는 URL 쿼리스트링뿐 아니라 폼 값, JSON 요청 본문, 쿠키, HTTP 헤더처럼 <strong>서버로 전달되는 모든 값</strong>을 말합니다.</p><p>브라우저 화면은 사용자의 컴퓨터에서 동작하므로 결국 사용자가 통제합니다.<br />화면에서 가격 입력창을 비활성화하거나 숨겨 두어도, 요청이 브라우저를 떠나 서버에 도착하기 전까지 <strong>사용자는 그 값을 얼마든지 바꿀 수 있습니다</strong>.<br />서버가 이 값을 다시 확인하지 않고 그대로 사용하면 <strong>가격, 수량, 권한 같은 중요한 결정이 공격자 손에 넘어갑니다</strong>.</p><p>이 실습에서는 도서 주문 요청에 들어 있는 가격 값을 바꿔, 정가보다 적은 금액으로 주문이 완료되는 과정을 확인합니다.</p></article>
 
       <article class="panel cause-panel">
-        <div class="cause-row"><span class="cause-number">1</span><div><h3>URL 쿼리스트링</h3><p>주소창에 그대로 보이는 값입니다. 주소를 고치는 것만으로 변조됩니다.</p><code>GET /order?product_id=3&amp;price=10000</code></div></div>
-        <div class="cause-row"><span class="cause-number">2</span><div><h3>폼 값과 hidden 필드</h3><p>전통적인 쇼핑몰은 화면에 보이지 않는 hidden 필드에 가격을 담아 보내기도 했습니다. 화면에 안 보일 뿐, 요청에는 그대로 실립니다.</p><code>&lt;input type="hidden" name="price" value="10000"&gt;</code></div></div>
-        <div class="cause-row"><span class="cause-number">3</span><div><h3>JSON 요청 본문</h3><p>Vue, React 같은 SPA는 주문 정보를 JSON으로 보냅니다. 이 실습이 다루는 형태입니다.</p><code>POST /order  {"product_id": 3, "quantity": 1, "price": 10000}</code></div></div>
-        <div class="cause-row"><span class="cause-number">4</span><div><h3>쿠키와 헤더</h3><p>회원 등급이나 사용자 식별값을 쿠키나 헤더에 담아 서버가 그대로 믿는 경우입니다.</p><code>Cookie: role=user  →  role=admin</code></div></div>
+        <div class="lesson-block-title"><span>TARGET</span><h3>변조 가능한 파라미터 위치</h3></div>
+        <div class="cause-row"><span class="cause-number">1</span><div><h3>URL 쿼리스트링</h3><p>주소창에 그대로 보이는 값입니다. <strong>주소를 고치는 것만으로 변조됩니다</strong>.</p><code>GET /order?product_id=3&amp;price=10000</code></div></div>
+        <div class="cause-row"><span class="cause-number">2</span><div><h3>폼 값과 hidden 필드</h3><p>전통적인 쇼핑몰은 화면에 보이지 않는 hidden 필드에 가격을 담아 보내기도 했습니다. <strong>화면에 안 보일 뿐, 요청에는 그대로 실립니다</strong>.</p><code>&lt;input type="hidden" name="price" value="10000"&gt;</code></div></div>
+        <div class="cause-row"><span class="cause-number">3</span><div><h3>JSON 요청 본문</h3><p>Vue, React 같은 SPA는 주문 정보를 JSON으로 보냅니다. <strong>이 실습이 다루는 형태입니다</strong>.</p><code>POST /order  {"product_id": 3, "quantity": 1, "price": 10000}</code></div></div>
+        <div class="cause-row"><span class="cause-number">4</span><div><h3>쿠키와 헤더</h3><p>회원 등급이나 사용자 식별값을 쿠키나 헤더에 담아 <strong>서버가 그대로 믿는 경우</strong>입니다.</p><code>Cookie: role=user  →  role=admin</code></div></div>
       </article>
 
       <div class="reading-cards">
@@ -162,25 +163,29 @@ onMounted(loadInitial)
     </section>
 
     <section v-else-if="activeSection === 'cause'" class="reading-section">
-      <article class="panel reading-hero"><div class="reading-kicker">02 · ROOT CAUSE</div><h2>서버가 클라이언트가 보낸 값을 검증 없이 믿는 것이 원인입니다.</h2><p>화면에서 값을 수정하지 못하게 막는 것은 사용자 편의를 위한 장치일 뿐 보안 장치가 아닙니다.<br />보안상 중요한 판단은 반드시 서버가, 서버가 가진 데이터로 해야 합니다.</p><p>이 실습의 주문 API는 상품 번호와 수량뿐 아니라 가격까지 요청 본문으로 받습니다.<br />그리고 결제 금액을 계산할 때 DB에 저장된 정가 대신 요청에 담긴 가격을 그대로 사용합니다.</p></article>
-
-      <article class="panel flow-panel">
-        <div class="flow-step"><span>1</span><div><b>화면에서 주문</b><p>사용자가 도서와 수량을 고르고 주문 버튼을 누릅니다. 가격 입력창은 비활성화되어 있어 화면에서는 바꿀 수 없습니다.</p></div><i>↓</i></div>
-        <div class="flow-step"><span>2</span><div><b>브라우저가 요청 생성</b><p>프론트엔드 코드가 화면에 표시된 가격을 요청 본문에 담습니다.</p><code>{"product_id": 3, "quantity": 1, "price": 10000}</code></div><i>↓</i></div>
-        <div class="flow-step"><span>3</span><div><b>전송 도중 변조 (공격 지점)</b><p>요청은 이미 화면을 떠났으므로 화면의 제약이 적용되지 않습니다. 공격자는 프록시 도구로 요청을 가로채 가격을 바꿉니다.</p><code>{"product_id": 3, "quantity": 1, "price": 1}</code></div><i>↓</i></div>
-        <div class="flow-step"><span>4</span><div><b>서버가 그대로 사용</b><p>서버는 받은 price로 결제 금액을 계산하고 주문을 완료합니다. 10,000원짜리 책이 1원에 팔립니다.</p></div></div>
-      </article>
+      <article class="panel reading-hero"><div class="reading-kicker">02 · ROOT CAUSE</div><h2>서버가 클라이언트가 보낸 값을 검증 없이 믿는 것이 원인입니다.</h2><p>화면에서 값을 수정하지 못하게 막는 것은 <strong>사용자 편의를 위한 장치일 뿐 보안 장치가 아닙니다</strong>.<br />보안상 중요한 판단은 <strong>반드시 서버가, 서버가 가진 데이터로</strong> 해야 합니다.</p><p>이 실습의 주문 API는 상품 번호와 수량뿐 아니라 가격까지 요청 본문으로 받습니다.<br />그리고 결제 금액을 계산할 때 <strong>DB에 저장된 정가 대신 요청에 담긴 가격을 그대로 사용합니다</strong>.</p></article>
 
       <article class="panel cause-panel">
-        <div class="cause-row"><span class="cause-number">A</span><div><h3>서버가 정할 값을 클라이언트에게서 받음</h3><p>가격, 할인율, 권한처럼 서버가 이미 알고 있거나 서버가 결정해야 하는 값을 요청 파라미터로 받습니다. 받은 값을 그대로 계산에 쓰면 클라이언트가 결과를 정하게 됩니다.</p><code>total = payload["price"] * quantity</code></div></div>
-        <div class="cause-row"><span class="cause-number">B</span><div><h3>클라이언트 측 제어를 보안 장치로 착각</h3><p>disabled 입력창, hidden 필드, 자바스크립트 입력 검증, 버튼 숨기기는 모두 사용자 브라우저에서 동작합니다. 사용자가 끄거나 우회할 수 있으므로 서버 검증을 대신할 수 없습니다.</p></div></div>
+        <div class="lesson-block-title"><span>CAUSE</span><h3>주요 발생 원인</h3></div>
+        <div class="cause-row"><span class="cause-number">A</span><div><h3>서버가 정할 값을 클라이언트에게서 받음</h3><p>가격, 할인율, 권한처럼 서버가 이미 알고 있거나 서버가 결정해야 하는 값을 요청 파라미터로 받습니다. 받은 값을 그대로 계산에 쓰면 <strong>클라이언트가 결과를 정하게 됩니다</strong>.</p><code>total = payload["price"] * quantity</code></div></div>
+        <div class="cause-row"><span class="cause-number">B</span><div><h3>클라이언트 측 제어를 보안 장치로 착각</h3><p>disabled 입력창, hidden 필드, 자바스크립트 입력 검증, 버튼 숨기기는 모두 사용자 브라우저에서 동작합니다. 사용자가 끄거나 우회할 수 있으므로 <strong>서버 검증을 대신할 수 없습니다</strong>.</p></div></div>
         <div class="cause-row"><span class="cause-number">C</span><div><h3>서버 측 검증 누락</h3><p>수량이 허용 범위인지, 음수는 아닌지, 요청한 사용자가 해당 주문이나 쿠폰을 쓸 권한이 있는지를 서버에서 확인하지 않으면 다른 값으로도 같은 문제가 생깁니다.</p></div></div>
+      </article>
+
+      <article class="panel flow-panel">
+        <div class="lesson-block-title"><span>ATTACK</span><h3>공격 방법 (가격 변조)</h3></div>
+        <div class="flow-step"><span>1</span><div><b>화면에서 주문</b><p>사용자가 도서와 수량을 고르고 주문 버튼을 누릅니다. 가격 입력창은 비활성화되어 있어 화면에서는 바꿀 수 없습니다.</p></div><i>↓</i></div>
+        <div class="flow-step"><span>2</span><div><b>브라우저가 요청 생성</b><p>프론트엔드 코드가 화면에 표시된 가격을 요청 본문에 담습니다.</p><code>{"product_id": 3, "quantity": 1, "price": 10000}</code></div><i>↓</i></div>
+        <div class="flow-step"><span>3</span><div><b>전송 도중 변조 (공격 지점)</b><p>요청은 이미 화면을 떠났으므로 <strong>화면의 제약이 적용되지 않습니다</strong>. 공격자는 프록시 도구로 요청을 가로채 가격을 바꿉니다.</p><code>{"product_id": 3, "quantity": 1, "price": 1}</code></div><i>↓</i></div>
+        <div class="flow-step"><span>4</span><div><b>서버가 그대로 사용</b><p>서버는 받은 price로 결제 금액을 계산하고 주문을 완료합니다. <strong>10,000원짜리 책이 1원에 팔립니다</strong>.</p></div></div>
       </article>
 
     </section>
 
     <div v-else class="lab-grid">
       <div class="lab-main">
+        <article class="panel objective-panel scenario-panel"><div class="panel-title"><span class="panel-icon target-icon">▤</span><div><h2>시나리오</h2><p>온라인 서점에서 도서를 주문하려 합니다. 주문 화면의 가격 칸은 잠겨 있어 바꿀 수 없습니다.</p></div></div><p class="scenario-text">주문하기를 누르면 브라우저가 도서 번호·수량과 함께 화면에 보이는 가격까지 서버로 보낸다는 사실을 알게 되었습니다.<br />화면은 막혀 있어도, 프록시 도구로 브라우저를 떠난 요청을 붙잡으면 요청 본문의 값을 직접 고칠 수 있습니다.<br />서버가 요청에 담긴 가격을 그대로 믿는다면, 정가보다 훨씬 싼 금액으로 결제가 끝나게 됩니다.</p></article>
+
         <article class="panel objective-panel"><div class="panel-title"><span class="panel-icon target-icon">◎</span><div><h2>실습 목표</h2><p>화면에서는 바꿀 수 없는 가격을, 서버로 가는 요청을 가로채 바꿔 보세요.</p></div></div><div class="objective-steps"><div><span>01</span><p>가로채기 없이 주문해 정상 결제 금액을 확인합니다.</p></div><div><span>02</span><p>요청 가로채기를 켜고 주문해 요청 원문을 붙잡습니다.</p></div><div><span>03</span><p>결제 금액을 정하는 값을 고쳐 Forward 합니다.</p></div></div></article>
 
         <article class="panel exercise-panel">

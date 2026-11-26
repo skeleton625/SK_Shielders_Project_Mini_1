@@ -3,7 +3,7 @@ services:
     build:
       context: ./frontend
     ports:
-      - "8080:5173"
+      - "127.0.0.1:8080:5173"
     volumes:
       - ./frontend:/app
       - frontend_module:/app/node_modules
@@ -19,6 +19,22 @@ services:
     networks:
       - app_network
 
+  # lcw: Initialize only the fictional document fixtures in two named volumes.
+  document_seed:
+    image: python:3.12-slim
+    command: ["python", "-B", "/seed/seed.py"]
+    restart: "no"
+    network_mode: none
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - ./document_lab:/seed:ro
+      - document_public:/volumes/public
+      - document_archive:/volumes/archive
+
   backend:
     build:
       context: ./backend
@@ -26,12 +42,17 @@ services:
 #      - "5000:5000"
     volumes:
       - ./backend:/app
+      # lcw: Both teaching stores are readable, but cannot be written by Flask.
+      - document_public:/var/lib/vulnlab/documents/public:ro
+      - document_archive:/var/lib/vulnlab/documents/archive:ro
     env_file:
       - .env
     environment:
       MYSQL_HOST: db
       MALICIOUS_UPLOAD_EXECUTOR_URL: http://executor:8081/run
     depends_on:
+      document_seed:
+        condition: service_completed_successfully
       db:
         condition: service_healthy
       executor:
@@ -116,3 +137,5 @@ networks:
 volumes:
   mysql_data:
   frontend_module:
+  document_public:
+  document_archive:

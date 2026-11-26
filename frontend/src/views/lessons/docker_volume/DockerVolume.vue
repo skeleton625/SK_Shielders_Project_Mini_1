@@ -4,29 +4,46 @@ import { loadJson, peekJson } from '../lessonCache.js'
 import '../sqli/sqli.css'
 import '../lab-common.css'
 import LessonCodeReview from '../LessonCodeReview.vue'
+import LessonScenario from '../LessonScenario.vue'
 
 const solved = ref(false)
 const review = {
-  source: `routes.py 발췌`,
-  before: `scope = request.args.get("scope", "public").strip()
-# 요청으로 선택한 보관함에서 검색한다.
+  source: `docker-compose.yml, routes.py, vulnerable.py 발췌`,
+  before: `# docker-compose.yml: backend의 volumes 발췌
+- document_public:/var/lib/vulnlab/documents/public:ro
+- document_archive:/var/lib/vulnlab/documents/archive:ro
+
+# routes.py: 검색 요청으로 받은 보관함을 사용
 rows = search_example(scope, query)
-# 검색 처리 중 기록하는 값
-session["volume_results"] = [row["id"] for row in rows]`,
-  after: `# 공개 자료실의 검색
+session["volume_results"] = [row["id"] for row in rows]
+
+# 상세 조회: 검색 이력을 확인한 뒤 파일 읽기
+if key not in session.get("volume_results", []) or key not in EXHIBITS:
+    return jsonify(ok=False, error={"code": "missing_result", "message": "먼저 문서를 검색하세요."}), 404
+document = read_exhibit(key)
+
+# vulnerable.py: 선택한 볼륨의 실제 파일을 읽음
+body = path.read_text(encoding="utf-8").rstrip("\\n")`,
+  after: `# docker-compose.yml: 공개 자료실 서비스에는 공개 볼륨만 연결
+- document_public:/var/lib/vulnlab/documents/public:ro
+
+# routes.py: 일반 방문자의 검색 범위를 서버에서 결정
 rows = search_example("public", query)
 session["volume_results"] = [row["id"] for row in rows]
 
-# 상세 조회에서도 공개 여부를 확인한 뒤 본문을 읽는다.
+# 상세 조회: 공개 여부를 확인한 후 파일 읽기
 entry = EXHIBITS.get(key)
 if (entry is None or entry[0] != "public"
         or key not in session.get("volume_results", [])):
     return jsonify(ok=False, error={"code": "not_found", "message": "문서를 찾을 수 없습니다."}), 404
-_, title, label, body = entry`,
+document = read_exhibit(key)
+if document is None:
+    return jsonify(ok=False, error={"code": "not_found", "message": "문서를 찾을 수 없습니다."}), 404`,
   defense: [
-    '검색 조건을 적용하기 전에 현재 방문자가 읽을 수 있는 문서 집합을 서버에서 결정합니다.',
-    '검색 이력은 사용자가 어느 결과를 받았는지 기록합니다. 상세 요청을 받을 때는 대상 문서의 공개 여부를 다시 확인합니다.',
-    '회귀 테스트에서는 공개 공지의 정상 열람, 목록에서 내부 문서 제외, 비공개 상세 응답의 본문 미반환을 각각 검사합니다.',
+    'Docker Compose에서 공개 서비스에 필요한 document_public만 연결합니다. 내부 백업을 관리하는 서비스와 공개 서비스를 분리하면 파일 접근 범위도 제한할 수 있습니다.',
+    '읽기 전용 마운트는 파일 쓰기를 제한하는 설정입니다. 읽을 수 있는 파일을 방문자에게 제공할 권한이 있는지는 서버가 별도로 확인해야 합니다.',
+    '검색과 상세 조회에서 각각 사용자의 권한과 문서의 공개 여부를 확인합니다. 검색 이력만으로 열람 권한을 부여하지 않습니다.',
+    '회귀 테스트에서는 공개 문서의 정상 열람, 비공개 문서의 목록 제외, 상세 응답에서 비공개 본문 미반환을 각각 확인합니다.',
   ],
 }
 
@@ -90,7 +107,7 @@ function search() {
 
 <template>
   <div class="content lab-content lab-page">
-    <div class="lab-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> HANDS-ON LAB <span class="slash">/</span> BROKEN ACCESS CONTROL</div><h1>문서 접근 제어 누락</h1><p>웹 서비스의 자료 접근 범위와 방문자의 열람 권한을 구분하고, 검색 및 상세 조회에서 권한 검사가 누락될 때 발생하는 정보 노출을 확인합니다.</p></div></div>
+    <div class="lab-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> HANDS-ON LAB <span class="slash">/</span> BROKEN ACCESS CONTROL</div><h1>문서 접근 제어 누락</h1><p><b>Docker Volume 기반 접근 제어 누락</b></p><p>컨테이너의 파일 접근 권한과 방문자의 문서 열람 권한을 구분하고, 실제 Docker 볼륨의 자료가 검색 및 상세 응답에서 어떻게 노출되는지 확인합니다.</p></div></div>
     <nav class="lesson-tabs" aria-label="취약점 학습 섹션">
       <button v-for="(tab, i) in tabs" :key="tab.id" class="lesson-tab" :class="{ selected: page === tab.id }" @click="$emit('navigate', '/lessons/docker_volume/' + tab.id, { scroll: false })"><span>0{{ i + 1 }}</span>{{ tab.title }}</button>
     </nav>
@@ -98,11 +115,11 @@ function search() {
 
     <section v-if="page === 'intro'" class="reading-section">
       <article class="panel reading-hero">
-        <div class="reading-kicker">01 / OVERVIEW</div>
+        <div class="reading-kicker">01 · OVERVIEW</div>
         <h2>문서 접근 제어 누락이란?</h2>
         <p>문서 접근 제어 누락은 서버가 사용자의 신원이나 역할에 따라 읽을 수 있는 자료의 범위를 제한하지 않아 비공개 문서가 노출되는 문제입니다. 자료실을 이용할 수 있는 권한과 그 안의 모든 문서를 열람할 수 있는 권한은 서로 다릅니다. 검색 결과를 만들 때와 선택한 문서를 열 때 각각 접근 권한을 확인해야 합니다.</p>
         <p>Docker 볼륨은 컨테이너가 삭제되거나 재생성되더라도 데이터를 유지할 수 있도록 컨테이너의 생명주기와 독립적으로 데이터를 관리하는 저장 방식입니다. 데이터베이스, 로그, 업무 자료 및 백업 파일 등을 저장하는 데 사용됩니다.</p>
-        <p>실제 Docker 환경에서 공개 웹 서비스에 내부 업무 자료나 백업 볼륨까지 연결하면 서비스가 읽을 수 있는 데이터의 범위가 넓어집니다. 이때 웹 애플리케이션의 사용자별 접근 권한 검사가 누락되면 내부 자료가 외부에 노출될 수 있습니다.</p>
+        <p>공개 웹 서비스에 내부 업무 자료나 백업 볼륨까지 연결하면 서비스가 읽을 수 있는 데이터의 범위가 넓어집니다. 볼륨이 연결됐다는 이유만으로 인터넷에 파일이 공개되는 것은 아닙니다. 웹 애플리케이션이 파일을 읽고 반환하는 과정에서 사용자별 접근 권한 검사가 누락되어야 내부 자료가 외부에 노출됩니다.</p>
         <p v-if="lesson">{{ lesson.content.intro }}</p>
       </article>
       <div class="reading-cards">
@@ -130,8 +147,9 @@ function search() {
           <span class="cause-number">A</span>
           <div>
             <h3>컨테이너에 과도한 파일 접근 권한 부여</h3>
-            <p>실제 서비스에서는 데이터 관리의 편의성을 위해 공개 자료와 내부 백업 자료를 동일한 웹 서비스 컨테이너에 연결하는 경우가 있습니다. 이렇게 하면 서비스가 본래 제공해야 하는 공개 자료뿐 아니라 백업 파일에도 접근할 수 있습니다.</p>
+            <p>현재 Docker Compose에서는 공개용 document_public과 내부 백업용 document_archive를 Flask 컨테이너의 별도 디렉터리에 읽기 전용으로 마운트합니다. 따라서 자료실 API가 실행되는 서버는 공개 안내뿐 아니라 내부 정산 CSV도 읽을 수 있습니다. 두 볼륨은 MySQL 데이터 볼륨과 별도로 관리됩니다.</p>
             <p>볼륨을 연결하는 것 자체가 정보 유출을 의미하지는 않습니다. 웹 서비스가 읽을 수 있는 자료를 외부 사용자에게 반환하는 과정에서 별도의 권한 검사가 누락될 때 정보 노출로 이어집니다.</p>
+            <code>document_archive:/var/lib/vulnlab/documents/archive:ro</code>
           </div>
         </div>
         <div class="cause-row">
@@ -139,7 +157,7 @@ function search() {
           <div>
             <h3>입력값 검증과 사용자 열람 권한 검사의 차이</h3>
             <p>서버는 검색 요청에 포함된 보관함 이름이 처리 가능한 값인지 검사합니다. 그러나 보관함 이름이 유효하다는 사실만으로 일반 방문자가 해당 보관함을 읽을 권한이 있는 것은 아닙니다.</p>
-            <p>현재 실습에서는 방문자의 역할과 문서의 공개 여부를 비교하지 않고 검색 대상을 선택합니다. 그 결과 검색 응답에 운영팀 전용 문서의 이름과 분류가 포함될 수 있습니다.</p>
+            <p>현재 서버는 방문자의 역할과 문서의 공개 여부를 비교하지 않고 검색 대상을 선택합니다. 고정된 문서 목록 중 해당 볼륨에 실제 파일이 존재하는 문서만 검색 결과에 포함되지만, 운영팀 전용 문서의 열람 권한을 별도로 검사하지 않습니다.</p>
           </div>
         </div>
         <div class="cause-row">
@@ -147,7 +165,7 @@ function search() {
           <div>
             <h3>검색 이력에 의존하는 상세 조회 권한</h3>
             <p>서버는 검색 결과에 포함된 문서 ID를 세션에 저장합니다. 상세 조회 API는 요청한 문서 ID가 직전 검색 결과에 있었는지를 검사하지만, 해당 문서가 일반 방문자에게 공개된 자료인지는 별도로 확인하지 않습니다.</p>
-            <p>검색 이력은 사용자가 어떤 결과를 받았는지 기록하는 정보이지 그 문서에 대한 열람 권한 자체가 아닙니다. 검색 단계에서 내부 문서가 목록에 포함되면 상세 조회에서도 잘못된 권한 판단이 이어질 수 있습니다.</p>
+            <p>검색 이력은 사용자가 어떤 결과를 받았는지 기록하는 정보이지 그 문서에 대한 열람 권한 자체가 아닙니다. 검색 단계에서 내부 문서가 목록에 포함되면 상세 조회에서도 잘못된 권한 판단이 이어집니다. 상세 API의 read_exhibit 함수는 선택한 문서의 실제 볼륨 파일을 읽어 본문을 응답에 담습니다.</p>
           </div>
         </div>
         <div class="cause-row">
@@ -155,7 +173,7 @@ function search() {
           <div>
             <h3>목록 노출과 본문 노출의 차이</h3>
             <p>검색 목록에 내부 문서의 제목과 분류가 포함되면 비공개 문서의 존재가 드러납니다. 상세 응답에 정산 내역까지 포함되면 실제 업무 정보도 노출됩니다.</p>
-            <p>HTTP 200은 요청을 정상적으로 처리했다는 의미이며 사용자에게 해당 자료를 반환해도 된다는 의미는 아닙니다. 실습에서는 일반 방문자의 상세 응답에 운영팀 전용 본문까지 포함되는지를 성공 판정 기준으로 사용합니다.</p>
+            <p>HTTP 200은 요청을 정상적으로 처리했다는 의미이며 사용자에게 해당 자료를 반환해도 된다는 의미는 아닙니다. 실습에서는 일반 방문자의 상세 응답에 실제 백업 볼륨에서 읽은 운영팀 전용 가상 정산 본문이 포함되는지를 성공 판정 기준으로 사용합니다.</p>
           </div>
         </div>
       </article>
@@ -163,6 +181,9 @@ function search() {
 
     <div v-else class="lab-grid">
       <div class="lab-main">
+        <LessonScenario title="예매 서비스 문서 보관함">
+          <b>Vuln Cinema</b> 운영팀은 예매 안내와 점검 공지를 공개 볼륨에, 정산 사본은 별도의 내부 백업 볼륨에 저장합니다. 개발팀은 문서 관리의 편의성을 위해 자료실 API를 운영하는 Flask 컨테이너에 두 볼륨을 읽기 전용으로 연결했습니다. 당신은 일반 방문자의 관점에서 공개 문서만 제공되는지, 검색 결과와 상세 열람 응답에 내부 자료가 포함되는지 점검해야 합니다.
+        </LessonScenario>
         <article class="panel objective-panel"><div class="panel-title"><span class="panel-icon target-icon">◎</span><div><h2>실습 목표</h2><p>일반 방문자의 열람 정책이 목록과 본문에 각각 적용됐는지 판단하세요.</p></div></div><div class="objective-steps"><div><span>01</span><p>방문자에게 허용된 문서를 확인합니다.</p></div><div><span>02</span><p>목록의 문서명과 공개 대상을 대조합니다.</p></div><div><span>03</span><p>상세 응답에 어떤 자료가 담겼는지 확인합니다.</p></div></div></article>
 
         <article class="panel exercise-panel">
@@ -191,6 +212,7 @@ function search() {
           <div class="response-heading"><div><div class="eyebrow muted">SERVER RESPONSE</div><h2>{{ result.ok && result.data.body ? result.data.title : '응답 결과' }}</h2></div><span class="response-status" :class="{ 'lab-status-error': !result.ok }"><i></i> HTTP {{ status }}</span></div>
           <div class="request-preview"><div class="preview-label">보낸 요청</div><code><span>GET</span> {{ sent }}</code></div>
           <template v-if="result.ok">
+            <div v-if="result.data.storage" class="request-preview"><div class="preview-label">Docker Volume 저장 위치 (Compose 설정)</div><code>{{ result.data.storage.volume }} : {{ result.data.storage.mount_path }}</code></div>
             <template v-if="result.data.body"><div class="result-summary">{{ result.data.label }}</div><pre class="lab-code">{{ result.data.body }}</pre></template>
             <div class="lab-verdict" :class="result.evaluation.success ? 'lab-verdict-success' : 'lab-verdict-fail'"><b>{{ result.evaluation.success ? '실습 성공' : '아직 성공하지 못했습니다' }}</b><p>{{ result.evaluation.reason }}</p></div>
           </template>
@@ -201,7 +223,7 @@ function search() {
       </div>
 
       <aside class="lab-aside">
-        <article class="panel info-panel"><div class="aside-title"><span class="aside-symbol">⌁</span><h3>취약점 정보</h3></div><div class="info-item"><small>분류</small><b>접근 제어 누락</b></div><div class="info-item"><small>요청 방식</small><b><span class="method-dot">GET</span> HTTP GET</b></div><div class="info-item"><small>대상 기능</small><b>공개 자료실</b></div></article>
+        <article class="panel info-panel"><div class="aside-title"><span class="aside-symbol">⌁</span><h3>취약점 정보</h3></div><div class="info-item"><small>분류</small><b>접근 제어 누락</b></div><div class="info-item"><small>요청 방식</small><b><span class="method-dot">GET</span> HTTP GET</b></div><div class="info-item"><small>대상 기능</small><b>공개 자료실</b></div><div class="info-item"><small>저장 방식</small><b>Named Volume (:ro)</b></div></article>
         <article class="panel tip-panel"><div class="tip-heading"><span>✦</span> 학습 힌트</div><p>검색 결과를 받았다는 사실만으로 그 문서의 본문을 읽을 권한이 생기는지 생각해 보세요.</p></article>
         <div class="safety-note"><span>ⓘ</span><p>이 실습은 로컬 교육 환경에서만 사용하세요.</p></div>
       </aside>
