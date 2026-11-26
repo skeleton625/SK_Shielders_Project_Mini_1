@@ -239,46 +239,51 @@ onUnmounted(() => window.removeEventListener('message', onFrameMessage))
     </nav>
 
     <section v-if="activeSection === 'intro'" class="reading-section">
-      <article class="panel reading-hero"><div class="reading-kicker">01 · OVERVIEW</div><h2>반사형 XSS(Reflected XSS)란?</h2><p>반사형 XSS는 요청에 담긴 입력값이 같은 응답에 그대로 되돌아와(반사되어), 브라우저가 그 입력을 글자가 아닌 코드로 실행하는 취약점입니다.<br />입력이 서버에 저장되지 않고 한 번의 요청과 응답 안에서 일어나기 때문에 비지속형(Non-persistent) XSS라고도 부르며, 실제로 가장 흔하게 발견되는 XSS 유형입니다.</p><p>브라우저는 서버가 보낸 HTML 안에서 어디까지가 사이트의 글자이고 어디부터가 코드인지를 &lt; &gt; 같은 기호로 구분합니다.<br />서버가 사용자 입력을 그대로 끼워 넣으면, 입력에 섞인 태그와 스크립트가 사이트가 만든 코드와 구분되지 않습니다.<br />그래서 브라우저는 공격자가 넣은 코드를 정상 사이트의 코드로 믿고, 그 사이트의 권한으로 실행합니다.</p><p>이 실습에서는 도서 검색어를 결과 메시지에 그대로 출력하는 검색 기능을 이용해, 입력한 문자열이 코드로 실행되는 과정을 확인합니다.<br />실습 결과는 앱과 격리된 프레임 안에서만 렌더링되므로 입력한 코드가 실습 화면 밖에 영향을 주지 않습니다. 실습 환경 밖에서는 사용하지 마세요.</p></article>
+      <article class="panel reading-hero"><div class="reading-kicker">01 · OVERVIEW</div><h2>반사형 XSS(Reflected XSS)란?</h2><p>반사형 XSS는 요청에 담긴 입력값이 같은 응답에 그대로 되돌아와(반사되어), <strong>브라우저가 그 입력을 글자가 아닌 코드로 실행하는 취약점</strong>입니다.<br />입력이 서버에 저장되지 않고 한 번의 요청과 응답 안에서 일어나기 때문에 비지속형(Non-persistent) XSS라고도 부르며, 실제로 <strong>가장 흔하게 발견되는 XSS 유형</strong>입니다.</p><p>브라우저는 서버가 보낸 HTML 안에서 어디까지가 사이트의 글자이고 어디부터가 코드인지를 &lt; &gt; 같은 기호로 구분합니다.<br />서버가 사용자 입력을 그대로 끼워 넣으면, 입력에 섞인 태그와 스크립트가 <strong>사이트가 만든 코드와 구분되지 않습니다</strong>.<br />그래서 브라우저는 공격자가 넣은 코드를 정상 사이트의 코드로 믿고, <strong>그 사이트의 권한으로 실행합니다</strong>.</p><p>이 실습에서는 도서 검색어를 결과 메시지에 그대로 출력하는 검색 기능을 이용해, 입력한 문자열이 코드로 실행되는 과정을 확인합니다.<br />실습 결과는 앱과 격리된 프레임 안에서만 렌더링되므로 입력한 코드가 실습 화면 밖에 영향을 주지 않습니다. 실습 환경 밖에서는 사용하지 마세요.</p></article>
 
       <article class="panel cause-panel">
-        <div class="cause-row"><span class="cause-number">1</span><div><h3>입력이 반사되는 곳 찾기</h3><p>공격자는 검색창, 오류 메시지, 로그인 후 이동 주소처럼 입력값이 화면에 다시 출력되는 곳을 찾습니다.<br />글자나 간단한 태그를 넣어 보고, 응답에 변형 없이 나오는지 확인합니다.</p><code>/search?q=&lt;b&gt;test&lt;/b&gt;  →  응답: &lt;p&gt;&lt;b&gt;test&lt;/b&gt; 검색 결과 0건&lt;/p&gt;</code></div></div>
-        <div class="cause-row"><span class="cause-number">2</span><div><h3>악성 링크 만들기</h3><p>코드가 실행되는 입력을 찾으면, 그 입력을 URL 파라미터에 넣은 링크를 만듭니다.<br />예를 들어 피해자의 쿠키를 공격자 서버로 보내는 코드를 넣습니다. 링크의 도메인은 진짜 사이트 주소입니다.</p><code>https://shop.example/search?q=&lt;img src=x onerror="(쿠키를 공격자 서버로 보내는 코드)"&gt;</code></div></div>
+        <div class="lesson-block-title"><span>PROCESS</span><h3>공격 진행 과정</h3></div>
+        <div class="cause-row"><span class="cause-number">1</span><div><h3>입력이 반사되는 곳 찾기</h3><p>공격자는 검색창, 오류 메시지, 로그인 후 이동 주소처럼 입력값이 화면에 다시 출력되는 곳을 찾습니다.<br />글자나 간단한 태그를 넣어 보고, <strong>응답에 변형 없이 나오는지</strong> 확인합니다.</p><code>/search?q=&lt;b&gt;test&lt;/b&gt;  →  응답: &lt;p&gt;&lt;b&gt;test&lt;/b&gt; 검색 결과 0건&lt;/p&gt;</code></div></div>
+        <div class="cause-row"><span class="cause-number">2</span><div><h3>악성 링크 만들기</h3><p>코드가 실행되는 입력을 찾으면, 그 입력을 URL 파라미터에 넣은 링크를 만듭니다.<br />예를 들어 피해자의 쿠키를 공격자 서버로 보내는 코드를 넣습니다. <strong>링크의 도메인은 진짜 사이트 주소입니다</strong>.</p><code>https://shop.example/search?q=&lt;img src=x onerror="(쿠키를 공격자 서버로 보내는 코드)"&gt;</code></div></div>
         <div class="cause-row"><span class="cause-number">3</span><div><h3>피해자에게 전달하기</h3><p>메일, 메신저, 게시판, SNS로 링크를 보내 피해자가 누르게 만듭니다.<br />긴 코드가 보이지 않도록 단축 URL로 감싸거나 URL 인코딩으로 알아보기 어렵게 만들기도 합니다.</p><code>"주문하신 책 검색 결과입니다 👉 https://bit.ly/…"</code></div></div>
-        <div class="cause-row"><span class="cause-number">4</span><div><h3>피해자 브라우저에서 실행</h3><p>피해자가 링크를 누르면 서버가 검색어를 그대로 반사하고, 피해자 브라우저는 그 코드를 진짜 사이트의 코드로 실행합니다.<br />화면은 평범한 검색 결과처럼 보이지만, 그 사이 피해자의 쿠키가 공격자 서버로 전송됩니다.</p><code>공격자 서버 로그: GET /?c=session=8f3a…  (피해자의 세션)</code></div></div>
+        <div class="cause-row"><span class="cause-number">4</span><div><h3>피해자 브라우저에서 실행</h3><p>피해자가 링크를 누르면 서버가 검색어를 그대로 반사하고, 피해자 브라우저는 그 코드를 진짜 사이트의 코드로 실행합니다.<br />화면은 평범한 검색 결과처럼 보이지만, <strong>그 사이 피해자의 쿠키가 공격자 서버로 전송됩니다</strong>.</p><code>공격자 서버 로그: GET /?c=session=8f3a…  (피해자의 세션)</code></div></div>
       </article>
 
       <div class="reading-cards"><article class="panel reading-card"><span class="reading-card-icon">⚠</span><h3>어떤 피해가 생기나요?</h3><p><b>세션 탈취:</b> 쿠키에 HttpOnly가 없으면 document.cookie를 공격자 서버로 보내 계정을 가로챕니다.<br /><b>사용자 몰래 요청:</b> 피해자 권한으로 비밀번호 변경, 글 작성, 송금 같은 요청을 보냅니다.<br /><b>피싱:</b> 진짜 도메인 위에 가짜 로그인 폼을 띄웁니다. 주소창이 정상이라 알아채기 어렵습니다.<br /><b>기타:</b> 키 입력 가로채기, 화면 변조, 악성 사이트로 이동시키기.</p></article><article class="panel reading-card"><span class="reading-card-icon">⌕</span><h3>실제 사례</h3><p><b>Apache 재단 (2010):</b> 이슈 트래커에 "오류가 나요"라는 글과 단축 URL을 올려, 세션 쿠키를 노리는 XSS 링크를 관리자들이 누르게 했습니다. 비밀번호 재사용까지 겹쳐 서버 root 권한이 침해되었습니다.<br /><b>eBay (2016):</b> 로그인 페이지의 URL 파라미터가 그대로 출력되어, 진짜 ebay.com 주소에서 가짜 로그인 창을 띄울 수 있었습니다.<br /><b>Fortnite (2019):</b> 방치된 옛 서브도메인의 XSS와 로그인 리다이렉트 허점을 엮어, 링크 클릭만으로 계정 토큰을 탈취할 수 있었습니다.</p></article></div>
     </section>
 
     <section v-else-if="activeSection === 'cause'" class="reading-section">
-      <article class="panel reading-hero"><div class="reading-kicker">02 · ROOT CAUSE</div><h2>사용자 입력을 이스케이프하지 않고 HTML에 출력하는 것이 원인입니다.</h2><p>이 실습의 검색 API는 URL의 q 값을 결과 메시지 HTML에 문자열로 이어 붙입니다.<br />입력에 &lt; 와 &gt; 가 들어 있으면 브라우저는 이를 글자가 아니라 태그로 해석하고, 태그 안의 이벤트 속성이나 스크립트를 실행합니다.</p><p>문제는 입력을 받는 순간이 아니라 출력하는 순간에 생깁니다.<br />같은 문자열이라도 글자로 출력하면 안전하고, HTML 코드의 일부로 출력하면 위험합니다.</p></article>
-
-      <article class="panel flow-panel">
-        <div class="flow-step"><span>1</span><div><b>공격 링크 열기</b><p>피해자가 공격 링크를 열면, 링크에 담긴 검색어가 URL의 q 파라미터로 서버에 전송됩니다.</p><code>GET /api/lessons/xss/search?q=&lt;img src=x onerror=alert(1)&gt;</code></div><i>↓</i></div>
-        <div class="flow-step"><span>2</span><div><b>서버가 문자열을 이어 붙임</b><p>서버는 검색어를 이스케이프하지 않고 HTML 문자열에 그대로 넣습니다.</p><code>f'&lt;p&gt;{query} 검색 결과 0건&lt;/p&gt;'</code></div><i>↓</i></div>
-        <div class="flow-step"><span>3</span><div><b>응답에 코드가 섞임</b><p>응답 HTML 안에서 사이트가 만든 태그와 사용자가 넣은 태그가 구분되지 않습니다.</p><code>&lt;p&gt;&lt;img src=x onerror=alert(1)&gt; 검색 결과 0건&lt;/p&gt;</code></div><i>↓</i></div>
-        <div class="flow-step"><span>4</span><div><b>브라우저가 실행</b><p>브라우저는 이미지 x를 불러오다 실패하고, onerror 속성에 적힌 alert(1)을 실행합니다.</p></div></div>
-      </article>
+      <article class="panel reading-hero"><div class="reading-kicker">02 · ROOT CAUSE</div><h2>사용자 입력을 이스케이프하지 않고 HTML에 출력하는 것이 원인입니다.</h2><p>이 실습의 검색 API는 URL의 q 값을 결과 메시지 HTML에 문자열로 이어 붙입니다.<br />입력에 &lt; 와 &gt; 가 들어 있으면 브라우저는 이를 글자가 아니라 태그로 해석하고, 태그 안의 이벤트 속성이나 스크립트를 실행합니다.</p><p>문제는 입력을 받는 순간이 아니라 <strong>출력하는 순간에 생깁니다</strong>.<br />같은 문자열이라도 <strong>글자로 출력하면 안전하고, HTML 코드의 일부로 출력하면 위험합니다</strong>.</p></article>
 
       <article class="panel cause-panel">
-        <div class="cause-row"><span class="cause-number">A</span><div><h3>이스케이프 없는 출력</h3><p>검색어가 HTML 문법과 구분되지 않은 채 응답에 들어갑니다.<br />문자열을 직접 이어 붙이거나, 템플릿의 자동 이스케이프를 |safe, v-html, innerHTML 등으로 꺼 버리는 경우입니다.</p><code>f'&lt;p&gt;{query} 검색 결과&lt;/p&gt;'</code></div></div>
-        <div class="cause-row"><span class="cause-number">B</span><div><h3>출력 위치(컨텍스트)를 고려하지 않음</h3><p>HTML 본문, 태그 속성 값, 자바스크립트 문자열, URL은 각각 위험한 문자가 다릅니다.<br />HTML 본문용 이스케이프만 하고 속성이나 &lt;script&gt; 안에 출력하면 다른 방식으로 탈출할 수 있습니다.</p><code>&lt;a href="{url}"&gt;  →  javascript:alert(1)</code></div></div>
-        <div class="cause-row"><span class="cause-number">C</span><div><h3>블랙리스트 필터에 의존</h3><p>&lt;script&gt; 문자열만 막는 필터는 &lt;img onerror&gt;, &lt;svg onload&gt;, 대소문자 섞기, 인코딩 등으로 쉽게 우회됩니다.<br />위험한 것을 하나씩 막는 방식으로는 모든 경우를 막을 수 없습니다.</p><code>&lt;ScRiPt&gt;  &lt;svg/onload=…&gt;  &lt;img src=x onerror=…&gt;</code></div></div>
+        <div class="lesson-block-title"><span>CAUSE</span><h3>주요 발생 원인</h3></div>
+        <div class="cause-row"><span class="cause-number">A</span><div><h3>이스케이프 없는 출력</h3><p>검색어가 <strong>HTML 문법과 구분되지 않은 채</strong> 응답에 들어갑니다.<br />문자열을 직접 이어 붙이거나, 템플릿의 자동 이스케이프를 |safe, v-html, innerHTML 등으로 꺼 버리는 경우입니다.</p><code>f'&lt;p&gt;{query} 검색 결과&lt;/p&gt;'</code></div></div>
+        <div class="cause-row"><span class="cause-number">B</span><div><h3>출력 위치(컨텍스트)를 고려하지 않음</h3><p>HTML 본문, 태그 속성 값, 자바스크립트 문자열, URL은 <strong>각각 위험한 문자가 다릅니다</strong>.<br />HTML 본문용 이스케이프만 하고 속성이나 &lt;script&gt; 안에 출력하면 다른 방식으로 탈출할 수 있습니다.</p><code>&lt;a href="{url}"&gt;  →  javascript:alert(1)</code></div></div>
+        <div class="cause-row"><span class="cause-number">C</span><div><h3>블랙리스트 필터에 의존</h3><p>&lt;script&gt; 문자열만 막는 필터는 &lt;img onerror&gt;, &lt;svg onload&gt;, 대소문자 섞기, 인코딩 등으로 쉽게 우회됩니다.<br />위험한 것을 하나씩 막는 방식으로는 <strong>모든 경우를 막을 수 없습니다</strong>.</p><code>&lt;ScRiPt&gt;  &lt;svg/onload=…&gt;  &lt;img src=x onerror=…&gt;</code></div></div>
+      </article>
+
+      <article class="panel flow-panel">
+        <div class="lesson-block-title"><span>ATTACK</span><h3>공격 방법 (반사형 XSS)</h3></div>
+        <div class="flow-step"><span>1</span><div><b>공격 링크 열기</b><p>피해자가 공격 링크를 열면, 링크에 담긴 검색어가 URL의 q 파라미터로 서버에 전송됩니다.</p><code>GET /api/lessons/xss/search?q=&lt;img src=x onerror=alert(1)&gt;</code></div><i>↓</i></div>
+        <div class="flow-step"><span>2</span><div><b>서버가 문자열을 이어 붙임</b><p>서버는 검색어를 <strong>이스케이프하지 않고 HTML 문자열에 그대로 넣습니다</strong>.</p><code>f'&lt;p&gt;{query} 검색 결과 0건&lt;/p&gt;'</code></div><i>↓</i></div>
+        <div class="flow-step"><span>3</span><div><b>응답에 코드가 섞임</b><p>응답 HTML 안에서 사이트가 만든 태그와 사용자가 넣은 태그가 구분되지 않습니다.</p><code>&lt;p&gt;&lt;img src=x onerror=alert(1)&gt; 검색 결과 0건&lt;/p&gt;</code></div><i>↓</i></div>
+        <div class="flow-step"><span>4</span><div><b>브라우저가 실행</b><p>브라우저는 이미지 x를 불러오다 실패하고, onerror 속성에 적힌 alert(1)을 실행합니다.</p></div></div>
       </article>
 
     </section>
 
     <div v-else class="lab-grid">
       <div class="lab-main">
+        <article class="panel objective-panel scenario-panel"><div class="panel-title"><span class="panel-icon target-icon">▤</span><div><h2>시나리오</h2><p>온라인 서점의 도서 검색은 결과 화면에 사용자가 입력한 검색어를 그대로 다시 보여 줍니다.</p></div></div><p class="scenario-text">공격자인 여러분은 이 검색 기능이 URL의 q 값을 이스케이프하지 않고 결과 메시지에 출력한다는 것을 발견했습니다.<br />검색어 자리에 코드를 넣은 공격 링크를 만들어, 서점에 로그인해 있는 회원(피해자)에게 보냅니다.<br />피해자가 링크를 열면 그 코드가 피해자의 브라우저에서 실행되고, 세션 쿠키가 공격자 서버로 전송됩니다.</p></article>
+
         <article class="panel objective-panel"><div class="panel-title"><span class="panel-icon target-icon">◎</span><div><h2>실습 목표</h2><p>공격 링크를 만들어 피해자 브라우저에서 코드가 실행되게 만들어 보세요.</p></div></div><div class="objective-steps"><div><span>01</span><p>입력 도우미로 검색어 조각을 조립합니다.</p></div><div><span>02</span><p>공격 링크를 피해자에게 보냅니다.</p></div><div><span>03</span><p>피해자 화면과 공격자 서버 로그를 확인합니다.</p></div></div></article>
 
         <article class="panel exercise-panel">
           <div class="exercise-title"><div><div class="eyebrow muted">PRACTICE</div><h2>공격 링크 만들기</h2></div><span class="method-pill">GET</span></div>
           <p class="exercise-description">이 사이트의 검색 기능은 URL의 <code>q</code> 값을 결과 메시지에 그대로 출력합니다. 검색어 자리에 넣을 내용을 조립해 공격 링크를 만드세요.</p>
 
-          <div class="xss-builder">
-            <div class="xss-builder-head"><b>입력 도우미</b><small>조각을 고르면 검색어가 자동으로 조립됩니다. 조립된 검색어는 직접 고칠 수도 있습니다.</small></div>
+          <details class="xss-builder">
+            <summary class="xss-builder-head"><b>입력 도우미</b><small>설명과 입력 조각 보기 · 선택한 조각은 검색어에 반영됩니다.</small><span class="xss-builder-toggle" aria-hidden="true"></span></summary>
             <div class="xss-builder-row"><span>① 태그</span><div class="xss-chips"><button v-for="t in TAGS" :key="t.id" type="button" class="xss-chip" :class="{ selected: tag === t.id }" @click="pickTag(t.id)">{{ t.label }}</button></div></div>
             <div class="xss-builder-row"><span>② 이벤트</span><div class="xss-chips">
               <button type="button" class="xss-chip" :class="{ selected: !useEvent }" :disabled="!selectedEvent" @click="pickEvent(false)">없음</button>
@@ -290,7 +295,7 @@ onUnmounted(() => window.removeEventListener('message', onFrameMessage))
               <small v-if="!useEvent" class="xss-chip-note">이벤트를 고르면 선택할 수 있습니다.</small>
             </div></div>
             <ul class="xss-pieces"><li v-for="piece in pieces" :key="piece.id">{{ piece.desc }}</li></ul>
-          </div>
+          </details>
 
           <form @submit.prevent="sendLink">
             <label for="xss-query">검색어 (q) <small class="xss-free-note">직접 입력해 다른 공격도 시도할 수 있습니다</small></label>
