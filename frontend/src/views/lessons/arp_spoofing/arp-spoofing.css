@@ -1,5 +1,5 @@
 /* ARP Spoofing 실습 화면 전용 스타일. sqli.css 와 lab-common.css 는 다른 실습도 공유하므로 여기에만 추가한다. */
-.arp-page .reading-hero code,.arp-page .reading-card code{font:0.92em 'DM Mono',monospace;background:#f1f4f2;color:#4f6b5d;padding:1px 5px;border-radius:4px}
+.arp-page .reading-hero code,.arp-page .reading-card code{font:inherit;font-weight:700;background:none;color:#33433a;padding:0;border-radius:0}
 .arp-page .cause-row code,.arp-page .flow-step code{max-width:100%;box-sizing:border-box;white-space:pre-wrap;overflow-wrap:anywhere}
 
 .arp-block-title{display:flex;align-items:baseline;gap:10px;padding:16px 0 4px;border-bottom:1px solid #edf0ee}
@@ -7,7 +7,7 @@
 .arp-block-title h3{margin:0;font-size:16px;color:#2f3d35}
 
 /* 시나리오 */
-.arp-scenario-text{margin:14px 0 0;padding:12px 14px;border-radius:7px;background:#f7f9f8;color:#5f6d65;font-size:13px;line-height:1.8}
+.arp-scenario-text{margin:14px 0 0;color:#748078;font-size:16px;line-height:1.8}
 .arp-scenario-text code{padding:1px 5px;border-radius:4px;background:#fff;border:1px solid #edf0ee;color:#52675b;font:12px 'DM Mono',monospace}
 
 /* LAN 구성 */

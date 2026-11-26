@@ -452,22 +452,18 @@ responseBody.value = body
   padding: 30px;
 }
 
+/* 시나리오 본문: 다른 실습의 시나리오 본문과 같은 크기·색 */
 .idor-scenario-text {
-  .idor-scenario-text {
-  background: transparent !important;
-  border: none !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  padding: 0 !important;
-  margin-top: 20px;
-  color: #222222;
+  margin: 14px 0 0;
+  color: #748078;
   font-size: 16px;
-  font-weight: 400;
   line-height: 1.8;
 }
-  margin-top: 20px;
-  color: #607773;
-  line-height: 1.9;
+
+/* 시나리오 본문의 굵은 글씨: 다른 실습과 같은 진한 색 */
+.idor-scenario-text strong,
+.idor-scenario-text b {
+  color: #33433a;
 }
 
 .idor-goal {
@@ -507,16 +503,5 @@ responseBody.value = body
     grid-column: 1;
     grid-row: 4;
   }
-}
-/* 취약점 소개 및 발생 원인 본문 통일 */
-.reading-hero p,
-.reading-card p,
-.cause-row p,
-.cause-item p,
-.defense-callout p {
-  color: #222222;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.8;
 }
 </style>

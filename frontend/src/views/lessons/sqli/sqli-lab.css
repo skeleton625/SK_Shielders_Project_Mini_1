@@ -63,5 +63,5 @@
 .sqli-attack-result{padding:18px}
 .sqli-attack-result .response-heading h2{margin-top:5px}
 .sqli-attack-result>p{margin:12px 0 0;color:#69776f;font-size:13px;line-height:1.8}
-.sqli-scenario-text{margin:14px 0 0;padding:12px 14px;border-radius:7px;background:#f7f9f8;color:#5f6d65;font-size:13px;line-height:1.8}
+.sqli-scenario-text{margin:14px 0 0;color:#748078;font-size:16px;line-height:1.8}
 .sqli-scenario-text code{padding:1px 5px;border-radius:4px;background:#fff;border:1px solid #edf0ee;color:#52675b;font:12px 'DM Mono',monospace}

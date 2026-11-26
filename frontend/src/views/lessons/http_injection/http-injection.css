@@ -1,4 +1,5 @@
 /* HTML Injection - Reflected (URL) 실습 전용 스타일. 기본 레이아웃은 sqli.css, 판정·코드 비교는 lab-common.css */
+.http-injection-page .reading-hero code,.http-injection-page .reading-card code{font:0.92em 'DM Mono',monospace;background:#f1f4f2;color:#4f6b5d;padding:1px 5px;border-radius:4px}
 .http-injection-page .lab-main,.http-injection-page .lab-main>.panel{min-width:0}
 
 /* 읽기 탭: 패널 안 소제목 */
@@ -16,7 +17,7 @@
 .http-browser-dots{display:inline-flex;gap:5px;flex:0 0 auto;padding:0 4px}
 .http-browser-dots i{width:9px;height:9px;border-radius:50%;background:#cdd5d0}
 .http-go{min-height:42px}
-.http-scenario-text{margin:14px 0 0;padding:12px 14px;border-radius:7px;background:#f7f9f8;color:#5f6d65;font-size:13px;line-height:1.8}
+.http-scenario-text{margin:14px 0 0;color:#748078;font-size:16px;line-height:1.8}
 .http-scenario-text code{padding:1px 5px;border-radius:4px;background:#fff;border:1px solid #edf0ee;color:#52675b;font:12px 'DM Mono',monospace}
 .http-builder{margin:0 0 16px;padding:14px 16px;border:1px solid #e6ece8;border-radius:8px;background:#f9fbfa}
 .http-builder-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;cursor:pointer;list-style:none}
