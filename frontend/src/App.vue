@@ -178,9 +178,9 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
   @click="navigate('/lessons/idor/get')">
   <span class="nav-icon code-icon">ID</span>
   <span class="nav-copy">
-    <b>IDOR</b>
-    <small>GET 방식 · 초급</small>
-  </span>
+  <b>IDOR</b>
+  <small>직접 객체 참조</small>
+</span>
   <span class="chevron">›</span>
 </button>
       </div>
@@ -199,7 +199,7 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
             <button class="primary-button" @click="navigate('/lessons/sqli/get')">실습 시작하기 <span>→</span></button>
           </div>
           <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="shield"><span>⌑</span><i></i></div><div class="art-chip chip-top">&lt;safe /&gt;</div><div class="art-chip chip-bottom">● isolated lab</div></div>
-          <div class="hero-index">01 <span>/ 13</span></div>
+
         </div>
         <div class="section-heading"><div><div class="eyebrow muted">LEARNING PATH</div><h2>취약점 둘러보기</h2></div><span class="section-count">현재 {{ lessonCount }}개 실습 제공</span></div>
         <div class="lesson-grid" ref="lessonGrid">
@@ -236,9 +236,13 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
           <button class="lesson-card" @click="navigate('/lessons/idor/get')">
   <span class="card-icon">ID</span>
   <span class="card-body">
-    <b>IDOR</b>
-    <small>GET 방식 · 초급</small>
+    <span class="card-meta">
+      <span class="badge">접근 제어</span>
+    </span>
+    <strong>IDOR</strong>
+    <small>객체별 접근 권한 검증의 중요성을 확인합니다.</small>
   </span>
+  <span class="card-arrow">↗</span>
 </button>
         </div>
       </section>
@@ -259,3 +263,13 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
     </main>
   </div>
 </template>
+<style scoped>
+.home-content .lesson-card .card-path {
+  display: none !important;
+}
+
+.home-content .lesson-card .card-body,
+.home-content .lesson-card .card-meta {
+  border-bottom: none !important;
+}
+</style>
