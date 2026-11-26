@@ -201,7 +201,7 @@ onMounted(loadProgress)
 
     <div v-else class="lab-grid">
       <div class="lab-main">
-        <article class="panel objective-panel scenario-panel"><div class="panel-title"><span class="panel-icon target-icon">▤</span><div><h2>시나리오</h2><p>커뮤니티 게시판에는 링크를 붙여넣으면 서버가 그 페이지를 대신 열어 제목과 설명을 카드로 보여 주는 미리보기 기능이 있습니다.</p></div></div><p class="scenario-text">이 서버는 사내망 안에 있어서, 외부에서는 열리지 않는 내부 관리자 콘솔(internal-admin)에도 접속할 수 있습니다.<br />외부 사용자인 공격자는 내부 콘솔을 직접 열 수 없지만, 미리보기 링크에 내부 주소를 넣으면 서버가 대신 요청을 보냅니다.<br />서버가 목적지를 확인하지 않는다면, 내부 콘솔의 화면과 그 안에 보관된 관리 API 키가 미리보기 카드로 돌아옵니다.</p></article>
+        <article class="panel objective-panel scenario-panel"><div class="panel-title"><span class="panel-icon">✎</span><div><h2>시나리오</h2><p>커뮤니티 게시판에는 링크를 붙여넣으면 서버가 그 페이지를 대신 열어 제목과 설명을 카드로 보여 주는 미리보기 기능이 있습니다.</p></div></div><p class="scenario-text">이 서버는 사내망 안에 있어서, 외부에서는 열리지 않는 내부 관리자 콘솔(internal-admin)에도 접속할 수 있습니다.<br />외부 사용자인 공격자는 내부 콘솔을 직접 열 수 없지만, 미리보기 링크에 내부 주소를 넣으면 서버가 대신 요청을 보냅니다.<br />서버가 목적지를 확인하지 않는다면, 내부 콘솔의 화면과 그 안에 보관된 관리 API 키가 미리보기 카드로 돌아옵니다.</p></article>
 
         <article class="panel objective-panel"><div class="panel-title"><span class="panel-icon target-icon">◎</span><div><h2>실습 목표</h2><p>여러분은 공격자입니다. 링크 미리보기 기능으로 서버를 대신 움직여, 외부에서는 열 수 없는 내부 관리자 콘솔에서 관리 API 키를 빼내 보세요.</p></div></div><div class="objective-steps"><div><span>01</span><p>외부 뉴스 링크로 미리보기가 정상적으로 어떻게 동작하는지 확인합니다.</p></div><div><span>02</span><p>링크 주소를 서버만 닿을 수 있는 내부 주소로 바꿔 내부 화면을 엽니다.</p></div><div><span>03</span><p>응답에 보이는 경로를 따라가 관리 API 키를 찾아냅니다.</p></div></div></article>
 

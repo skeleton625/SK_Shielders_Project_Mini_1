@@ -274,7 +274,7 @@ onUnmounted(() => window.removeEventListener('message', onFrameMessage))
 
     <div v-else class="lab-grid">
       <div class="lab-main">
-        <article class="panel objective-panel scenario-panel"><div class="panel-title"><span class="panel-icon target-icon">▤</span><div><h2>시나리오</h2><p>온라인 서점의 도서 검색은 결과 화면에 사용자가 입력한 검색어를 그대로 다시 보여 줍니다.</p></div></div><p class="scenario-text">공격자인 여러분은 이 검색 기능이 URL의 q 값을 이스케이프하지 않고 결과 메시지에 출력한다는 것을 발견했습니다.<br />검색어 자리에 코드를 넣은 공격 링크를 만들어, 서점에 로그인해 있는 회원(피해자)에게 보냅니다.<br />피해자가 링크를 열면 그 코드가 피해자의 브라우저에서 실행되고, 세션 쿠키가 공격자 서버로 전송됩니다.</p></article>
+        <article class="panel objective-panel scenario-panel"><div class="panel-title"><span class="panel-icon">✎</span><div><h2>시나리오</h2><p>온라인 서점의 도서 검색은 결과 화면에 사용자가 입력한 검색어를 그대로 다시 보여 줍니다.</p></div></div><p class="scenario-text">공격자인 여러분은 이 검색 기능이 URL의 q 값을 이스케이프하지 않고 결과 메시지에 출력한다는 것을 발견했습니다.<br />검색어 자리에 코드를 넣은 공격 링크를 만들어, 서점에 로그인해 있는 회원(피해자)에게 보냅니다.<br />피해자가 링크를 열면 그 코드가 피해자의 브라우저에서 실행되고, 세션 쿠키가 공격자 서버로 전송됩니다.</p></article>
 
         <article class="panel objective-panel"><div class="panel-title"><span class="panel-icon target-icon">◎</span><div><h2>실습 목표</h2><p>공격 링크를 만들어 피해자 브라우저에서 코드가 실행되게 만들어 보세요.</p></div></div><div class="objective-steps"><div><span>01</span><p>입력 도우미로 검색어 조각을 조립합니다.</p></div><div><span>02</span><p>공격 링크를 피해자에게 보냅니다.</p></div><div><span>03</span><p>피해자 화면과 공격자 서버 로그를 확인합니다.</p></div></div></article>
 
