@@ -37,6 +37,7 @@ docker-compose.yml
 | lcw | 정적 파일 오배포 | `/lessons/static-release` | `/release-records/*` (release_lab nginx) |
 | ljh | Brute Force | `/lessons/brute_force` | `/api/labs/brute_force/*` |
 | ljh | Mass Assignment | `/lessons/mass_assignment` | `/api/labs/mass_assignment/*` |
+| inseok | IDOR | `/lessons/idor/get` | `/api/labs/idor/*` |
 
 추가된 컨테이너
 - `executor`: 악성 파일 업로드 실습에서 .php/.sh 파일을 일회용 격리 컨테이너로 실행합니다. `/var/run/docker.sock`을 마운트하므로 Docker Desktop이 실행 중이어야 합니다.
