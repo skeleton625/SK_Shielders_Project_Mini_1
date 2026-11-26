@@ -4,6 +4,28 @@ VulnQuest는 보안 취약점을 직접 재현하고 안전한 코드와 비교�
 
 > 이 프로젝트는 가상의 교육 자료를 사용하는 **의도적으로 취약한 로컬 실습 환경**입니다. 외부에 공개하지 마세요.
 
+## 개발 환경
+
+| 구분 | 기술 | 버전 |
+|---|---|---|
+| 프론트엔드 | Vue | 3.5 |
+| | Vite (`@vitejs/plugin-vue`) | 6 (5) |
+| | Node.js (컨테이너 이미지) | 22 (`node:22-alpine`) |
+| 백엔드 | Python (컨테이너 이미지) | 3.12 (`python:3.12-slim`) |
+| | Flask | 3.1 이상, 4 미만 |
+| | Flask-SQLAlchemy | 3.1 이상, 4 미만 |
+| | PyMySQL | 1.1 이상, 2 미만 |
+| 데이터베이스 | MySQL | 8.4 (`mysql:8.4`) |
+| 실습용 보조 서비스 | nginx (`release_lab`) | `nginx:alpine` |
+| | 격리 실행기 · SSRF 내부 서비스 | `python:3.12-slim` |
+| 실행 환경 | Docker Desktop + Docker Compose | Linux 컨테이너 모드 |
+| 개발 OS | Windows (PowerShell) | |
+
+- 모든 서비스가 컨테이너 안에서 실행되므로, 로컬에는 **Docker Desktop만** 설치하면 됩니다. Node.js나 Python을 따로 설치할 필요는 없습니다.
+- 소스 폴더(`frontend/`, `backend/`)를 컨테이너에 마운트하므로 코드를 고치면 Vite(HMR)와 Flask(`debug=True` 자동 재시작) 모두 바로 반영됩니다.
+- 프론트엔드 패키지는 컨테이너 빌드 시 설치되고, `node_modules`는 Named Volume(`frontend_module`)에 둡니다. 패키지를 바꿨다면 `docker compose up -d --build frontend`로 다시 빌드하세요.
+- DB 접속 정보는 `.env`에서 읽습니다 (`MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_ROOT_PASSWORD`).
+
 ## 실행 (Windows PowerShell)
 
 1. Docker Desktop을 실행합니다 (Linux 컨테이너 모드).
@@ -28,19 +50,72 @@ VulnQuest는 보안 취약점을 직접 재현하고 안전한 코드와 비교�
 ## 폴더 구성
 
 ```text
-frontend/          Vue 화면과 Vite 개발 서버
-  src/App.vue        대시보드, 실습 라우팅
-  src/views/lessons/ 실습별 화면 (실습마다 폴더 하나)
-backend/           Flask API
-  app.py             블루프린트 등록
-  common/            공통 모델 · 진행 상태 · 시드
-  lessons/           실습별 백엔드 (실습마다 폴더 하나)
-db/init/           MySQL 초기화 SQL (새 볼륨에서만 실행)
-document_lab/      문서 접근 제어 누락 실습의 가상 문서 원본과 초기화 코드
-release_lab/       정적 파일 오배포 실습용 nginx
-scripts/           실습 데이터 초기화 스크립트
-docs/              설계 · DB 문서
-docker-compose.yml
+SK_Shielders_Project_Mini_1/
+├── docker-compose.yml          # 전체 서비스 · 네트워크 · 볼륨 정의
+├── .env.example                # 환경 변수 예시 (.env로 복사해서 사용)
+├── README.md
+├── README.bak.md               # 이전 README
+│
+├── frontend/                   # Vue 3 + Vite
+│   ├── Dockerfile
+│   ├── index.html
+│   ├── package.json
+│   ├── vite.config.js          # /api, /release-records 프록시 설정
+│   └── src/
+│       ├── main.js
+│       ├── style.css
+│       ├── App.vue             # 대시보드 · 실습 라우팅
+│       └── views/lessons/
+│           ├── lab-common.css      # 실습 공통 스타일
+│           ├── LessonScenario.vue  # 공통 시나리오 카드
+│           ├── LessonCodeReview.vue
+│           ├── lab/                # Brute Force · Mass Assignment 공통 화면
+│           ├── sqli/
+│           ├── http_injection/
+│           ├── malicious_file_upload/
+│           ├── arp_spoofing/
+│           └── ...                 # 실습마다 폴더 하나
+│
+├── backend/                    # Flask API
+│   ├── Dockerfile
+│   ├── requirements.txt
+│   ├── app.py                  # 블루프린트 등록
+│   ├── extensions.py           # SQLAlchemy 인스턴스
+│   ├── common/                 # 공통 모델 · 진행 상태 · 시드 · 응답 형식
+│   └── lessons/
+│       ├── sqli/
+│       │   ├── vulnerable.py   # 취약한 동작
+│       │   ├── secure.py       # 안전한 버전 (비교용)
+│       │   ├── judge.py        # 성공 판정
+│       │   ├── routes.py       # API 입출력
+│       │   ├── progress.py     # 진행 상태 · 힌트
+│       │   ├── content.json
+│       │   └── manifest.json
+│       ├── malicious_file_upload/
+│       │   └── executor/       # 격리 실행기 컨테이너 (server.py, run_job.py)
+│       ├── ssrf/
+│       │   └── internal_service/  # SSRF용 가상 내부 서비스 컨테이너
+│       └── ...                 # 실습마다 폴더 하나
+│
+├── db/
+│   └── init/                   # MySQL 초기화 SQL (새 볼륨에서만 실행)
+│       ├── 00_core.sql
+│       ├── 30_brute_force.sql
+│       └── 40_mass_assignment.sql
+│
+├── document_lab/               # 문서 접근 제어 누락 실습의 가상 문서 원본
+│   ├── seed.py
+│   ├── public/
+│   └── archive/
+│
+├── release_lab/                # 정적 파일 오배포 실습용 nginx
+│   ├── Dockerfile
+│   └── default.conf
+│
+├── scripts/
+│   └── reset_lesson.py         # 실습 하나만 데이터 초기화
+│
+└── docs/                       # 설계 · DB 문서
 ```
 
 ### 실습 하나의 구성
@@ -128,4 +203,4 @@ docker inspect (docker compose ps -q backend) --format '{{range .Mounts}}{{print
 
 - [docs/ARCHITECTURE_1.md](docs/ARCHITECTURE_1.md), [docs/ARCHITECTURE_2.md](docs/ARCHITECTURE_2.md): 초기 아키텍처 설계
 - [docs/DB.md](docs/DB.md): DB 초기화 가이드
-- 이전 README: [README.backup.md](README.backup.md)
+- 이전 README: [README.bak.md](README.bak.md)
