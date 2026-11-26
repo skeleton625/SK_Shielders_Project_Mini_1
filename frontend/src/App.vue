@@ -147,8 +147,8 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
   @click="navigate('/lessons/idor/get')">
   <span class="nav-icon code-icon">ID</span>
   <span class="nav-copy">
-    <b>IDOR</b>
-    <small>GET 방식 · 초급</small>
+  <b>IDOR</b>
+  <small>직접 객체 참조</small>
   </span>
   <span class="chevron">›</span>
 </button>
@@ -200,7 +200,6 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
   <span class="card-icon">ID</span>
   <span class="card-body">
     <b>IDOR</b>
-    <small>GET 방식 · 초급</small>
   </span>
 </button>
         </div>
