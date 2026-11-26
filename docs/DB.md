@@ -6,6 +6,7 @@
 |---|---|---|
 | `00_core.sql` | 코어 | `lab_progress` (실패 횟수, 힌트 공개, 성공 여부) |
 | `30_brute_force.sql` | 이진호 | `brute_force_users`, `brute_force_attempts` |
+| `40_mass_assignment.sql` | 이진호 | `mass_assignment_users` (실습 중 가입한 가상 계정, 세션별) |
 
 채우님 실습은 취약점이 정해지면 `50_<slug>.sql`로 추가하세요. 테이블 이름은 `<slug>_<name>` 규칙을 따릅니다.
 
