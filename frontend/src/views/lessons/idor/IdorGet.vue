@@ -289,7 +289,7 @@ responseBody.value = body
   <div class="lab-main">
     <article class="panel objective-panel scenario-panel">
   <div class="panel-title">
-    <span class="panel-icon target-icon">▤</span>
+    <span class="panel-icon">✎</span>
     <div>
       <h2>시나리오</h2>
       <p>사내 포털 vuln-lab.local</p>
@@ -334,35 +334,78 @@ responseBody.value = body
     </div>
   </article>
 
-      <article class="idor-panel">
-        <h2>사용자 프로필 조회 실습</h2>
-        <p>현재 실습 사용자 ID: 1</p>
-<select v-model="mode">
-  <option value="safe">안전한 방식</option>
-  <option value="vulnerable">취약한 방식</option>
-</select>
-        <input
-          v-model.number="userId"
-          type="number"
-          min="1"
-        />
+      <article class="panel exercise-panel">
+  <div class="exercise-title">
+    <div>
+      <div class="eyebrow muted">PRACTICE</div>
+      <h2>사용자 프로필 조회 실습</h2>
+    </div>
+    <span class="method-pill">GET</span>
+  </div>
 
-        <button
-          class="idor-button"
-          @click="runLab"
-          :disabled="loading"
-        >
-          {{ loading ? '조회 중...' : '프로필 조회' }}
-        </button>
+  <p class="exercise-description">
+    현재 실습 사용자 ID: 1
+  </p>
 
-        <h3>요청 미리보기</h3>
-        <pre>GET /api/labs/idor/{{ mode === 'safe' ? '' : 'vulnerable/' }}profile/{{ userId }}</pre>
+  <label for="idor-user-id">사용자 ID</label>
+
+  <input
+    id="idor-user-id"
+    v-model.number="userId"
+    type="number"
+    min="1"
+    class="idor-form-input"
+  />
+
+  <div class="idor-action-row">
+  <div class="idor-toggle-area">
+    <button
+  type="button"
+  class="idor-switch"
+  :class="{ 'is-on': mode === 'vulnerable' }"
+  role="switch"
+  :aria-checked="mode === 'vulnerable'"
+  @click="mode = mode === 'safe' ? 'vulnerable' : 'safe'"
+>
+  <span></span>
+</button>
+    <div>
+      <b>취약한 방식 {{ mode === 'vulnerable' ? 'ON' : 'OFF' }}</b>
+      <p>
+        {{ mode === 'vulnerable'
+          ? '객체별 접근 권한을 검증하지 않습니다.'
+          : '객체별 접근 권한을 검증합니다.' }}
+      </p>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    class="idor-button"
+    @click="runLab"
+    :disabled="loading"
+  >
+    {{ loading ? '조회 중...' : '프로필 조회' }}
+    <span class="idor-button-arrow">→</span>
+  </button>
+</div>
+
+  <div class="idor-request-preview">
+    <div class="idor-request-title">
+      요청 미리보기
+    </div>
+
+    <div class="idor-request-code">
+      <span>GET</span>
+      <code>/api/labs/idor/{{ mode === 'safe' ? '' : 'vulnerable/' }}profile/{{ userId }}</code>
+    </div>
+  </div>
         <div v-if="responseStatus">
     <h3>HTTP 응답</h3>
     <p>상태 코드: {{ responseStatus }}</p>
 
     <h3>응답 본문</h3>
-    <pre>{{ JSON.stringify(responseBody, null, 2) }}</pre>
+   <pre class="idor-response-code">{{ JSON.stringify(responseBody, null, 2) }}</pre>
     </div>
 <div v-if="responseBody && typeof responseBody.success === 'boolean'"
      class="idor-result-box"
@@ -387,7 +430,8 @@ responseBody.value = body
         접근 권한을 검증해야 합니다.
     </p>
 
-    <pre>if user_id != current_user_id:
+    <pre class="idor-secure-pre">
+    if user_id != current_user_id:
     return jsonify(
         error="접근 권한이 없습니다."
     ), 403</pre>
@@ -477,3 +521,232 @@ responseBody.value = body
   </div>
   </div>
 </template>
+<style scoped>
+.idor-practice-label {
+  color: #91a5ad;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+  font-family: inherit;
+}
+
+.idor-panel h2 {
+  margin-top: 0;
+}
+.idor-form-input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 12px 16px;
+  margin-top: 8px;
+  margin-bottom: 16px;
+  border: 1px solid #dce3df;
+  border-radius: 6px;
+  background: #fff;
+  color: #33433a;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.idor-request-preview {
+  margin-top: 20px;
+  background: #f5f7f6;
+  border: 1px solid #e5ebe8;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.idor-request-title {
+  padding: 12px 14px;
+  color: #91a5ad;
+  font-size: 13px;
+  border-bottom: 1px solid #e5ebe8;
+}
+
+.idor-request-code {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+  font-family: monospace;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.idor-request-code > span {
+  color: #156b57;
+}
+
+.idor-request-code code {
+  color: #748078;
+}
+/* ON/OFF 스위치 배치 */
+.idor-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 18px 0 24px;
+}
+
+.idor-toggle-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.idor-toggle-area b {
+  font-size: 16px;
+  font-weight: 700;
+  color: #33433a;
+}
+
+.idor-toggle-area p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #91a39d;
+}
+
+/* OFF 스위치 */
+.idor-panel .idor-switch {
+  position: relative;
+  width: 46px;
+  height: 25px;
+  flex-shrink: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 20px;
+  background: #cbd6d1;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.idor-switch span {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 0.2s;
+}
+
+/* ON 스위치 */
+.idor-panel .idor-switch.is-on {
+  background: #166653;
+}
+
+.idor-switch.is-on span {
+  transform: translateX(21px);
+}
+
+/* 프로필 조회 버튼 */
+.idor-action-row .idor-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 0;
+  background: #166653;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 14px 20px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.idor-button-arrow {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+}
+/* ON/OFF 스위치 디자인 */
+.idor-switch {
+  display: inline-block !important;
+  position: relative !important;
+  width: 46px !important;
+  height: 25px !important;
+  min-width: 46px !important;
+  flex-shrink: 0;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 30px !important;
+  background: #cbd6d1 !important;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.idor-switch > span {
+  display: block !important;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px #00000020;
+  transition: transform 0.2s;
+}
+
+.idor-switch.is-on {
+  background: #166653 !important;
+}
+
+.idor-switch.is-on > span {
+  transform: translateX(21px);
+}
+
+/* 응답 본문 및 Secure Code 박스 */
+/* 응답 본문 회색 박스 */
+pre.idor-response-code {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  background: #f5f7f6 !important;
+  border: 1px solid #e5ebe8;
+  border-radius: 6px;
+  padding: 18px 20px;
+  margin: 12px 0 20px;
+  color: #50766b !important;
+  font-family: monospace;
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 응답 영역 제목 */
+.idor-panel h3 {
+  color: #203b35;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 24px 0 12px;
+}
+
+/* Secure Code 검은색 박스 */
+pre.idor-secure-pre {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  background: #181818 !important;
+  color: #ffffff !important;
+  border: 1px solid #303030;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 12px 0 20px;
+  font-family: monospace;
+  font-size: 14px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+</style>
