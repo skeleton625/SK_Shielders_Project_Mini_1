@@ -1,0 +1,20 @@
+{
+  "name": "sk_shielders_project_mini_1",
+  "version": "1.0.0",
+  "description": "프론트엔드(Vue 3/Vite), 백엔드(Flask/Python), 데이터베이스(MySQL 8.4)를 분리한 기본 개발환경입니다. Docker Compose를 사용하면 세 서비스를 한 번에 실행할 수 있습니다.",
+  "homepage": "https://github.com/skeleton625/SK_Shielders_Project_Mini_1#readme",
+  "bugs": {
+    "url": "https://github.com/skeleton625/SK_Shielders_Project_Mini_1/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/skeleton625/SK_Shielders_Project_Mini_1.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}

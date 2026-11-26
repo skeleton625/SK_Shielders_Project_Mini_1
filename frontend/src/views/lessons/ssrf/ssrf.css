@@ -1,0 +1,79 @@
+/* SSRF lesson styles (layout from sqli.css, shared pieces from lab-common.css). All classes are ssrf- prefixed. */
+
+/* Input helper: target → (host notation) → path chips */
+.ssrf-builder{margin-bottom:18px;padding:14px 16px;border:1px solid #e3e8e5;border-radius:8px;background:#fafbfa}
+.ssrf-builder-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;cursor:pointer;list-style:none}
+.ssrf-builder-head b{font-size:14px;color:#33443a}
+.ssrf-builder-head small{font-size:12px;color:#8a958e}
+.ssrf-builder-head::-webkit-details-marker{display:none}
+.ssrf-builder[open] .ssrf-builder-head{margin-bottom:10px}
+.ssrf-builder-toggle{margin-left:auto;color:#34765e;font-size:12px;font-weight:700}
+.ssrf-builder-toggle:after{content:'열기'}
+.ssrf-builder[open] .ssrf-builder-toggle:after{content:'접기'}
+.ssrf-builder-row{display:flex;gap:12px;align-items:flex-start;padding:7px 0}
+.ssrf-builder-row>span{flex:0 0 84px;padding-top:7px;font-size:12.5px;font-weight:700;color:#5b6961}
+.ssrf-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+.ssrf-chip{border:1px solid #dfe5e1;background:#fff;border-radius:16px;padding:6px 13px;font:12.5px 'DM Mono','Noto Sans KR',monospace;color:#4f5e56;overflow-wrap:anywhere;text-align:left}
+.ssrf-chip:hover{border-color:#9dbfae}
+.ssrf-chip.selected{background:#176b55;border-color:#176b55;color:#fff}
+.ssrf-pieces{margin:8px 0 0;padding:10px 12px 10px 28px;border:1px dashed #d6ddd9;border-radius:6px;background:#fff;font-size:12.5px;line-height:1.8;color:#5f6d65}
+.ssrf-run{min-height:42px}
+.ssrf-free-note{margin-left:6px;font-size:12px;font-weight:400;color:#8a958e}
+.exercise-panel .request-preview code{overflow-wrap:anywhere}
+
+/* Link preview (post mock) */
+.ssrf-server-badge{font-size:11px;font-weight:700;color:#8a5420;background:#fff1e2;border-radius:4px;padding:4px 8px}
+.ssrf-server-badge.secure{color:#176b55;background:#e6f3ee}
+.ssrf-post{margin-top:14px;padding:14px 16px;border:1px solid #dfe5e1;border-radius:8px;background:#fff;min-width:0}
+.ssrf-post-head{display:flex;gap:10px;align-items:center}
+.ssrf-post-head b{display:block;font-size:13.5px;color:#2f3a33}
+.ssrf-post-head small{font-size:11.5px;color:#8a958e}
+.ssrf-avatar{flex:0 0 32px;height:32px;border-radius:50%;background:#e6f3ee;color:#176b55;display:grid;place-items:center;font-size:12px;font-weight:700}
+.ssrf-post-text{margin:10px 0;font-size:13.5px;line-height:1.7;color:#2f3a33}
+.ssrf-post-link{color:#2f62c7;text-decoration:underline;overflow-wrap:anywhere}
+.ssrf-card{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border:1px solid #dfe5e1;border-left:4px solid #9dbfae;border-radius:6px;background:#f8faf9;min-width:0}
+.ssrf-card small{font:11.5px 'DM Mono',monospace;color:#7b8a81;overflow-wrap:anywhere}
+.ssrf-card b{font-size:14px;color:#26352d;overflow-wrap:anywhere}
+.ssrf-card p{margin:0;font-size:12.5px;line-height:1.6;color:#5f6d65;overflow-wrap:anywhere}
+.ssrf-card.inside{border-left-color:#c0392b;background:#fff6f4}
+.ssrf-card-empty{border-left-color:#cdd5d0;background:#fafbfa}
+.ssrf-sim-controls{display:flex;justify-content:flex-end;margin-top:12px}
+
+/* Direct browser open vs. server-side preview */
+.ssrf-compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:14px}
+.ssrf-compare-col{display:flex;flex-direction:column;min-width:0}
+.ssrf-compare-label{margin-bottom:6px;font-size:12px;font-weight:700;color:#4f5e56}
+.ssrf-compare .ssrf-post{margin-top:0;flex:1}
+.ssrf-browser{flex:1;border:1px solid #dfe5e1;border-radius:8px;overflow:hidden;background:#fff;min-width:0}
+.ssrf-browser-bar{display:flex;align-items:center;gap:5px;padding:8px 10px;background:#eef1ef;border-bottom:1px solid #dfe5e1}
+.ssrf-browser-bar i{width:9px;height:9px;border-radius:50%;background:#cdd5d0}
+.ssrf-browser-bar span{margin-left:8px;flex:1;min-width:0;padding:4px 9px;border-radius:5px;background:#fff;font:11.5px 'DM Mono',monospace;color:#6b7a71;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ssrf-browser-body{padding:18px 16px}
+.ssrf-browser-body b{display:block;font-size:14px;color:#26352d}
+.ssrf-browser-body p{margin:6px 0 0;font-size:12.5px;line-height:1.6;color:#5f6d65}
+.ssrf-browser-body.fail b{color:#8a958e}
+.ssrf-browser-body.fail b::before{content:'⊘ ';color:#b4bdb7}
+.ssrf-explain{margin-top:12px}
+
+/* What the attacker got */
+.ssrf-loot{margin-top:12px;padding:12px 14px;border-radius:7px;background:#fff4e8;border:1px solid #f1d6b3;color:#8a5420;font-size:13px;line-height:1.7}
+.ssrf-loot ul{margin:6px 0;padding:0;list-style:none}
+.ssrf-loot li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.ssrf-loot li span{font-size:12.5px}
+.ssrf-loot code{font:12.5px 'DM Mono',monospace;background:#fbe7cf;padding:2px 6px;border-radius:4px;overflow-wrap:anywhere}
+.ssrf-loot p{margin:0;font-size:12.5px}
+.ssrf-reached{margin-top:12px;padding:10px 14px;border-radius:7px;background:#f6f8f7;border:1px solid #e3e8e5;color:#4f5e56;font-size:13px}
+.ssrf-reached b{margin-right:6px}
+
+/* Request trace and raw response */
+.ssrf-block-label{margin-top:14px;margin-bottom:6px;font-size:12px;font-weight:700;color:#4f5e56}
+.ssrf-block-label small{font-weight:500;color:#9aa49d;margin-left:6px}
+.ssrf-source{margin:0;padding:12px;border-radius:6px;background:#f6f8f7;border:1px solid #edf0ee;color:#4c5f55;font:12.5px/1.7 'DM Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto}
+.ssrf-trace{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.ssrf-trace dl{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0}
+.ssrf-trace dl div{display:flex;gap:8px;font-size:12.5px}
+.ssrf-trace dt{color:#8a958e}
+.ssrf-trace dd{margin:0;font:12.5px 'DM Mono','Noto Sans KR',monospace;color:#33443a}
+
+@media(max-width:900px){.ssrf-compare{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.ssrf-builder-row{flex-direction:column;gap:6px}.ssrf-builder-row>span{flex:none;padding-top:0}}

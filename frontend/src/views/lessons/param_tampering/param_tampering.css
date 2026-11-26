@@ -1,0 +1,51 @@
+/* Parameter Tampering lesson styles (layout from sqli.css, shared pieces from lab-common.css). */
+.pt-form-grid{display:grid;grid-template-columns:2fr 1fr 1.3fr;gap:10px;margin-bottom:16px}
+.pt-input{width:100%;box-sizing:border-box;border:1px solid #dfe5e1;border-radius:6px;padding:11px 12px;font-size:14px;color:#29372f;background:#fff;outline:none}
+.pt-input:focus{border-color:#75a990;box-shadow:0 0 0 3px #74a88e20}
+.pt-input:disabled{background:#f4f6f5;color:#8a958e;cursor:not-allowed}
+.pt-run{min-height:42px}
+
+/* Order bar: intercept switch on the left, order button on the right. */
+.pt-order-bar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:4px}
+/* .exercise-panel prefix: sqli.css sets `.exercise-panel label{display:block}`, which would hide the track. */
+.exercise-panel .pt-switch{position:relative;display:flex;align-items:center;gap:11px;cursor:pointer;margin:0}
+.pt-switch input{position:absolute;opacity:0;width:1px;height:1px}
+.pt-switch-track{position:relative;flex:0 0 40px;height:22px;border-radius:11px;background:#cfd8d3;transition:background .15s}
+.pt-switch-track:after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0003;transition:transform .15s}
+.pt-switch.on .pt-switch-track{background:#d9822b}
+.pt-switch.on .pt-switch-track:after{transform:translateX(18px)}
+.pt-switch input:focus-visible+.pt-switch-track{box-shadow:0 0 0 3px #d9822b40}
+.pt-switch input:disabled+.pt-switch-track{opacity:.6}
+.pt-switch-copy{display:flex;flex-direction:column;gap:2px}
+.pt-switch-copy b{font-size:14px;color:#3a4840}
+.pt-switch.on .pt-switch-copy b{color:#b0621a}
+.pt-switch-copy small{font-size:12px;font-weight:400;color:#8a958e}
+
+/* Intercept window styled like a proxy tool. */
+.pt-proxy{background:#1f2a25;border:1px solid #2f3d36;border-radius:9px;color:#dfe9e3;overflow:hidden;min-width:0}
+.pt-proxy-bar{display:flex;justify-content:space-between;align-items:center;padding:11px 18px;background:#16201b;border-bottom:1px solid #2f3d36;font:12px 'DM Mono',monospace}
+.pt-proxy-title{color:#f2b66d;font-weight:600}
+.pt-proxy-state{color:#9fb3a8}
+.pt-proxy-note{margin:0;padding:14px 18px 0;font-size:13px;line-height:1.75;color:#b9c7bf}
+.pt-proxy-note b{color:#f2b66d}
+.pt-proxy-head{margin:12px 18px 0;padding:12px 14px;background:#16201b;border-radius:6px;font:12.5px/1.75 'DM Mono',monospace;color:#9fb3a8;white-space:pre-wrap;overflow-wrap:anywhere}
+.pt-proxy-label{display:block;margin:14px 18px 6px;font-size:12px;font-weight:700;color:#f2b66d}
+.pt-proxy-body{display:block;width:calc(100% - 36px);margin:0 18px;box-sizing:border-box;resize:vertical;background:#0f1713;color:#eef6f1;border:1px solid #d9822b;border-radius:6px;padding:12px 14px;font:13.5px/1.6 'DM Mono',monospace;outline:none}
+.pt-proxy-body:focus{box-shadow:0 0 0 3px #d9822b40}
+.pt-proxy-actions{display:flex;justify-content:flex-end;gap:8px;padding:14px 18px 18px}
+.pt-proxy-actions button{border-radius:6px;padding:10px 16px;font-size:13px;font-weight:600;border:1px solid transparent}
+.pt-proxy-reset{background:none;color:#9fb3a8;border-color:#3a4a42!important}
+.pt-proxy-reset:disabled{opacity:.45;cursor:default}
+.pt-proxy-drop{background:#2c3832;color:#dfe9e3;border-color:#3a4a42!important}
+.pt-proxy-forward{background:#d9822b;color:#fff}
+.pt-dropped{background:#f4f6f5;border:1px solid #e3e8e5;color:#5f6d65}
+
+/* What the server actually received. */
+.pt-sent{margin-top:12px;border:1px solid #edf0ee;border-radius:6px;overflow:hidden}
+.pt-sent-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;background:#f6f8f7;border-bottom:1px solid #edf0ee}
+.pt-sent-head small{font-size:12px;color:#7b8a81}
+.pt-sent code{display:block;padding:10px 12px;font:13px 'DM Mono',monospace;color:#3d5247;overflow-wrap:anywhere}
+.pt-tampered{font-size:11px;font-weight:700;color:#b0621a;background:#fff1e2;border-radius:4px;padding:3px 7px}
+.pt-untouched{font-size:11px;color:#7b8a81}
+@media(max-width:700px){.pt-order-bar{flex-direction:column;align-items:stretch}}
+@media(max-width:700px){.pt-form-grid{grid-template-columns:1fr}}

@@ -3,12 +3,37 @@ services:
     build:
       context: ./frontend
     ports:
-      - "8080:5173"
+      - "127.0.0.1:8080:5173"
     volumes:
       - ./frontend:/app
       - /app/node_modules
     depends_on:
       - backend
+      - release_lab
+    networks:
+      - app_network
+
+  # lcw: 정적 파일 오배포 실습용 nginx (프론트엔드 /release-records/ 프록시 대상)
+  release_lab:
+    build: ./release_lab
+    networks:
+      - app_network
+
+  # lcw: Initialize only the fictional document fixtures in two named volumes.
+  document_seed:
+    image: python:3.12-slim
+    command: ["python", "-B", "/seed/seed.py"]
+    restart: "no"
+    network_mode: none
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - ./document_lab:/seed:ro
+      - document_public:/volumes/public
+      - document_archive:/volumes/archive
 
   backend:
     build:
@@ -17,13 +42,68 @@ services:
 #      - "5000:5000"
     volumes:
       - ./backend:/app
+      # lcw: Both teaching stores are readable, but cannot be written by Flask.
+      - document_public:/var/lib/vulnlab/documents/public:ro
+      - document_archive:/var/lib/vulnlab/documents/archive:ro
     env_file:
       - .env
     environment:
       MYSQL_HOST: db
+      MALICIOUS_UPLOAD_EXECUTOR_URL: http://executor:8081/run
     depends_on:
+      document_seed:
+        condition: service_completed_successfully
       db:
         condition: service_healthy
+      executor:
+        condition: service_healthy
+    networks:
+      - app_network
+      - execution_control
+      # kyg: SSRF 실습의 가상 내부 서비스(ssrf_internal)에 닿기 위한 전용 네트워크
+      - ssrf_lab
+
+  # kyg: SSRF 실습 전용 가상 내부 서비스. 외부 포트 없이 ssrf_lab(internal) 네트워크에만 연결한다.
+  # 다른 실습 컨테이너·DB·인터넷과 분리되어 있으며 권한 없는 사용자, 읽기 전용 파일시스템으로 실행한다.
+  ssrf_internal:
+    build:
+      context: ./backend/lessons/ssrf/internal_service
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 32
+    mem_limit: 64m
+    networks:
+      - ssrf_lab
+
+  # Taewan: 악성 파일 업로드 실습의 격리 실행기
+  executor:
+    build:
+      context: ./backend/lessons/malicious_file_upload/executor
+    image: shielder-lesson-executor:local
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    expose:
+      - "8081"
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid,nodev
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 64
+    mem_limit: 256m
+    networks:
+      - execution_control
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
   db:
     image: mysql:8.4
@@ -37,11 +117,24 @@ services:
 #      - "3306:3306"
     volumes:
       - mysql_data:/var/lib/mysql
+      # kyg_2: Brute Force 실습 테이블 초기화 SQL (새 볼륨에서만 실행됨)
+      - ./db/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p$${MYSQL_ROOT_PASSWORD}"]
       interval: 5s
       timeout: 5s
       retries: 20
+    networks:
+      - app_network
+
+networks:
+  app_network:
+  execution_control:
+    internal: true
+  ssrf_lab:
+    internal: true
 
 volumes:
   mysql_data:
+  document_public:
+  document_archive:
