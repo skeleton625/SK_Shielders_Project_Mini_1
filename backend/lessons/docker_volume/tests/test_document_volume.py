@@ -8,7 +8,7 @@ from unittest.mock import patch
 BACKEND = Path(__file__).resolve().parents[3]
 PROJECT = BACKEND.parent
 sys.path.insert(0, str(BACKEND))
-from lessons.docker_volume import vulnerable
+from lessons.docker_volume import vulnerable, secure
 from lessons.docker_volume.judge import evaluated
 
 try:
@@ -63,6 +63,45 @@ class FixtureTests(unittest.TestCase):
         self.mounts["archive"].rmdir()
         with self.assertRaises(FileNotFoundError):
             vulnerable.search_example("archive", "예매")
+
+    def test_visitor_policy_checks_before_filesystem_access(self):
+        with patch.object(vulnerable, "search_example") as search:
+            with self.assertRaises(secure.AccessDenied):
+                secure.search_documents("archive", "예매")
+            search.assert_not_called()
+        with patch.object(vulnerable, "read_exhibit") as read:
+            self.assertIsNone(secure.read_exhibit("sample"))
+            read.assert_not_called()
+        self.assertEqual(secure.read_exhibit("guide")["body"], "Public guide")
+        self.assertEqual(secure.search_documents("public", "예매")[0]["id"], "guide")
+
+    @unittest.skipUnless(Flask is not None, "Flask is not installed")
+    def test_archive_response_and_progress_are_real(self):
+        from lessons.docker_volume.routes import bp
+        app = Flask(__name__)
+        app.register_blueprint(bp)
+        client = app.test_client()
+        base = "/api/lessons/docker_volume"
+        initial = client.get(base + "/progress").get_json()["data"]["progress"]
+        self.assertEqual((initial["failures"], len(initial["hints"]), initial["total_hints"]), (0, 0, 3))
+        for count in range(1, 7):
+            response = client.get(base + "/search", query_string={"scope": "public", "q": "예매"})
+            state = response.get_json()["progress"]
+            self.assertEqual(state["failures"], count)
+            self.assertEqual(len(state["hints"]), count // 2)
+        denied = client.get(base + "/secure/search", query_string={"scope": "archive", "q": "예매"})
+        self.assertEqual(denied.status_code, 404)
+        self.assertEqual(denied.get_json()["progress"]["failures"], 6)
+        found = client.get(base + "/search", query_string={"scope": "archive", "q": "예매"}).get_json()
+        self.assertFalse(found["evaluation"]["success"])
+        self.assertEqual(found["data"]["rows"][0]["id"], "sample")
+        (self.mounts["archive"] / "settlement.csv").write_text("Updated fictional settlement", encoding="utf-8")
+        document = client.get(base + "/exhibit/sample").get_json()
+        self.assertEqual(document["data"]["body"], "Updated fictional settlement")
+        self.assertTrue(document["evaluation"]["success"])
+        self.assertTrue(document["progress"]["solved"])
+        self.assertEqual(client.get(base + "/secure/exhibit/sample").status_code, 404)
+        self.assertFalse(app.test_client().get(base + "/progress").get_json()["data"]["progress"]["solved"])
 
     @unittest.skipUnless(Flask is not None, "Flask is not installed")
     def test_api_reads_fixture_and_preserves_session_flow(self):

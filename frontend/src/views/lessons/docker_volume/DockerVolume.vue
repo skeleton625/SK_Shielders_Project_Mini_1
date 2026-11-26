@@ -6,44 +6,40 @@ import '../lab-common.css'
 import LessonCodeReview from '../LessonCodeReview.vue'
 import LessonScenario from '../LessonScenario.vue'
 
-const solved = ref(false)
+const progress = ref(null)
+const solved = computed(() => progress.value?.solved === true)
 const review = {
-  source: `docker-compose.yml, routes.py, vulnerable.py 발췌`,
-  before: `# docker-compose.yml: backend의 volumes 발췌
-- document_public:/var/lib/vulnlab/documents/public:ro
-- document_archive:/var/lib/vulnlab/documents/archive:ro
+  source: `routes.py, vulnerable.py 발췌`,
+  before: `# routes.py: 요청한 보관함을 사용하고 검색 이력으로 열람을 허용
+return _search(search_example, True, "volume_results")
+return _open_exhibit(key, read_exhibit, True, "volume_results")
 
-# routes.py: 검색 요청으로 받은 보관함을 사용
-rows = search_example(scope, query)
-session["volume_results"] = [row["id"] for row in rows]
-
-# 상세 조회: 검색 이력을 확인한 뒤 파일 읽기
-if key not in session.get("volume_results", []) or key not in EXHIBITS:
-    return jsonify(ok=False, error={"code": "missing_result", "message": "먼저 문서를 검색하세요."}), 404
-document = read_exhibit(key)
-
-# vulnerable.py: 선택한 볼륨의 실제 파일을 읽음
-body = path.read_text(encoding="utf-8").rstrip("\\n")`,
-  after: `# docker-compose.yml: 공개 자료실 서비스에는 공개 볼륨만 연결
-- document_public:/var/lib/vulnlab/documents/public:ro
-
-# routes.py: 일반 방문자의 검색 범위를 서버에서 결정
-rows = search_example("public", query)
-session["volume_results"] = [row["id"] for row in rows]
-
-# 상세 조회: 공개 여부를 확인한 후 파일 읽기
+# vulnerable.py: 보관함 또는 문서의 공개 여부를 검사하지 않음
 entry = EXHIBITS.get(key)
-if (entry is None or entry[0] != "public"
-        or key not in session.get("volume_results", [])):
-    return jsonify(ok=False, error={"code": "not_found", "message": "문서를 찾을 수 없습니다."}), 404
-document = read_exhibit(key)
-if document is None:
-    return jsonify(ok=False, error={"code": "not_found", "message": "문서를 찾을 수 없습니다."}), 404`,
+if entry is None:
+    return None
+path = _fixture(entry)
+if path is None:
+    return None
+body = path.read_text(encoding="utf-8").rstrip("\\n")`,
+  after: `# secure.py: 일반 방문자의 허용 범위를 확인
+PUBLIC_SCOPE = "public"
+
+def search_documents(scope, query):
+    if scope != PUBLIC_SCOPE:
+        raise AccessDenied("Visitor cannot read this document scope")
+    return vulnerable.search_example(scope, query)
+
+def read_exhibit(key):
+    entry = vulnerable.EXHIBITS.get(key)
+    if entry is None or entry[0] != PUBLIC_SCOPE:
+        return None
+    return vulnerable.read_exhibit(key)`,
   defense: [
-    'Docker Compose에서 공개 서비스에 필요한 document_public만 연결합니다. 내부 백업을 관리하는 서비스와 공개 서비스를 분리하면 파일 접근 범위도 제한할 수 있습니다.',
-    '읽기 전용 마운트는 파일 쓰기를 제한하는 설정입니다. 읽을 수 있는 파일을 방문자에게 제공할 권한이 있는지는 서버가 별도로 확인해야 합니다.',
-    '검색과 상세 조회에서 각각 사용자의 권한과 문서의 공개 여부를 확인합니다. 검색 이력만으로 열람 권한을 부여하지 않습니다.',
-    '회귀 테스트에서는 공개 문서의 정상 열람, 비공개 문서의 목록 제외, 상세 응답에서 비공개 본문 미반환을 각각 확인합니다.',
+    '공개 서비스에 필요한 볼륨만 연결하면 서버 자체의 파일 접근 범위를 줄일 수 있습니다.',
+    '읽기 전용 마운트는 파일 쓰기를 제한하는 설정이며 웹 방문자의 문서 열람 권한을 판단하지 않습니다.',
+    '검색과 상세 열람에서 각각 방문자의 허용 범위를 확인합니다. 검색 이력만으로 열람 권한을 부여하지 않습니다.',
+    '안전한 비교 API에서는 공개 문서는 정상적으로 반환되고, 내부 백업 검색 및 상세 열람은 실제 파일을 읽기 전에 차단됩니다.',
   ],
 }
 
@@ -71,7 +67,7 @@ const sent = ref('')
 const result = ref(null)
 const status = ref(0)
 const error = ref('')
-const busy = ref(false)
+const busy = ref(true)
 
 async function load() {
   loadError.value = ''
@@ -81,18 +77,34 @@ async function load() {
     lesson.value = body.data
   } catch { loadError.value = '실습 정보를 불러오지 못했습니다.' }
 }
-onMounted(() => { if (!lesson.value) load() })
+async function loadProgress() {
+  try {
+    const response = await fetch(base + '/progress', { cache: 'no-store' })
+    const body = await response.json()
+    if (!response.ok || !body.ok) throw new Error()
+    progress.value = body.data.progress
+  } catch {
+    error.value = '진행 상태를 불러오지 못했습니다. 서버 연결을 확인하세요.'
+  } finally {
+    busy.value = false
+  }
+}
+onMounted(() => {
+  if (!lesson.value) load()
+  loadProgress()
+})
 
 async function run(url, searching) {
+  if (busy.value) return
   busy.value = true
   error.value = ''
   if (searching) rows.value = []
   sent.value = url
   try {
-    const r = await fetch(url)
+    const r = await fetch(url, { cache: 'no-store' })
     status.value = r.status
     result.value = await r.json()
-    if (r.ok && result.value?.evaluation?.success === true) solved.value = true
+    if (result.value?.progress) progress.value = result.value.progress
     if (searching && r.ok) rows.value = result.value.data.rows
   } catch {
     result.value = null
@@ -188,7 +200,7 @@ function search() {
 
         <article class="panel exercise-panel">
           <div class="exercise-title"><div><div class="eyebrow muted">PRACTICE</div><h2>공개 자료실</h2></div><span class="method-pill">GET</span></div>
-          <p class="exercise-description">현재 역할은 일반 방문자입니다. 같은 역할에서 검색 결과에 표시된 공개 대상과 상세 응답을 비교하세요. 문서가 목록에 나타난 시점과 본문까지 전달된 시점을 구분해 보세요.</p>
+          <p class="exercise-description">이 실습은 로그인 없이 모든 요청을 일반 방문자의 요청으로 가정합니다. 검색 결과에 표시된 공개 대상과 상세 응답을 비교하세요. 문서가 목록에 나타난 시점과 본문까지 전달된 시점을 구분해 보세요.</p>
           <form @submit.prevent="search">
             <div class="lab-field-stack">
               <div><label for="dv-query">검색어 (q)</label><div class="input-row"><input id="dv-query" v-model="query" required maxlength="80" autocomplete="off" /></div></div>
@@ -224,8 +236,18 @@ function search() {
 
       <aside class="lab-aside">
         <article class="panel info-panel"><div class="aside-title"><span class="aside-symbol">⌁</span><h3>취약점 정보</h3></div><div class="info-item"><small>분류</small><b>접근 제어 누락</b></div><div class="info-item"><small>요청 방식</small><b><span class="method-dot">GET</span> HTTP GET</b></div><div class="info-item"><small>대상 기능</small><b>공개 자료실</b></div><div class="info-item"><small>저장 방식</small><b>Named Volume (:ro)</b></div></article>
-        <article class="panel tip-panel"><div class="tip-heading"><span>✦</span> 학습 힌트</div><p>검색 결과를 받았다는 사실만으로 그 문서의 본문을 읽을 권한이 생기는지 생각해 보세요.</p></article>
-        <div class="safety-note"><span>ⓘ</span><p>이 실습은 로컬 교육 환경에서만 사용하세요.</p></div>
+        <article class="panel tip-panel">
+          <div class="tip-heading"><span>✦</span> 학습 힌트</div>
+          <template v-if="progress">
+            <p v-if="progress.solved">실습을 완료했습니다. 안전한 코드 비교와 코드 리뷰를 살펴보세요.</p>
+            <ol v-if="progress.hints.length" class="lab-hints"><li v-for="hint in progress.hints" :key="hint">{{ hint }}</li></ol>
+            <p v-if="!progress.solved && progress.next_hint_in">{{ progress.next_hint_in }}번 더 실패하면 다음 힌트가 공개됩니다. ({{ progress.hints.length }}/{{ progress.total_hints }})</p>
+            <p v-else-if="!progress.solved && !progress.next_hint_in">모든 힌트가 공개되었습니다. ({{ progress.hints.length }}/{{ progress.total_hints }})</p>
+            <div class="tip-divider"></div><small>실패 {{ progress.failures }}회 · 힌트는 {{ progress.failures_per_hint }}번 실패할 때마다 하나씩 공개됩니다.</small>
+          </template>
+          <p v-else>요청을 보내면 진행 상황에 따라 힌트가 공개됩니다.</p>
+        </article>
+        <div class="safety-note"><span>ⓘ</span><p>실습용 공개 문서와 가상 정산 백업만 사용합니다. 로컬 교육 환경에서만 사용하세요.</p></div>
       </aside>
     </div>
   </div>
