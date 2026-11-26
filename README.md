@@ -152,6 +152,7 @@ SK_Shielders_Project_Mini_1/
 | lcw | 정적 파일 오배포 | `/lessons/static-release` | `/release-records/*` (release_lab nginx) |
 | ljh | Brute Force | `/lessons/brute_force` | `/api/labs/brute_force/*` |
 | ljh | Mass Assignment | `/lessons/mass_assignment` | `/api/labs/mass_assignment/*` |
+| inseok | IDOR | `/lessons/idor/get` | `/api/labs/idor/*` |
 
 대시보드의 실습 개수는 화면에 있는 카드 수로 계산합니다.
 
