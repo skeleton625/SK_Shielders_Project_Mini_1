@@ -331,18 +331,8 @@ onMounted(loadState)
           <div class="exercise-title"><div><div class="eyebrow muted">PRACTICE</div><h2>가짜 ARP 응답 보내기</h2></div><span class="method-pill">ARP</span></div>
           <p class="exercise-description">누구의 캐시를, 어떤 IP가 어떤 MAC이라고 속일지 정해 ARP 응답을 보냅니다.</p>
 
-          <details class="arp-builder">
-            <summary class="arp-builder-head"><b>입력 도우미</b><small>중간자가 되려면 양쪽을 모두 오염시켜야 합니다</small><span class="arp-builder-toggle" aria-hidden="true"></span></summary>
-            <ul class="arp-pieces">
-              <li><b>피해자</b>에게 → <code>게이트웨이 IP({{ hosts.gateway.ip }})</code> 는 <code>공격자 MAC({{ hosts.attacker.mac }})</code> 이라고 보냅니다. 피해자가 외부로 보내는 요청이 공격자에게 옵니다.</li>
-              <li><b>게이트웨이</b>에게 → <code>피해자 IP({{ hosts.victim.ip }})</code> 는 <code>공격자 MAC({{ hosts.attacker.mac }})</code> 이라고 보냅니다. 외부에서 돌아오는 응답이 공격자에게 옵니다.</li>
-              <li>공격자는 자기 MAC을 바꾸지 않습니다. 상대의 캐시에 적힌 "IP → MAC" 짝을 내 MAC으로 바꾸는 것입니다.</li>
-              <li>한 방향만 보내면 반대쪽 트래픽은 여전히 공격자를 거치지 않습니다.</li>
-            </ul>
-          </details>
-
           <form class="arp-form" @submit.prevent="sendReply">
-            <div class="arp-field"><span class="arp-field-label">① 대상 (캐시를 속일 호스트)</span>
+            <div class="arp-field"><span class="arp-field-label">① 대상 (캐시를 속일 대상)</span>
               <div class="arp-chips" role="radiogroup">
                 <button v-for="opt in targetOptions" :key="opt.id" type="button" role="radio" :aria-checked="replyTarget === opt.id" class="arp-chip" :class="{ selected: replyTarget === opt.id }" @click="replyTarget = opt.id">{{ opt.label }}</button>
               </div>
