@@ -64,13 +64,18 @@ const view = ref('vulnerable')
 const progress = ref(null)
 
 // 트래픽 변조 입력
-const tamper = ref({})
 
 const liveTables = computed(() => result.value?.data.network.tables || baseTables.value)
 const status = computed(() => result.value?.data.status || { victim_to_gateway: false, gateway_to_victim: false, full: false })
 const shown = computed(() => (view.value === 'secure' && secureResult.value ? secureResult.value : result.value))
 // 트래픽 가로채기·변조 결과 (포이즈닝 결과와 별도로 실행·보관)
 const traffic = ref(null)
+// 피해자가 보내는 요청을 가로채기 전에는 Intercept 창을 보여 주지 않는다.
+const captured = ref(false)
+function captureTraffic() {
+  restoreTamper()
+  captured.value = true
+}
 const trafficLoading = ref(false)
 const trafficError = ref('')
 // 실습 완료 후 보여 주는 방지 방법: 같은 공격에서 방어가 없을 때와 있을 때의 상태 비교
@@ -145,12 +150,14 @@ function sendReply() {
   const reply = { target: replyTarget.value, claim_ip: replyClaimIp.value, claim_mac: replyClaimMac.value }
   replies.value = [...replies.value, reply]
   traffic.value = null
+  captured.value = false
   run({ replies: replies.value, forwarding: forwarding.value })
 }
 
 function removeReply(index) {
   replies.value = replies.value.filter((_, i) => i !== index)
   traffic.value = null
+  captured.value = false
   if (replies.value.length) run({ replies: replies.value, forwarding: forwarding.value })
   else { result.value = null; secureResult.value = null }
 }
@@ -159,8 +166,9 @@ function resetAttack() {
   replies.value = []
   result.value = null
   secureResult.value = null
-  tamper.value = {}
+  restoreTamper()
   traffic.value = null
+  captured.value = false
   trafficError.value = ''
   error.value = ''
 }
@@ -182,8 +190,62 @@ async function sendTraffic() {
 function hostLabel(name) { return hosts.value ? hosts.value[name].label : name }
 function macOf(name) { return hosts.value ? hosts.value[name].mac : '' }
 function isAttackerMac(mac) { return mac === attackerMac.value }
+// 가로챈 요청 전체(요청 줄·헤더·본문)를 텍스트로 편집한다.
+const HEADER_KEYS = ['method', 'path', 'host', 'cookie']
+const rawPacket = ref('')
+function packetText(message) {
+  return `${message.method} ${message.path} HTTP/1.1${NL}Host: ${message.host}${NL}Cookie: ${message.cookie}${NL}${NL}` +
+    orderedKeys(message.fields).map(k => `${k}=${message.fields[k]}`).join(NL)
+}
+function restoreTamper() {
+  if (baseMessage.value) rawPacket.value = packetText(baseMessage.value)
+}
+// 편집한 텍스트를 요청 줄·헤더·본문으로 나눈다. 형식이 깨지면 error 를 돌려준다.
+const parsedPacket = computed(() => {
+  const lines = rawPacket.value.replace(/\r/g, '').split(NL)
+  const first = (lines[0] || '').trim().split(/\s+/)
+  if (first.length < 2 || !first[0] || !first[1].startsWith('/')) return { error: '첫 줄은 "메서드 경로 HTTP/1.1" 형식이어야 합니다.' }
+  const result = { method: first[0], path: first[1], host: '', cookie: '', fields: {} }
+  let i = 1
+  for (; i < lines.length && lines[i].trim() !== ''; i++) {
+    const colon = lines[i].indexOf(':')
+    if (colon < 0) return { error: `헤더 형식이 올바르지 않습니다: ${lines[i]}` }
+    const name = lines[i].slice(0, colon).trim().toLowerCase()
+    if (name === 'host' || name === 'cookie') result[name] = lines[i].slice(colon + 1).trim()
+  }
+  for (const line of lines.slice(i + 1)) {
+    if (!line.trim()) continue
+    const eq = line.indexOf('=')
+    if (eq < 0) return { error: `본문은 "이름=값" 형식이어야 합니다: ${line}` }
+    result.fields[line.slice(0, eq).trim()] = line.slice(eq + 1).trim()
+  }
+  return result
+})
+const packetError = computed(() => parsedPacket.value.error || '')
+// 서버로 넘길 변조 내용 (바뀌지 않은 값은 서버가 무시한다)
+const tamper = computed(() => {
+  const p = parsedPacket.value
+  if (p.error) return {}
+  const out = {}
+  for (const k of HEADER_KEYS) if (p[k]) out[k] = p[k]
+  for (const k of tamperable.value) if (p.fields[k]) out[k] = p.fields[k]
+  return out
+})
+const editedKeys = computed(() => {
+  const base = baseMessage.value
+  if (!base) return []
+  const t = tamper.value
+  return [...HEADER_KEYS.filter(k => t[k] && t[k] !== base[k]), ...tamperable.value.filter(k => t[k] && t[k] !== base.fields[k])]
+})
+const packetRows = computed(() => Math.max(9, rawPacket.value.split(NL).length + 1))
+// 서버 JSON은 키가 알파벳순으로 오므로, 실제 요청 본문 순서로 다시 정렬한다.
+const FIELD_ORDER = ['from_account', 'to_account', 'amount', 'memo']
+function orderedKeys(fields) {
+  const keys = Object.keys(fields || {})
+  return [...FIELD_ORDER.filter(k => keys.includes(k)), ...keys.filter(k => !FIELD_ORDER.includes(k))]
+}
 function fieldLabel(key) {
-  return { from_account: '출금 계좌', to_account: '수취 계좌', amount: '이체 금액', memo: '메모' }[key] || key
+  return { from_account: '출금 계좌', to_account: '수취 계좌', amount: '이체 금액', memo: '메모', method: '요청 메서드', path: '요청 경로', host: 'Host 헤더', cookie: 'Cookie 헤더' }[key] || key
 }
 
 async function loadState() {
@@ -195,6 +257,7 @@ async function loadState() {
       externalServer.value = body.data.external_server
       baseMessage.value = body.data.base_message
       tamperable.value = body.data.tamperable
+      restoreTamper()
       if (body.progress) progress.value = body.progress
       resetForm()
     }
@@ -482,25 +545,40 @@ onMounted(loadState)
         <article v-if="status.full" class="panel exercise-panel" :class="{ refreshing: trafficLoading }" :aria-busy="trafficLoading">
           <div class="exercise-title"><div><div class="eyebrow muted">MITM</div><h2>트래픽 가로채기 · 변조</h2></div><span class="method-pill">POST</span></div>
           <div class="arp-traffic-box">
-            <p class="arp-traffic-desc">피해자가 외부 그룹웨어 서버로 보내는 이체 결재 요청입니다. 포워딩을 켜면 공격자가 가로챈 뒤 되전달해 통신이 끊기지 않습니다. 가로챈 평문에서 수취 계좌·금액을 바꿔 서버로 보낼 수 있습니다.</p>
-            <label class="arp-forward"><input type="checkbox" v-model="forwarding" /> IP 포워딩 (끄면 통신 차단 = 서비스 거부)</label>
-            <div v-if="baseMessage" class="arp-tamper">
-              <div v-for="key in tamperable" :key="key" class="arp-tamper-field">
-                <label :for="`tamper-${key}`">{{ fieldLabel(key) }} 변조</label>
-                <input :id="`tamper-${key}`" v-model="tamper[key]" class="arp-input" :placeholder="baseMessage.fields[key]" autocomplete="off" />
+            <template v-if="!captured">
+              <p class="arp-traffic-desc">피해자가 곧 외부 그룹웨어 서버로 이체 결재 요청을 보냅니다. 양방향 포이즈닝으로 피해자와 게이트웨이 사이의 프레임이 모두 공격자를 거치게 되었으니, 전송되는 데이터를 가로채 보세요.</p>
+              <div class="arp-actions">
+                <button type="button" class="run-button arp-capture-button" :disabled="!baseMessage" @click="captureTraffic">
+                  <span class="run-label run-idle">전송되는 데이터 가로채기 <span class="run-arrow">→</span></span>
+                </button>
               </div>
-            </div>
-            <div class="arp-actions">
-              <button type="button" class="run-button" :class="{ busy: trafficLoading }" :disabled="trafficLoading" :aria-busy="trafficLoading" @click="sendTraffic">
-                <span class="run-label run-idle" :aria-hidden="trafficLoading">피해자가 이체 요청 전송 <span class="run-arrow">→</span></span>
-                <span class="run-label run-busy" :aria-hidden="!trafficLoading">전송 중…</span>
-              </button>
+            </template>
+            <p v-else class="arp-traffic-desc">오염된 ARP 캐시 때문에 피해자가 외부 그룹웨어 서버로 보내는 이체 결재 요청이 공격자에게 먼저 도착했습니다. 아래 가로챈 원본 요청에서 <b>수취 계좌 · 금액 · 메모</b> 값을 비롯해 요청 전체를 직접 고친 뒤 게이트웨이로 넘겨 보세요.</p>
+            <div v-if="baseMessage && captured" class="arp-intercept-window">
+              <div class="arp-intercept-bar">
+                <span class="arp-intercept-dot"></span><b>Intercept</b>
+                <span class="arp-intercept-route">{{ hosts ? hosts.victim.ip : '' }} → {{ baseMessage.host }}</span>
+                <span v-if="editedKeys.length" class="arp-intercept-badge">{{ editedKeys.length }}개 필드 변조됨</span>
+              </div>
+              <textarea v-model="rawPacket" class="arp-packet arp-packet-edit" :rows="packetRows" spellcheck="false" autocomplete="off" aria-label="가로챈 요청 편집"></textarea>
+              <div v-if="packetError" class="arp-packet-error">{{ packetError }}</div>
+              <div v-else-if="editedKeys.length" class="arp-packet-changes">변조한 값: <b v-for="k in editedKeys" :key="k">{{ fieldLabel(k) }}</b></div>
+              <div class="arp-intercept-foot">
+                <label class="arp-forward"><input type="checkbox" v-model="forwarding" /> IP 포워딩 (끄면 요청을 버려 통신 차단 = 서비스 거부)</label>
+                <div class="arp-actions">
+                  <button type="button" class="arp-ghost" :disabled="!editedKeys.length || trafficLoading" @click="restoreTamper">원래 값으로</button>
+                  <button type="button" class="run-button" :class="{ busy: trafficLoading }" :disabled="trafficLoading || !!packetError" :aria-busy="trafficLoading" @click="sendTraffic">
+                    <span class="run-label run-idle" :aria-hidden="trafficLoading">{{ forwarding ? (editedKeys.length ? '변조한 요청 전달' : '요청 그대로 전달') : '요청 버리기' }} <span class="run-arrow">→</span></span>
+                    <span class="run-label run-busy" :aria-hidden="!trafficLoading">전송 중…</span>
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
 
           <template v-if="traffic">
             <div class="arp-block-label">① 피해자가 보낸 원본 요청</div>
-            <pre class="arp-packet">{{ traffic.original.method }} {{ traffic.original.path }} HTTP/1.1{{ NL }}Host: {{ traffic.original.host }}{{ NL }}Cookie: {{ traffic.original.cookie }}{{ NL }}{{ NL }}{{ Object.entries(traffic.original.fields).map(([k,v]) => k + '=' + v).join(NL) }}</pre>
+            <pre class="arp-packet">{{ traffic.original.method }} {{ traffic.original.path }} HTTP/1.1{{ NL }}Host: {{ traffic.original.host }}{{ NL }}Cookie: {{ traffic.original.cookie }}{{ NL }}{{ NL }}{{ orderedKeys(traffic.original.fields).map(k => k + '=' + traffic.original.fields[k]).join(NL) }}</pre>
 
             <div class="arp-block-label">② 프레임 전달 경로</div>
             <ol class="arp-hop-list">
@@ -516,8 +594,12 @@ onMounted(loadState)
                 <table>
                   <thead><tr><th>필드</th><th>피해자가 보낸 값</th><th>서버가 받은 값</th></tr></thead>
                   <tbody>
-                    <tr v-for="(v, k) in traffic.original.fields" :key="k" :class="{ changed: traffic.tampered_keys.includes(k) }">
-                      <td>{{ fieldLabel(k) }}</td><td>{{ v }}</td>
+                    <tr v-for="k in HEADER_KEYS.filter(h => traffic.tampered_keys.includes(h))" :key="k" class="changed">
+                      <td>{{ fieldLabel(k) }}</td><td>{{ traffic.original[k] }}</td>
+                      <td>{{ traffic.server_received ? traffic.server_received[k] : '(전달 안 됨)' }}<em>← 변조</em></td>
+                    </tr>
+                    <tr v-for="k in orderedKeys(traffic.original.fields)" :key="k" :class="{ changed: traffic.tampered_keys.includes(k) }">
+                      <td>{{ fieldLabel(k) }}</td><td>{{ traffic.original.fields[k] }}</td>
                       <td>{{ traffic.server_received ? traffic.server_received.fields[k] : '(전달 안 됨)' }}<em v-if="traffic.tampered_keys.includes(k)">← 변조</em></td>
                     </tr>
                   </tbody>
