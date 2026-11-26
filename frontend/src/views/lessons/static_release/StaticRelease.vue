@@ -129,6 +129,7 @@ async function verify() {
         <p>빌드 컨텍스트는 Docker 빌드에서 사용할 수 있는 파일의 범위입니다. 빌드 컨텍스트에 파일이 있다는 것만으로 외부에 공개되는 것은 아닙니다. 하지만 Dockerfile이 내부 자료를 이미지에 복사하고 Nginx가 그 위치의 파일을 외부 요청에 제공하면 비공개 자료가 노출됩니다. 이미지에 포함되는 단계와 HTTP로 제공되는 단계는 서로 구분해야 합니다.</p>
       </article>
       <article class="panel cause-panel">
+        <div class="lesson-block-title"><span>CAUSE</span><h3>주요 발생 원인</h3></div>
         <div class="cause-row">
           <span class="cause-number">A</span>
           <div>
