@@ -1,0 +1,14 @@
+{
+  "intro": "CORS(Cross-Origin Resource Sharing) 오설정은 서버가 신뢰할 수 없는 출처의 웹 페이지에도 응답 읽기를 허용해, 다른 사이트의 스크립트가 로그인한 사용자의 데이터를 가져갈 수 있게 되는 취약점입니다.",
+  "cause": "서버가 요청의 Origin 값을 정확히 비교하지 않고 반사하거나, 문자열 포함·접두사 비교로 허용 여부를 정하거나, null 출처를 허용한 채 자격 증명까지 허용할 때 발생합니다.",
+  "hints": [
+    "실행 위치를 '정상 사이트'와 '공격자 사이트'로 각각 바꿔 보내 보고, 응답의 Access-Control-Allow-Origin 헤더가 어떻게 달라지는지 비교해 보세요. 서버는 요청의 Origin 값을 보고 허용 여부를 정합니다.",
+    "피해자의 로그인 정보를 가져오려면 쿠키가 함께 가야 하므로 credentials: 'include' 가 필요합니다. 서버가 출처를 '정확히 같은지'가 아니라 'vuln-bank.local 이라는 글자가 들어 있는지'로 검사하고 있을 수 있습니다.",
+    "공격자 사이트 주소를 https://vuln-bank.local.attacker.example 처럼 정하면 검사 문자열을 포함하면서도 공격자가 소유한 도메인이 됩니다. 또는 실행 위치를 sandbox iframe으로 바꾸면 Origin이 null이 됩니다."
+  ],
+  "defense": [
+    "허용할 출처는 scheme·host·port까지 정확히 일치하는 허용 목록으로 비교하고, 요청의 Origin을 검사 없이 그대로 반사하지 않습니다. 정규식을 쓴다면 ^…$ 앵커와 점(.) 이스케이프를 반드시 넣습니다.",
+    "Origin: null 은 sandbox iframe, 로컬 파일, 리다이렉트 등 공격자가 쉽게 만들 수 있으므로 허용하지 않습니다. 쿠키·토큰이 필요한 API에는 와일드카드(*)나 반사를 쓰지 말고, Access-Control-Allow-Credentials 는 꼭 필요한 출처에만 허용합니다.",
+    "출처마다 응답이 달라지면 Vary: Origin 헤더를 붙여 캐시 오염을 막고, 세션 쿠키는 SameSite=Lax 또는 Strict 로 설정합니다. CORS는 읽기 제한일 뿐 인증·인가를 대신하지 않으므로, 민감한 API는 서버 측 권한 확인과 CSRF 방어를 함께 적용합니다."
+  ]
+}

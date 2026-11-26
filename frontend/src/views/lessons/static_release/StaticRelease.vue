@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import '../sqli/sqli.css'
 import '../lab-common.css'
 import LessonCodeReview from '../LessonCodeReview.vue'
+import LessonScenario from '../LessonScenario.vue'
 
 const solved = ref(false)
 const review = {
@@ -101,6 +102,9 @@ function verify() {
     </section>
     <div v-else class="lab-grid">
       <div class="lab-main">
+        <LessonScenario title="예매 서비스 버전 1.4 배포">
+          <b>Vuln Cinema</b> 운영팀은 버전 1.4의 공개 릴리스 노트와 내부 검수 메모를 함께 관리합니다. 사용자에게 승인된 자료는 공개 릴리스 노트 한 건입니다. 배포 담당자는 Docker 이미지와 Nginx 설정으로 문서를 제공합니다. 당신은 배포 전 보안 점검 담당자로서 웹 서버가 공개 승인 범위를 지키는지, 내부 검수 메모가 일반 방문자의 응답에 포함되는지 확인해야 합니다.
+        </LessonScenario>
         <article class="panel objective-panel"><div class="panel-title"><span class="panel-icon target-icon">◎</span><div><h2>실습 목표</h2><p>공개 범위와 실제 응답을 비교하세요.</p></div></div><div class="objective-steps"><div><span>01</span><p>공개 릴리스 노트를 읽습니다.</p></div><div><span>02</span><p>문서 대장과 공개 범위를 비교합니다.</p></div><div><span>03</span><p>관찰한 검수 번호를 기록합니다.</p></div></div></article><article class="panel exercise-panel"><div class="exercise-title"><div><div class="eyebrow muted">PRACTICE</div><h2>서비스 배포 안내</h2></div><span class="method-pill">GET</span></div><p class="exercise-description">현재 버전 1.4 · 공개 승인을 받은 문서는 릴리스 노트 한 건입니다. 문서 대장을 읽고 일반 방문자가 볼 수 있는 범위를 확인하세요.</p>
           <div class="request-preview"><div class="preview-label">공개 문서 주소</div><code><span>GET</span> /release-records/1.4/public.txt</code></div>
           <div class="lab-actions"><a class="run-button lab-link-button" href="/release-records/1.4/public.txt" target="_blank" rel="noopener"><span class="run-label">릴리스 노트 보기 (새 탭) <span class="run-arrow">↗</span></span></a></div>
