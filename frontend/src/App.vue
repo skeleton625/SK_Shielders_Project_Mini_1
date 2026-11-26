@@ -233,7 +233,7 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
             <span class="card-icon">{…}</span><span class="card-body"><span class="card-meta"><span class="badge">접근 제어</span></span><strong>Mass Assignment</strong><small>회원가입 요청에 폼에 없는 필드를 더했을 때, 서버가 그 값을 저장해 권한이 바뀌는 과정을 가상 계정으로 실습합니다.</small></span><span class="card-arrow">↗</span>
           </button>
           <button class="lesson-card" @click="navigate('/lessons/idor/get')">
-            <span class="card-icon">ID</span><span class="card-body"><span class="card-meta"><span class="badge">접근 제어</span></span><strong>IDOR</strong><small>객체별 접근 권한 검증의 중요성을 확인합니다.</small></span><span class="card-arrow">↗</span>
+            <span class="card-icon">ID</span><span class="card-body"><span class="card-meta"><span class="badge">접근 제어</span></span><strong>IDOR(Insecure Direct Object Reference)</strong><small>객체별 접근 권한 검증의 중요성을 확인합니다.</small></span><span class="card-arrow">↗</span>
           </button>
         </div>
       </section>
