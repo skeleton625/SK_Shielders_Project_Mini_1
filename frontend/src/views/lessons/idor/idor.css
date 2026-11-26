@@ -7,13 +7,23 @@
 }
 
 .idor-panel h2 {
-  color: #204d3b;
-  margin-bottom: 16px;
+  margin: 0 0 16px;
+  color: #303d36;
+  font-size: var(--lesson-title-size, 23px);
+  letter-spacing: -.04em;
+}
+
+.idor-panel h3 {
+  margin: 20px 0 8px;
+  color: #33433a;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .idor-panel p {
   line-height: 1.8;
-  color: #555;
+  color: #5f6d65;
+  font-size: 14px;
 }
 
 .idor-panel input {
@@ -44,6 +54,7 @@
 }
 
 .idor-panel pre {
+  font: 12.5px/1.7 'DM Mono', monospace;
   background: #f3f5f2;
   padding: 16px;
   border-radius: 8px;
@@ -116,11 +127,6 @@
 .reading-section .reading-cards > .panel {
     padding: 24px;
     border-radius: 12px;
-}
-
-.reading-section p {
-    line-height: 1.9;
-    font-size: 15px;
 }
 
 .reading-section .reading-cards h3 {
