@@ -204,4 +204,3 @@ docker inspect (docker compose ps -q backend) --format '{{range .Mounts}}{{print
 
 - [docs/ARCHITECTURE_1.md](docs/ARCHITECTURE_1.md), [docs/ARCHITECTURE_2.md](docs/ARCHITECTURE_2.md): 초기 아키텍처 설계
 - [docs/DB.md](docs/DB.md): DB 초기화 가이드
-- 이전 README: [README.bak.md](README.bak.md)
