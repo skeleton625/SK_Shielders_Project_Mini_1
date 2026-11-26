@@ -105,7 +105,7 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
   <div class="app-shell">
     <aside class="sidebar">
       <button class="brand" @click="navigate('/')" aria-label="홈으로 이동">
-        <span class="brand-mark">V</span><span>VULN<span class="brand-light">LAB</span></span>
+        <span class="brand-mark">V</span><span>VULN<span class="brand-light">QUEST</span></span>
       </button>
       <div class="side-caption">학습 메뉴</div>
       <button class="nav-link" :class="{ active: isHome }" @click="navigate('/')">
@@ -189,13 +189,13 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
     </aside>
 
     <main class="main-area">
-      <header class="topbar"><div class="breadcrumb">Vuln Lab <span>/</span> {{ pageTitle }}</div><div class="top-tag"><span class="online-dot"></span> 로컬 학습 환경</div></header>
+      <header class="topbar"><div class="breadcrumb">VulnQuest <span>/</span> {{ pageTitle }}</div><div class="top-tag"><span class="online-dot"></span> 로컬 학습 환경</div></header>
 
       <section v-if="isHome" class="content home-content">
         <div class="hero">
           <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-dot"></span> WEB SECURITY TRAINING</div>
             <h1>안전한 실습으로<br />웹 취약점을 배워보세요.</h1>
-            <p>Vuln Lab은 웹 보안 취약점의 원리와 영향을 직접 확인하고,<br class="desktop-break" /> 안전한 개발 방법을 학습하기 위한 로컬 실습 환경입니다.</p>
+            <p>VulnQuest는 웹 보안 취약점의 원리와 영향을 직접 확인하고,<br class="desktop-break" /> 안전한 개발 방법을 학습하기 위한 로컬 실습 환경입니다.</p>
             <button class="primary-button" @click="navigate('/lessons/sqli/get')">실습 시작하기 <span>→</span></button>
           </div>
           <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="shield"><span>⌑</span><i></i></div><div class="art-chip chip-top">&lt;safe /&gt;</div><div class="art-chip chip-bottom">● isolated lab</div></div>
@@ -233,7 +233,7 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
             <span class="card-icon">{…}</span><span class="card-body"><span class="card-meta"><span class="badge">접근 제어</span></span><strong>Mass Assignment</strong><small>회원가입 요청에 폼에 없는 필드를 더했을 때, 서버가 그 값을 저장해 권한이 바뀌는 과정을 가상 계정으로 실습합니다.</small></span><span class="card-arrow">↗</span>
           </button>
           <button class="lesson-card" @click="navigate('/lessons/idor/get')">
-            <span class="card-icon">ID</span><span class="card-body"><span class="card-meta"><span class="badge">접근 제어</span></span><strong>IDOR</strong><small>객체별 접근 권한 검증의 중요성을 확인합니다.</small></span><span class="card-arrow">↗</span>
+            <span class="card-icon">ID</span><span class="card-body"><span class="card-meta"><span class="badge">접근 제어</span></span><strong>IDOR(Insecure Direct Object Reference)</strong><small>객체별 접근 권한 검증의 중요성을 확인합니다.</small></span><span class="card-arrow">↗</span>
           </button>
         </div>
       </section>
