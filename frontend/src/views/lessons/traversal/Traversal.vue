@@ -116,6 +116,7 @@ onMounted(async () => {
         <p>파일 조회 기능은 일반적으로 서버에 지정된 기본 디렉터리와 사용자가 요청한 경로를 이용해 조회 대상을 결정합니다. 기본 디렉터리를 지정하는 것만으로 접근 범위가 제한되지는 않습니다. 현재 실습에서는 사용자 입력과 public 디렉터리를 결합해 최종 파일 시스템 경로를 구합니다. 실습 자료실 전체 범위는 검사하지만 일반 방문자에게 허용된 public 범위는 검사하지 않아 내부 자료가 응답으로 전달됩니다.</p>
       </article>
       <article class="panel cause-panel">
+        <div class="lesson-block-title"><span>CAUSE</span><h3>주요 발생 원인</h3></div>
         <div class="cause-row">
           <span class="cause-number">A</span>
           <div>

@@ -155,6 +155,7 @@ function search() {
         <p v-if="lesson">{{ lesson.content.cause }}</p>
       </article>
       <article class="panel cause-panel">
+        <div class="lesson-block-title"><span>CAUSE</span><h3>주요 발생 원인</h3></div>
         <div class="cause-row">
           <span class="cause-number">A</span>
           <div>
