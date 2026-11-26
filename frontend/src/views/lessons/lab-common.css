@@ -43,7 +43,18 @@
 .lesson-block-title h3{margin:0;font-size:16px;color:#2f3d35}
 
 /* 실습 탭의 시나리오 카드 본문 (실습 목표 카드와 같은 틀에 줄글로 표시) */
-.scenario-text{margin:18px 0 0;font-size:14px;line-height:1.75;color:#5b6961}
+.scenario-text{margin:18px 0 0;font-size:16px;line-height:1.75;color:#748078}
+/* 시나리오 본문의 굵은 글씨는 실습마다 같은 진한 색으로 표시 */
+.scenario-text b,.scenario-text strong,
+.sqli-scenario-text b,.sqli-scenario-text strong,
+.http-scenario-text b,.http-scenario-text strong,
+.upload-scenario-text b,.upload-scenario-text strong,
+.arp-scenario-text b,.arp-scenario-text strong,
+.cors-scenario-text b,.cors-scenario-text strong{color:#33433a}
 
 /* 소개·발생 원인 본문의 강조 문구 */
 .reading-section p strong{font-weight:bolder;color:inherit}
+/* 소개 본문·카드의 굵은 글씨 색을 Brute Force 소개(OVERVIEW)와 같은 진한 색으로 통일 */
+.reading-hero p b,.reading-hero p strong,.reading-card p b,.reading-card p strong{color:#33433a}
+/* OVERVIEW·ROOT CAUSE 본문 글자 크기를 IDOR 시나리오 본문(16px)과 같게 통일 */
+.reading-section .reading-hero p{font-size:16px}

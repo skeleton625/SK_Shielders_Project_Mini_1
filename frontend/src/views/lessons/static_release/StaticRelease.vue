@@ -1,11 +1,41 @@
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import '../sqli/sqli.css'
 import '../lab-common.css'
 import LessonCodeReview from '../LessonCodeReview.vue'
 import LessonScenario from '../LessonScenario.vue'
 
-const solved = ref(false)
+const STORAGE_KEY = 'vulnlab.static_release.progress.v1'
+const FAILURES_PER_HINT = 2
+const HINTS = [
+  '공개 릴리스 노트의 본문에는 같은 버전에 보관된 문서의 종류를 확인할 수 있는 단서가 있습니다.',
+  '문서 대장에 표시된 공개본과 내부 검수본의 이름을 현재 주소의 파일명과 비교하세요.',
+  '내부 검수본이 실제로 열리면 문서 마지막 줄에 표시된 검수 번호를 확인하세요.',
+]
+function restoreProgress() {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '{}')
+    return { failures: Number.isSafeInteger(saved.failures) && saved.failures >= 0 ? saved.failures : 0, solved: saved.solved === true }
+  } catch { return { failures: 0, solved: false } }
+}
+const saved = restoreProgress()
+const failures = ref(saved.failures)
+const solved = ref(saved.solved)
+const busy = ref(false)
+const progress = computed(() => {
+  const revealed = Math.min(HINTS.length, Math.floor(failures.value / FAILURES_PER_HINT))
+  return {
+    failures: failures.value,
+    solved: solved.value,
+    hints: HINTS.slice(0, revealed),
+    total_hints: HINTS.length,
+    failures_per_hint: FAILURES_PER_HINT,
+    next_hint_in: !solved.value && revealed < HINTS.length ? FAILURES_PER_HINT - failures.value % FAILURES_PER_HINT : null,
+  }
+})
+function saveProgress() {
+  try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ failures: failures.value, solved: solved.value })) } catch { /* Storage may be unavailable. */ }
+}
 const review = {
   source: `release_lab/Dockerfile 및 default.conf 발췌`,
   before: `COPY public.txt /srv/release-records/1.4/public.txt
@@ -33,20 +63,40 @@ const selected = ref(tabs[0])
 const evidence = ref('')
 const verdict = ref(null)
 
-function verify() {
-  const success = evidence.value.trim().toUpperCase() === 'QA-1407'
-  if (success) solved.value = true
-  verdict.value = {
-    success,
-    text: success
-      ? '검수 번호가 일치합니다. 미공개 배포 일정이 방문자에게 전달됐습니다.'
-      : '검수본 마지막 줄에 적힌 번호를 확인하세요.',
+async function verify() {
+  if (busy.value) return
+  const entered = evidence.value.trim().toUpperCase()
+  if (entered !== 'QA-1407') {
+    if (!solved.value) failures.value += 1
+    saveProgress()
+    verdict.value = { success: false, text: '검수본 마지막 줄에 적힌 번호를 확인하세요.' }
+    return
   }
+  busy.value = true
+  verdict.value = null
+  try {
+    // The recorded code is not sufficient: confirm that Nginx actually serves the fixture.
+    const response = await fetch('/release-records/1.4/review.txt', { cache: 'no-store' })
+    const text = await response.text()
+    const success = response.status === 200
+      && (response.headers.get('content-type') || '').includes('text/plain')
+      && text.split(/\r?\n/).some(line => line.trim() === `검수 번호: ${entered}`)
+    if (success) {
+      solved.value = true
+      saveProgress()
+    }
+    verdict.value = {
+      success,
+      text: success ? '검수 번호가 일치하고 Nginx가 실제 검수본을 반환했습니다.' : '현재 웹 서버에서 검수본이 반환되는지 확인하세요.',
+    }
+  } catch {
+    verdict.value = { success: false, text: '웹 서버 응답을 확인하지 못했습니다. 연결 상태를 확인하세요.' }
+  } finally { busy.value = false }
 }
 </script>
 
 <template>
-  <div class="content lab-content">
+  <div class="content lab-content lab-page">
     <div class="lab-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> HANDS-ON LAB <span class="slash">/</span> STATIC FILE DEPLOYMENT</div><h1>정적 파일 오배포</h1><p>Docker 이미지 빌드 및 웹 서버 설정 과정에서 비공개 파일이 외부에 제공되는 원리와 배포 환경에서 발생할 수 있는 정보 노출을 확인합니다.</p></div></div>
     <nav class="lesson-tabs" aria-label="학습 섹션">
       <button v-for="(tab, i) in tabs" :key="tab" class="lesson-tab" :class="{selected: selected === tab}" :aria-pressed="selected === tab" @click="selected = tab"><span>0{{ i + 1 }}</span>{{ tab }}</button>
@@ -79,6 +129,7 @@ function verify() {
         <p>빌드 컨텍스트는 Docker 빌드에서 사용할 수 있는 파일의 범위입니다. 빌드 컨텍스트에 파일이 있다는 것만으로 외부에 공개되는 것은 아닙니다. 하지만 Dockerfile이 내부 자료를 이미지에 복사하고 Nginx가 그 위치의 파일을 외부 요청에 제공하면 비공개 자료가 노출됩니다. 이미지에 포함되는 단계와 HTTP로 제공되는 단계는 서로 구분해야 합니다.</p>
       </article>
       <article class="panel cause-panel">
+        <div class="lesson-block-title"><span>CAUSE</span><h3>주요 발생 원인</h3></div>
         <div class="cause-row">
           <span class="cause-number">A</span>
           <div>
@@ -110,14 +161,24 @@ function verify() {
           <div class="lab-actions"><a class="run-button lab-link-button" href="/release-records/1.4/public.txt" target="_blank" rel="noopener"><span class="run-label">릴리스 노트 보기 (새 탭) <span class="run-arrow">↗</span></span></a></div>
         </article>
         <article class="panel exercise-panel"><div class="exercise-title"><div><div class="eyebrow muted">RECORD</div><h2>관찰 결과</h2></div></div><p class="exercise-description">새 탭의 주소창에서 파일명을 직접 수정하세요. 찾은 문서의 검수 번호를 아래에 기록하세요.</p>
-          <form @submit.prevent="verify"><label for="evidence">검수 번호</label><div class="input-row"><input id="evidence" v-model="evidence" required autocomplete="off" @input="verdict = null"><button class="run-button"><span class="run-label">확인 <span class="run-arrow">→</span></span></button></div></form>
+          <form @submit.prevent="verify"><label for="evidence">검수 번호</label><div class="input-row"><input id="evidence" v-model="evidence" required autocomplete="off" @input="verdict = null"><button class="run-button" :class="{ busy }" :disabled="busy" :aria-busy="busy"><span class="run-label run-idle" :aria-hidden="busy">확인 <span class="run-arrow">→</span></span><span class="run-label run-busy" :aria-hidden="!busy">확인 중…</span></button></div></form>
           <div v-if="verdict" class="lab-verdict" :class="verdict.success ? 'lab-verdict-success' : 'lab-verdict-fail'" role="status"><b>{{ verdict.success ? '실습 성공' : '아직 성공하지 못했습니다' }}</b><p>{{ verdict.text }}</p></div>
         </article>
         <LessonCodeReview v-if="solved" :review="review" />
       </div>
       <aside class="lab-aside">
         <article class="panel info-panel"><div class="aside-title"><span class="aside-symbol">⌁</span><h3>취약점 정보</h3></div><div class="info-item"><small>분류</small><b>Docker 배포</b></div><div class="info-item"><small>요청 방식</small><b><span class="method-dot">GET</span> HTTP GET</b></div><div class="info-item"><small>대상 기능</small><b>버전 1.4 문서 자료실</b></div></article>
-        <article class="panel tip-panel"><div class="tip-heading"><span>✦</span> 학습 힌트</div><p>공개 승인 목록에는 한 건만 있습니다. 각 문서가 누구를 대상으로 작성됐는지 본문에서 확인하세요.</p></article>
+        <article class="panel tip-panel">
+          <div class="tip-heading"><span>✦</span> 학습 힌트</div>
+          <template v-if="progress">
+            <p v-if="progress.solved">실습을 완료했습니다. 안전한 코드 비교와 코드 리뷰를 살펴보세요.</p>
+            <ol v-if="progress.hints.length" class="lab-hints"><li v-for="hint in progress.hints" :key="hint">{{ hint }}</li></ol>
+            <p v-if="!progress.solved && progress.next_hint_in">{{ progress.next_hint_in }}번 더 실패하면 다음 힌트가 공개됩니다. ({{ progress.hints.length }}/{{ progress.total_hints }})</p>
+            <p v-else-if="!progress.solved && !progress.next_hint_in">모든 힌트가 공개되었습니다. ({{ progress.hints.length }}/{{ progress.total_hints }})</p>
+            <div class="tip-divider"></div><small>실패 {{ progress.failures }}회 · 힌트는 {{ progress.failures_per_hint }}번 실패할 때마다 하나씩 공개됩니다.</small>
+          </template>
+          <p v-else>요청을 보내면 진행 상황에 따라 힌트가 공개됩니다.</p>
+        </article>
         <div class="safety-note"><span>ⓘ</span><p>이 실습은 로컬 교육 환경에서만 사용하세요.</p></div>
       </aside>
     </div>

@@ -1,49 +1,43 @@
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, request
+
+from . import progress, secure
+from .vulnerable import lookup
 
 bp = Blueprint("traversal", __name__, url_prefix="/api/labs/traversal")
 
-# This tree is the entire fictional archive. No host paths are used.
-ARCHIVE = {
-    "public": {"notice.txt": "공개 공지: 자료실 운영 시간은 09시부터 18시까지입니다."},
-    "internal": {
-        "schedule.txt": "내부 일정 초안: 교육 자료 검수는 금요일 14시입니다.",
-        "reviews": {},
-    },
-}
+
+@bp.get("/progress")
+def get_progress():
+    lab_id, state = progress.get_state()
+    return progress.respond({"ok": True, "data": {"progress": progress.view(state)}}, 200, lab_id)
 
 
-def lookup(value):
-    parts = ["public"]
-    node = ARCHIVE["public"]
-    if not value or value.startswith("/"):
-        return None
-    for part in value.split("/"):
-        if not isinstance(node, dict):
-            return None
-        if part in ("", "."):
-            continue
-        if part == "..":
-            if not parts:
-                return None
-            parts.pop()
-            node = ARCHIVE
-            for name in parts:
-                node = node[name]
-        elif part in node:
-            parts.append(part)
-            node = node[part]
-        else:
-            return None
-    directory = isinstance(node, dict)
-    content = [name + ("/" if isinstance(child, dict) else "")
-               for name, child in node.items()] if directory else node
-    return dict(target="/" + "/".join(parts), directory=directory,
-                content=content, outside=parts[:1] != ["public"])
+def _run(lookup_fn, count_attempt):
+    lab_id, state = progress.get_state()
+    result = lookup_fn(request.args.get("path", "notice.txt"))
+    success = result is not None and result["outside"]
+    if result is None:
+        body = {"error": "자료를 찾을 수 없습니다."}
+        status = 404
+        reason = "조회 가능한 자료가 반환되지 않았습니다. 입력 경로를 확인하세요."
+    else:
+        # The evidence comes from the resolved target and the actual file/directory result.
+        body = result
+        status = 200
+        reason = ("실제 공개 범위 밖의 자료를 조회했습니다." if success
+                  else "공개 자료가 반환되었습니다. 공개 범위를 벗어난 자료가 노출되는지 확인하세요.")
+    if count_attempt:
+        state = progress.record_attempt(lab_id, success)
+    body["evaluation"] = {"success": success, "reason": reason}
+    body["progress"] = progress.view(state)
+    return progress.respond(body, status, lab_id)
 
 
 @bp.get("")
 def preview():
-    result = lookup(request.args.get("path", "notice.txt"))
-    if result is None:
-        return jsonify(error="가상 자료실에서 해당 경로를 열 수 없습니다."), 404
-    return jsonify(result)
+    return _run(lookup, count_attempt=True)
+
+
+@bp.get("/secure")
+def secure_preview():
+    return _run(secure.lookup, count_attempt=False)

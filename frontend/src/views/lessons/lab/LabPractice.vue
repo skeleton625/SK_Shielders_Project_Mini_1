@@ -148,7 +148,7 @@ const cell = (key, value) => (key === 'price' && typeof value === 'number' ? `${
   <div class="lab-grid">
     <div class="lab-main">
       <article v-if="practice.scenario" class="panel scenario-panel">
-        <div class="panel-title"><span class="panel-icon target-icon">▤</span><div><h2>시나리오</h2><p>{{ practice.scenario.title }}</p></div></div>
+        <div class="panel-title"><span class="panel-icon">✎</span><div><h2>시나리오</h2><p>{{ practice.scenario.title }}</p></div></div>
         <div class="scenario-body">
           <p v-for="(paragraph, i) in practice.scenario.paragraphs" :key="i" v-html="rich(paragraph)"></p>
         </div>

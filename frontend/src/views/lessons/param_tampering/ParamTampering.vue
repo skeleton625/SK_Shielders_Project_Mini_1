@@ -184,7 +184,7 @@ onMounted(loadInitial)
 
     <div v-else class="lab-grid">
       <div class="lab-main">
-        <article class="panel objective-panel scenario-panel"><div class="panel-title"><span class="panel-icon target-icon">▤</span><div><h2>시나리오</h2><p>온라인 서점에서 도서를 주문하려 합니다. 주문 화면의 가격 칸은 잠겨 있어 바꿀 수 없습니다.</p></div></div><p class="scenario-text">주문하기를 누르면 브라우저가 도서 번호·수량과 함께 화면에 보이는 가격까지 서버로 보낸다는 사실을 알게 되었습니다.<br />화면은 막혀 있어도, 프록시 도구로 브라우저를 떠난 요청을 붙잡으면 요청 본문의 값을 직접 고칠 수 있습니다.<br />서버가 요청에 담긴 가격을 그대로 믿는다면, 정가보다 훨씬 싼 금액으로 결제가 끝나게 됩니다.</p></article>
+        <article class="panel objective-panel scenario-panel"><div class="panel-title"><span class="panel-icon">✎</span><div><h2>시나리오</h2><p>온라인 서점에서 도서를 주문하려 합니다. 주문 화면의 가격 칸은 잠겨 있어 바꿀 수 없습니다.</p></div></div><p class="scenario-text">주문하기를 누르면 브라우저가 도서 번호·수량과 함께 화면에 보이는 가격까지 서버로 보낸다는 사실을 알게 되었습니다.<br />화면은 막혀 있어도, 프록시 도구로 브라우저를 떠난 요청을 붙잡으면 요청 본문의 값을 직접 고칠 수 있습니다.<br />서버가 요청에 담긴 가격을 그대로 믿는다면, 정가보다 훨씬 싼 금액으로 결제가 끝나게 됩니다.</p></article>
 
         <article class="panel objective-panel"><div class="panel-title"><span class="panel-icon target-icon">◎</span><div><h2>실습 목표</h2><p>화면에서는 바꿀 수 없는 가격을, 서버로 가는 요청을 가로채 바꿔 보세요.</p></div></div><div class="objective-steps"><div><span>01</span><p>가로채기 없이 주문해 정상 결제 금액을 확인합니다.</p></div><div><span>02</span><p>요청 가로채기를 켜고 주문해 요청 원문을 붙잡습니다.</p></div><div><span>03</span><p>결제 금액을 정하는 값을 고쳐 Forward 합니다.</p></div></div></article>
 
