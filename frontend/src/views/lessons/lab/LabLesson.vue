@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import LabPractice from './LabPractice.vue'
 import { loadJson, peekJson } from '../lessonCache.js'
 import '../sqli/sqli.css'
@@ -41,6 +41,11 @@ const showLoading = ref(false) // the loading text only appears if the request i
 const error = ref('')
 let loadingTimer = null
 
+// 실습이 여러 개인 레슨은 실습 탭 안에서 하나씩 고릅니다(실습이 하나면 선택 막대를 보여 주지 않습니다).
+const selectedPractice = ref(null)
+const practices = computed(() => lesson.value?.practices ?? (lesson.value ? [lesson.value.practice] : []))
+const activePractice = computed(() => practices.value.find(item => item.id === selectedPractice.value) ?? practices.value[0])
+
 async function load() {
   loading.value = true
   error.value = ''
@@ -73,7 +78,7 @@ onUnmounted(() => clearTimeout(loadingTimer))
         <div>
           <div class="eyebrow"><span class="eyebrow-dot"></span> HANDS-ON LAB <span class="slash">/</span> {{ lesson.short.toUpperCase() }}</div>
           <h1>{{ lesson.title }}</h1>
-          <p>{{ lesson.practice.goal }}</p>
+          <p>{{ lesson.goal ?? lesson.practice.goal }}</p>
         </div>
       </div>
 
@@ -138,7 +143,19 @@ onUnmounted(() => clearTimeout(loadingTimer))
         </article>
       </section>
 
-      <LabPractice v-else :slug="slug" :practice="lesson.practice" />
+      <template v-else>
+        <nav v-if="practices.length > 1" class="practice-tabs" aria-label="실습 선택">
+          <button
+            v-for="item in practices"
+            :key="item.id"
+            type="button"
+            class="practice-tab"
+            :class="{ selected: item.id === activePractice.id }"
+            @click="selectedPractice = item.id"
+          >{{ item.tab_label }}</button>
+        </nav>
+        <LabPractice :key="activePractice.id" :slug="slug" :practice="activePractice" />
+      </template>
     </template>
   </div>
 </template>

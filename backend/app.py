@@ -11,6 +11,7 @@ from lessons.arp_spoofing.routes import bp as arp_spoofing_blueprint
 from lessons.brute_force.routes import bp as brute_force_blueprint
 from lessons.docker_volume.routes import bp as volume_blueprint
 from lessons.http_injection.routes import bp as http_injection_blueprint
+from lessons.mass_assignment.routes import bp as mass_assignment_blueprint
 from lessons.malicious_file_upload.routes import bp as malicious_file_upload_blueprint
 from lessons.param_tampering.routes import bp as param_tampering_blueprint
 from lessons.sqli.routes import bp as sqli_blueprint
@@ -32,7 +33,7 @@ def create_app():
     )
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
     db.init_app(app)
-    # Brute Force 실습의 진행 상태 쿠키(lab_sid) 발급.
+    # Brute Force / Mass Assignment 실습의 진행 상태 쿠키(lab_sid) 발급.
     init_progress(app)
 
     # kyg: SQL Injection / Parameter Tampering / Reflected XSS / SSRF
@@ -50,6 +51,7 @@ def create_app():
     app.register_blueprint(volume_blueprint)
     # kyg_2: Brute Force
     app.register_blueprint(brute_force_blueprint)
+    app.register_blueprint(mass_assignment_blueprint)
 
     with app.app_context():
         try:

@@ -16,7 +16,7 @@ import { loadJson } from './views/lessons/lessonCache.js'
 
 // These two lessons render their page from API data; fetching it up front lets the
 // page appear immediately (no blank/loading flash) when it is opened.
-for (const url of ['/api/labs/brute_force/content', '/api/lessons/docker_volume']) loadJson(url).catch(() => {})
+for (const url of ['/api/labs/brute_force/content', '/api/labs/mass_assignment/content', '/api/lessons/docker_volume']) loadJson(url).catch(() => {})
 
 const PARAM_TAMPERING_PATH = '/lessons/param_tampering/order'
 const XSS_PATH = '/lessons/xss/search'
@@ -29,6 +29,7 @@ const volumePath = '/lessons/docker_volume'
 const releasePath = '/lessons/static-release'
 const BRUTE_FORCE_PATH = '/lessons/brute_force'
 const BRUTE_FORCE_TABS = ['intro', 'cause', 'practice']
+const MASS_ASSIGNMENT_PATH = '/lessons/mass_assignment'
 
 const path = ref(window.location.pathname)
 const isSqliGet = computed(() => path.value === '/lessons/sqli/get')
@@ -50,11 +51,16 @@ const bruteForceTab = computed(() => {
   return BRUTE_FORCE_TABS.find(id => path.value === BRUTE_FORCE_PATH + '/' + id)
 })
 const isBruteForce = computed(() => !!bruteForceTab.value)
+const massAssignmentTab = computed(() => {
+  if (path.value === MASS_ASSIGNMENT_PATH) return 'intro'
+  return BRUTE_FORCE_TABS.find(id => path.value === MASS_ASSIGNMENT_PATH + '/' + id)
+})
+const isMassAssignment = computed(() => !!massAssignmentTab.value)
 const isHome = computed(() => !isSqliGet.value && !isIdorGet.value
   && !isParamTampering.value && !isXss.value && !isSsrf.value
   && !isHttpInjectionGet.value && !isMaliciousFileUpload.value && !isArpSpoofing.value
   && !isTraversal.value && !volumePage.value && !isRelease.value
-  && !isBruteForce.value)
+  && !isBruteForce.value && !isMassAssignment.value)
 const pageTitle = computed(() => {
   if (isSqliGet.value) return 'SQL Injection'
   if (isIdorGet.value) return 'IDOR'
@@ -68,6 +74,7 @@ const pageTitle = computed(() => {
   if (volumePage.value) return '문서 접근 제어 누락'
   if (isRelease.value) return '정적 파일 오배포'
   if (isBruteForce.value) return 'Brute Force'
+  if (isMassAssignment.value) return 'Mass Assignment'
   return '대시보드'
 })
 
@@ -94,7 +101,7 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
       <button class="nav-link" :class="{ active: isHome }" @click="navigate('/')">
         <span class="nav-icon">⌂</span> 대시보드
       </button>
-      <div class="side-caption lesson-caption">취약점 목록 <span class="count">12</span></div>
+      <div class="side-caption lesson-caption">취약점 목록 <span class="count">13</span></div>
       <div class="sidebar-vulnerability-tabs" role="tablist" aria-label="취약점 목록">
         <button class="vulnerability-tab" :class="{ active: isSqliGet }" role="tab" :aria-selected="isSqliGet" @click="navigate('/lessons/sqli/get')">
           <span class="nav-icon code-icon">&lt;/&gt;</span>
@@ -150,14 +157,19 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
           <span class="nav-icon code-icon">***</span>
           <span class="nav-copy"><b>Brute Force</b><small>무차별 대입</small></span>
           <span class="chevron">›</span>
+        </button>
+        <button class="vulnerability-tab" :class="{ active: isMassAssignment }" role="tab" :aria-selected="isMassAssignment" @click="navigate(MASS_ASSIGNMENT_PATH + '/intro')">
+          <span class="nav-icon code-icon">{…}</span>
+          <span class="nav-copy"><b>Mass Assignment</b><small>대량 할당</small></span>
+          <span class="chevron">›</span>
         </button><button class="vulnerability-tab"
   :class="{ active: isIdorGet }"
   role="tab"
   @click="navigate('/lessons/idor/get')">
   <span class="nav-icon code-icon">ID</span>
   <span class="nav-copy">
-  <b>IDOR</b>
-  <small>직접 객체 참조</small>
+    <b>IDOR</b>
+    <small>GET 방식 · 초급</small>
   </span>
   <span class="chevron">›</span>
 </button>
@@ -177,9 +189,9 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
             <button class="primary-button" @click="navigate('/lessons/sqli/get')">실습 시작하기 <span>→</span></button>
           </div>
           <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="shield"><span>⌑</span><i></i></div><div class="art-chip chip-top">&lt;safe /&gt;</div><div class="art-chip chip-bottom">● isolated lab</div></div>
-          <div class="hero-index">01 <span>/ 12</span></div>
+          <div class="hero-index">01 <span>/ 13</span></div>
         </div>
-        <div class="section-heading"><div><div class="eyebrow muted">LEARNING PATH</div><h2>취약점 둘러보기</h2></div><span class="section-count">현재 12개 실습 제공</span></div>
+        <div class="section-heading"><div><div class="eyebrow muted">LEARNING PATH</div><h2>취약점 둘러보기</h2></div><span class="section-count">현재 13개 실습 제공</span></div>
         <div class="lesson-grid">
           <button class="lesson-card" @click="navigate('/lessons/sqli/get')">
             <span class="card-icon">⌘</span><span class="card-body"><span class="card-meta"><span class="badge">입력값 처리</span></span><strong>SQL Injection</strong><small>검색 입력값이 SQL 쿼리에 전달되는 과정을 확인하고, 취약점이 데이터 조회에 미치는 영향을 실습합니다.</small><span class="card-path">GET <span>/api/lessons/sqli/get</span></span></span><span class="card-arrow">↗</span>
@@ -208,10 +220,14 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
           <button class="lesson-card" @click="navigate(BRUTE_FORCE_PATH + '/intro')">
             <span class="card-icon">⋯</span><span class="card-body"><span class="card-meta"><span class="badge">인증</span></span><strong>Brute Force</strong><small>로그인 시도 횟수를 서버가 제한하지 않을 때의 위험을 가상 계정으로 관찰합니다.</small><span class="card-path">POST <span>/api/labs/brute_force/login</span></span></span><span class="card-arrow">↗</span>
           </button>
+          <button class="lesson-card" @click="navigate(MASS_ASSIGNMENT_PATH + '/intro')">
+            <span class="card-icon">{…}</span><span class="card-body"><span class="card-meta"><span class="badge">접근 제어</span></span><strong>Mass Assignment</strong><small>회원가입 요청에 폼에 없는 필드를 더했을 때, 서버가 그 값을 저장해 권한이 바뀌는 과정을 가상 계정으로 실습합니다.</small><span class="card-path">POST <span>/api/labs/mass_assignment/bind_all/signup</span></span></span><span class="card-arrow">↗</span>
+          </button>
           <button class="lesson-card" @click="navigate('/lessons/idor/get')">
   <span class="card-icon">ID</span>
   <span class="card-body">
     <b>IDOR</b>
+    <small>GET 방식 · 초급</small>
   </span>
 </button>
         </div>
@@ -228,7 +244,8 @@ onUnmounted(() => window.removeEventListener('popstate', syncPath))
       <Traversal v-else-if="isTraversal" />
       <DockerVolume v-else-if="volumePage" :page="volumePage" @navigate="navigate" />
       <StaticRelease v-else-if="isRelease" />
-      <LabLesson v-else :key="'brute_force'" slug="brute_force" :tab="bruteForceTab" :navigate="navigate" />
+      <LabLesson v-else-if="isBruteForce" :key="'brute_force'" slug="brute_force" :tab="bruteForceTab" :navigate="navigate" />
+      <LabLesson v-else-if="isMassAssignment" :key="'mass_assignment'" slug="mass_assignment" :tab="massAssignmentTab" :navigate="navigate" />
     </main>
   </div>
 </template>
