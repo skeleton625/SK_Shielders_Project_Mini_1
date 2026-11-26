@@ -64,14 +64,14 @@ docker-compose.yml
 
 | 담당 | 실습 | 화면 경로 | API |
 |---|---|---|---|
-| kyg | SQL Injection | `/lessons/sqli/get` | `/api/labs/sqli/*` |
+| taewan | SQL Injection | `/lessons/sqli/get` | `/api/labs/sqli/*` |
 | kyg | Parameter Tampering | `/lessons/param_tampering/order` | `/api/lessons/param_tampering/*` |
 | kyg | Reflected XSS | `/lessons/xss/search` | `/api/lessons/xss/*` |
 | kyg | SSRF · 링크 미리보기 | `/lessons/ssrf/preview` | `/api/lessons/ssrf/*` |
-| - | IDOR | `/lessons/idor/get` | `/api/labs/idor/*` |
-| Taewan | HTML Injection | `/lessons/http_injection/get` | `/api/lessons/http_injection/*` |
-| Taewan | 악성 파일 업로드 | `/lessons/malicious_file_upload/upload` | `/api/lessons/malicious_file_upload/*` |
-| Taewan | ARP Spoofing | `/lessons/arp_spoofing/attack` | `/api/lessons/arp_spoofing/*` |
+| inseok | IDOR | `/lessons/idor/get` | `/api/labs/idor/*` |
+| taewan | HTML Injection | `/lessons/http_injection/get` | `/api/lessons/http_injection/*` |
+| taewan | 악성 파일 업로드 | `/lessons/malicious_file_upload/upload` | `/api/lessons/malicious_file_upload/*` |
+| taewan | ARP Spoofing | `/lessons/arp_spoofing/attack` | `/api/lessons/arp_spoofing/*` |
 | lcw | Directory Traversal | `/lessons/traversal` | `/api/labs/traversal` |
 | lcw | 문서 접근 제어 누락 | `/lessons/docker_volume` | `/api/lessons/docker_volume/*` |
 | lcw | 정적 파일 오배포 | `/lessons/static-release` | `/release-records/*` (release_lab nginx) |
