@@ -10,48 +10,56 @@
 .arp-scenario-text{margin:14px 0 0;color:#748078;font-size:16px;line-height:1.8}
 .arp-scenario-text code{padding:1px 5px;border-radius:4px;background:#fff;border:1px solid #edf0ee;color:#52675b;font:12px 'DM Mono',monospace}
 
+/* 네트워크 연결 관계 그림 */
+.arp-topology{margin:0;padding:12px 12px 10px;border:1px solid #e3e8e5;border-radius:10px;background:#fbfcfb}
+.arp-topology svg{display:block;width:100%;height:auto}
+.arp-topo-lan{fill:none;stroke:#c9d3cd;stroke-width:1.2;stroke-dasharray:5 4}
+.arp-topo-caption{font:600 13px 'Noto Sans KR',sans-serif;fill:#8a958e}
+.arp-topo-link{stroke:#c9d3cd;stroke-width:2}
+.arp-topo-link.wan{stroke-dasharray:4 4}
+.arp-topo-flow{fill:none;stroke-width:2.2}
+.arp-topo-flow.out{stroke:#176b55}
+.arp-topo-flow.in{stroke:#5b8fa8}
+.arp-topo-flow.bad{stroke:#b0574a;stroke-dasharray:6 4}
+.arp-topo-node rect{fill:#fff;stroke:#cfd8d3;stroke-width:1.2}
+.arp-topo-node.switch rect{fill:#f3f5f4}
+.arp-topo-node.attacker rect{fill:#fcf4f1;stroke:#e4b9a9}
+.arp-topo-node.external rect{fill:#f6f8f7;stroke-dasharray:4 3}
+.arp-topo-node .name{font:700 16px 'Noto Sans KR',sans-serif;fill:#2f3d35}
+.arp-topo-node.attacker .name{fill:#9a4a3e}
+.arp-topo-node .addr{font:13.5px 'DM Mono',monospace;fill:#6b7a71}
+.arp-topo-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:12px;color:#6b7a71}
+.arp-topo-legend span{display:inline-flex;align-items:center;gap:6px}
+.arp-topo-legend i{display:inline-block;width:22px;height:0;border-top:2.2px solid}
+.arp-topo-legend i.out{border-color:#176b55}
+.arp-topo-legend i.in{border-color:#5b8fa8}
+.arp-topo-legend i.bad{border-top-style:dashed;border-color:#b0574a}
+
 /* LAN 구성 */
-.arp-hosts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.arp-host{border:1px solid #e3e8e5;border-radius:9px;padding:12px;background:#fbfcfb;display:flex;flex-direction:column;gap:8px}
+.arp-hosts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:14px}
+.arp-host{min-width:0;border:1px solid #e3e8e5;border-radius:9px;padding:12px;background:#fbfcfb;display:flex;flex-direction:column;gap:8px}
 .arp-host.attacker{border-color:#e4b9a9;background:#fcf4f1}
 .arp-host-head{display:flex;flex-direction:column;gap:2px}
 .arp-host-head b{font-size:13px;color:#2f3d35}
 .arp-host-head span{font-size:11px;color:#8a958e}
 .arp-host-addr{display:flex;flex-direction:column;gap:3px}
-.arp-host-addr code{font:11px 'DM Mono',monospace;color:#52675b}
+.arp-host-addr code{font:11px 'DM Mono',monospace;color:#52675b;overflow-wrap:anywhere}
 .arp-cache{border-top:1px dashed #e3e9e5;padding-top:7px}
 .arp-cache small{font-size:11px;color:#8a958e}
 .arp-cache ul{margin:5px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
 .arp-cache li{display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;font:11px 'DM Mono',monospace;color:#52675b}
-.arp-cache li span,.arp-cache li code,.arp-cache li em{white-space:nowrap}
+.arp-cache li span,.arp-cache li em{white-space:nowrap}
+.arp-cache li code{min-width:0;overflow-wrap:anywhere}
 .arp-cache li.poisoned{color:#b0574a}
 .arp-cache li.poisoned code{background:#fbe7e3}
 .arp-cache li em{font-style:normal;font-weight:700;color:#b0574a}
 .arp-host-you{font-size:11.5px;color:#b0574a;font-weight:600}
 
-.arp-external{display:flex;align-items:center;gap:12px;margin-top:12px}
-.arp-external-line{flex:0 0 auto;padding:4px 10px;border-radius:12px;border:1px dashed #c9d3cd;color:#7d8a82;font:600 11px 'Noto Sans KR',sans-serif}
-.arp-external-box{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding:10px 12px;border:1px dashed #c9d3cd;border-radius:9px;background:#f6f8f7}
-.arp-external-box b{font-size:13px;color:#2f3d35}
-.arp-external-box code{font:11px 'DM Mono',monospace;color:#52675b;overflow-wrap:anywhere}
-.arp-external-box small{font-size:11.5px;color:#8a958e;line-height:1.6}
-.arp-status-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.arp-status-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .arp-status-chip{padding:6px 11px;border-radius:16px;border:1px solid #dfe5e1;background:#f3f5f4;color:#7d8a82;font:600 12px 'Noto Sans KR',sans-serif}
 .arp-status-chip.on{border-color:#e4b9a9;background:#fbe7e3;color:#b0574a}
 .arp-status-chip.mitm.on{border-color:#176b55;background:#176b55;color:#fff}
 
-/* 입력 도우미 */
-.arp-builder{margin:0 0 16px;padding:14px 16px;border:1px solid #e6ece8;border-radius:8px;background:#f9fbfa}
-.arp-builder-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;cursor:pointer;list-style:none}
-.arp-builder-head::-webkit-details-marker{display:none}
-.arp-builder[open] .arp-builder-head{margin-bottom:8px}
-.arp-builder-head b{font-size:14px;color:#33433a}
-.arp-builder-head small{font-size:12px;color:#8a958e}
-.arp-builder-toggle{margin-left:auto;color:#34765e;font-size:12px;font-weight:700}
-.arp-builder-toggle:after{content:'열기'}
-.arp-builder[open] .arp-builder-toggle:after{content:'접기'}
-.arp-pieces{margin:0;padding:10px 12px 10px 28px;border-radius:6px;background:#fff;border:1px solid #edf0ee;font-size:13px;line-height:1.8;color:#5f6d65}
-.arp-pieces code{padding:1px 5px;border-radius:4px;background:#f1f4f2;color:#4f6b5d;font:11.5px 'DM Mono',monospace}
 
 /* ARP 응답 폼 */
 .arp-form{display:flex;flex-direction:column;gap:4px}
@@ -97,7 +105,7 @@
 .arp-reply-log li.blocked .arp-log-mark{background:#fbe7e3;color:#b0574a}
 
 /* 트래픽 */
-.arp-traffic-box{margin-top:16px;padding:14px;border:1px solid #e6ece8;border-radius:9px;background:#f9fbfa}
+.arp-traffic-box{margin-top:4px;padding:14px;border:1px solid #e6ece8;border-radius:9px;background:#f9fbfa}
 .arp-traffic-desc{margin:0 0 10px;font-size:13px;color:#5f6d65;line-height:1.75}
 .arp-forward{display:flex;align-items:center;gap:8px;font-size:13px;color:#4f5e56;margin-bottom:10px}
 .arp-tamper{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -126,9 +134,66 @@
 .arp-attack-result>p{margin:12px 0 0;color:#69776f;font-size:13px;line-height:1.8}
 
 @media(max-width:720px){
-  .arp-external{flex-direction:column;align-items:stretch}
   .arp-hosts{grid-template-columns:1fr}
   .arp-field{grid-template-columns:1fr;gap:6px}
   .arp-tamper{grid-template-columns:1fr}
   .arp-actions .run-button{width:100%;min-height:42px}
 }
+
+/* 실습 완료 후 방지 방법 비교 */
+.arp-defense-intro{margin:10px 0 14px;font-size:14px;line-height:1.75;color:#5f6d65}
+.arp-defense-head,.arp-defense-row{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:stretch}
+.arp-defense-head{margin-bottom:8px}
+.arp-defense-row{padding:10px 0;border-top:1px solid #edf0ee}
+.arp-defense-title{display:flex;flex-direction:column;gap:4px}
+.arp-defense-title b{font-size:13.5px;color:#33433a}
+.arp-defense-title small{font-size:12px;line-height:1.6;color:#8a958e}
+.arp-defense-cell{padding:10px 12px;border-radius:7px;font-size:13px;line-height:1.7}
+.arp-defense-cell.bad{background:#fcf4f1;border:1px solid #f0d4cf;color:#8a4a3e}
+.arp-defense-cell.good{background:#eef6f1;border:1px solid #cfe6d9;color:#1f5d47}
+@media(max-width:720px){.arp-defense-head{display:none}.arp-defense-row{grid-template-columns:1fr}}
+
+/* 가짜 ARP 응답 보내기 패널 안의 처리 결과 목록 */
+.arp-sent-list .arp-reply-log{gap:0;padding:0}
+.arp-sent-list .arp-reply-log li{align-items:center;border:0;border-top:1px solid #f0f3f1;border-radius:0;background:transparent;padding:9px 12px}
+.arp-sent-list .arp-reply-log li:first-child{border-top:0}
+.arp-log-body{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.arp-log-line{font-size:12.5px;color:#4c5f55;overflow-wrap:anywhere}
+.arp-log-line b{color:#33433a}
+.arp-sent-list .arp-log-mark{background:#eef1ef;color:#8a958e}
+.arp-partial{margin-top:12px}
+
+/* 가로챈 원본 요청을 직접 고치는 Intercept 창 */
+.arp-intercept-window{border:1px solid #d9e3dd;border-radius:8px;overflow:hidden;background:#fff}
+.arp-intercept-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 12px;background:#eef3f0;border-bottom:1px solid #d9e3dd;font-size:12.5px;color:#4f5e56}
+.arp-intercept-bar b{color:#33433a}
+.arp-intercept-dot{width:8px;height:8px;border-radius:50%;background:#d0743c;box-shadow:0 0 0 3px #f6e1d3}
+.arp-intercept-route{font:12px 'DM Mono',monospace;color:#6b7a71;overflow-wrap:anywhere}
+.arp-intercept-badge{margin-left:auto;padding:2px 8px;border-radius:999px;background:#fbe9dc;color:#b5562a;font-size:11.5px;font-weight:700}
+.arp-packet.arp-packet-edit{max-height:none;border-radius:0}
+.arp-pkt-blank{height:1.7em}
+.arp-pkt-field{display:flex;align-items:center;gap:0;min-width:0}
+.arp-pkt-key{flex:0 0 auto;color:#9fc3b2}
+.arp-pkt-value{min-width:0;overflow-wrap:anywhere}
+.arp-pkt-input{flex:1;min-width:0;margin:1px 0;padding:1px 6px;border:1px dashed #6f8a7d;border-radius:4px;background:#2c3c35;color:#f3f7f4;font:inherit}
+.arp-pkt-input:focus{outline:none;border-style:solid;border-color:#9fc3b2;background:#33463d}
+.arp-pkt-input.changed{border-style:solid;border-color:#e39a6b;background:#4a3528;color:#ffd9bf}
+.arp-intercept-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 12px;border-top:1px solid #e6ece8;background:#f9fbfa}
+.arp-intercept-foot .arp-forward{margin:0}
+.arp-intercept-foot .arp-actions{margin:0}
+.arp-ghost:disabled{opacity:.5;cursor:default}
+@media(max-width:640px){
+  .arp-intercept-foot .arp-actions{width:100%}
+  .arp-intercept-foot .arp-actions .run-button{flex:1}
+}
+
+/* 가로챈 요청 전체 편집 */
+textarea.arp-packet.arp-packet-edit{display:block;width:100%;box-sizing:border-box;border:0;resize:vertical;outline:none}
+textarea.arp-packet.arp-packet-edit:focus{box-shadow:inset 0 0 0 2px #6f8a7d}
+.arp-packet-error{padding:8px 12px;background:#fdf0ec;border-top:1px solid #f1d3c8;color:#b5462d;font-size:12.5px}
+.arp-packet-changes{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px;background:#fff7f1;border-top:1px solid #f3dfd0;color:#8a5a3c;font-size:12.5px}
+.arp-packet-changes b{padding:1px 8px;border-radius:999px;background:#fbe9dc;color:#b5562a;font-size:11.5px}
+
+/* 전송되는 데이터 가로채기 버튼 */
+.arp-capture-button{min-height:40px}
+.arp-capture-button:disabled{cursor:default}
