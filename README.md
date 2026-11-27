@@ -1,8 +1,14 @@
 # VulnQuest — 웹 보안 실습
 
-VulnQuest는 보안 취약점을 직접 재현하고 안전한 코드와 비교해 보는 교육용 실습 사이트입니다. 프론트엔드(Vue 3/Vite), 백엔드(Flask/Python), 데이터베이스(MySQL 8.4)를 분리했고 Docker Compose로 전체 서비스를 한 번에 실행합니다.
+## 팀원
 
-> 이 프로젝트는 가상의 교육 자료를 사용하는 **의도적으로 취약한 로컬 실습 환경**입니다. 외부에 공개하지 마세요.
+| 이름 | 역할 | 담당 실습 (개발) |
+|---|---|---|
+| 김태완 | **팀장**<br>개발 · UI 디자인 통일 · DB 연동 · 컨테이너 구축 | `SQL Injection` `HTML Injection` `Malicious File Upload` `ARP Spoofing` |
+| 김유경 | 팀원<br>개발 · UI 디자인 통일 · 컨테이너 및 네트워크 구성 | `Parameter Tampering` `Reflected XSS` `SSRF` |
+| 양인석 | 팀원<br>개발 · UI 디자인 통일 | `IDOR` |
+| 이진호 | 팀원<br>개발 · UI 디자인 통일 · 실습 DB 테이블 설계 | `Brute Force` `Mass Assignment` |
+| 이채우 | 팀원<br>개발 · UI 디자인 통일 · 배포 실습 컨테이너 · Docker Volume 구성 | `Directory Traversal` `문서 접근 제어 누락` `정적 파일 오배포` |
 
 ## 개발 환경
 
